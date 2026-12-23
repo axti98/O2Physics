@@ -1804,7 +1804,7 @@ struct AnalysisSameEventPairing {
     o2::common::core::getTaskOptionValue<std::string>(context, "analysis-muon-selection", "cfgMuonCuts", tempCuts, false);
     tempCutsStr = tempCuts;
     // check also the cuts added via JSON and add them to the string of cuts
-    o2::common::core::getTaskOptionValue<std::string>(context, "analysis-muon-selection", "cfgBarrelTrackCutsJSON", tempCuts, false);
+    o2::common::core::getTaskOptionValue<std::string>(context, "analysis-muon-selection", "cfgMuonCutsJSON", tempCuts, false);
     TString addMuonCutsStr = tempCuts;
     if (addMuonCutsStr != "") {
       std::vector<AnalysisCut*> addMuonCuts = o2::aod::dqcuts::getCutsFromJSON(addMuonCutsStr.Data());
@@ -4500,7 +4500,7 @@ struct AnalysisDileptonTrack {
       if (isBarrel || isBarrelAsymmetric) {
         o2::common::core::getTaskOptionValue<std::string>(context, "analysis-track-selection", "cfgBarrelTrackCutsJSON", cfgTrackSelectionTrackCuts, false);
       } else {
-        o2::common::core::getTaskOptionValue<std::string>(context, "analysis-muon-selection", "cfgBarrelTrackCutsJSON", cfgTrackSelectionTrackCuts, false);
+        o2::common::core::getTaskOptionValue<std::string>(context, "analysis-muon-selection", "cfgMuonCutsJSON", cfgTrackSelectionTrackCuts, false);
       }
       if (!cfgTrackSelectionTrackCuts.empty()) {
         if (cfgTrackSelectionObjArrayTrackCuts == nullptr) {
