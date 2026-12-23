@@ -27,6 +27,7 @@
 #include "PWGDQ/Core/MixingHandler.h"
 #include "PWGDQ/Core/MixingLibrary.h"
 #include "PWGDQ/Core/VarManager.h"
+#include "PWGDQ/DataModel/ReducedAnalysisTables.h"
 #include "PWGDQ/DataModel/ReducedInfoTables.h"
 
 #include "Common/CCDB/EventSelectionParams.h"
@@ -85,175 +86,6 @@
 #include <variant>
 #include <vector>
 
-namespace o2::aod
-{
-namespace dqanalysisflags
-{
-DECLARE_SOA_COLUMN(MixingHash, mixingHash, int);                 //! Hash used in event mixing
-DECLARE_SOA_BITMAP_COLUMN(IsEventSelected, isEventSelected, 32); //! Event decision
-
-DECLARE_SOA_BITMAP_COLUMN(IsBarrelSelected, isBarrelSelected, 32);                   //! Barrel track decisions
-DECLARE_SOA_COLUMN(BarrelAmbiguityInBunch, barrelAmbiguityInBunch, int8_t);          //! Barrel track in-bunch ambiguity
-DECLARE_SOA_COLUMN(BarrelAmbiguityOutOfBunch, barrelAmbiguityOutOfBunch, int8_t);    //! Barrel track out of bunch ambiguity
-DECLARE_SOA_BITMAP_COLUMN(IsBarrelSelectedPrefilter, isBarrelSelectedPrefilter, 32); //! Barrel prefilter decisions (joinable to o2::aod::ReducedTracksAssoc)
-
-DECLARE_SOA_BITMAP_COLUMN(IsMuonSelected, isMuonSelected, 32);                //! Muon track decisions (joinable to o2::aod::ReducedMuonsAssoc)
-DECLARE_SOA_COLUMN(MuonAmbiguityInBunch, muonAmbiguityInBunch, int8_t);       //! Muon track in-bunch ambiguity
-DECLARE_SOA_COLUMN(MuonAmbiguityOutOfBunch, muonAmbiguityOutOfBunch, int8_t); //! Muon track out of bunch ambiguity
-
-// Bcandidate columns for ML analysis of B->Jpsi+K
-DECLARE_SOA_COLUMN(RunNumber, runNumber, uint64_t);
-DECLARE_SOA_COLUMN(EventIdx, eventIdx, uint64_t);
-DECLARE_SOA_COLUMN(EventTimestamp, eventTimestamp, uint64_t);
-DECLARE_SOA_COLUMN(MassBCandidate, massBCandidate, float);
-DECLARE_SOA_COLUMN(MassDileptonCandidate, massDileptonCandidate, float);
-DECLARE_SOA_COLUMN(DeltaMassBCandidate, deltaMassBCandidate, float);
-DECLARE_SOA_COLUMN(PtBCandidate, ptBCandidate, float);
-DECLARE_SOA_COLUMN(EtaBcandidate, etaBcandidate, float);
-DECLARE_SOA_COLUMN(PhiBcandidate, phiBcandidate, float);
-DECLARE_SOA_COLUMN(RapBcandidate, rapBcandidate, float);
-DECLARE_SOA_COLUMN(LxyBcandidate, lxyBcandidate, float);
-DECLARE_SOA_COLUMN(LxyzBcandidate, lxyzBcandidate, float);
-DECLARE_SOA_COLUMN(LzBcandidate, lzBcandidate, float);
-DECLARE_SOA_COLUMN(TauxyBcandidate, tauxyBcandidate, float);
-DECLARE_SOA_COLUMN(TauzBcandidate, tauzBcandidate, float);
-DECLARE_SOA_COLUMN(CosPBcandidate, cosPBcandidate, float);
-DECLARE_SOA_COLUMN(Chi2Bcandidate, chi2Bcandidate, float);
-DECLARE_SOA_COLUMN(GlobalIndexassoc, globalIndexassoc, uint64_t);
-DECLARE_SOA_COLUMN(GlobalIndexleg1, globalIndexleg1, uint64_t);
-DECLARE_SOA_COLUMN(GlobalIndexleg2, globalIndexleg2, uint64_t);
-DECLARE_SOA_COLUMN(Ptassoc, ptassoc, float);
-DECLARE_SOA_COLUMN(PINassoc, pINassoc, float);
-DECLARE_SOA_COLUMN(Etaassoc, etaassoc, float);
-DECLARE_SOA_COLUMN(Phiassoc, phiassoc, float);
-DECLARE_SOA_COLUMN(Ptpair, ptpair, float);
-DECLARE_SOA_COLUMN(Etapair, etapair, float);
-DECLARE_SOA_COLUMN(Ptleg1, ptleg1, float);
-DECLARE_SOA_COLUMN(PINleg1, pINleg1, float);
-DECLARE_SOA_COLUMN(Etaleg1, etaleg1, float);
-DECLARE_SOA_COLUMN(Phileg1, phileg1, float);
-DECLARE_SOA_COLUMN(Ptleg2, ptleg2, float);
-DECLARE_SOA_COLUMN(PINleg2, pINleg2, float);
-DECLARE_SOA_COLUMN(Etaleg2, etaleg2, float);
-DECLARE_SOA_COLUMN(Phileg2, phileg2, float);
-DECLARE_SOA_COLUMN(TpcNSigmaKaAssoc, tpcNSigmaKaAssoc, float);
-DECLARE_SOA_COLUMN(TpcNSigmaPiAssoc, tpcNSigmaPiAssoc, float);
-DECLARE_SOA_COLUMN(TpcNsigmaPrAssoc, tpcNsigmaPrAssoc, float);
-DECLARE_SOA_COLUMN(TofNSigmaKaAssoc, tofNSigmaKaAssoc, float);
-DECLARE_SOA_COLUMN(TpcNsigmaElLeg1, tpcNsigmaElLeg1, float);
-DECLARE_SOA_COLUMN(TpcNsigmaPiLeg1, tpcNsigmaPiLeg1, float);
-DECLARE_SOA_COLUMN(TpcNsigmaPrLeg1, tpcNsigmaPrLeg1, float);
-DECLARE_SOA_COLUMN(TpcNsigmaElLeg2, tpcNsigmaElLeg2, float);
-DECLARE_SOA_COLUMN(TpcNsigmaPiLeg2, tpcNsigmaPiLeg2, float);
-DECLARE_SOA_COLUMN(TpcNsigmaPrLeg2, tpcNsigmaPrLeg2, float);
-DECLARE_SOA_COLUMN(ItsClusterMapAssoc, itsClusterMapAssoc, uint8_t);
-DECLARE_SOA_COLUMN(ItsClusterMapLeg1, itsClusterMapLeg1, uint8_t);
-DECLARE_SOA_COLUMN(ItsClusterMapLeg2, itsClusterMapLeg2, uint8_t);
-DECLARE_SOA_COLUMN(ItsChi2Assoc, itsChi2Assoc, float);
-DECLARE_SOA_COLUMN(ItsChi2Leg1, itsChi2Leg1, float);
-DECLARE_SOA_COLUMN(ItsChi2Leg2, itsChi2Leg2, float);
-DECLARE_SOA_COLUMN(TpcNclAassoc, tpcNclAassoc, float);
-DECLARE_SOA_COLUMN(TpcNclsLeg1, tpcNclsLeg1, float);
-DECLARE_SOA_COLUMN(TpcNclsLeg2, tpcNclsLeg2, float);
-DECLARE_SOA_COLUMN(TpcChi2Assoc, tpcChi2Assoc, float);
-DECLARE_SOA_COLUMN(TpcChi2Leg1, tpcChi2Leg1, float);
-DECLARE_SOA_COLUMN(TpcChi2Leg2, tpcChi2Leg2, float);
-DECLARE_SOA_BITMAP_COLUMN(IsJpsiFromBSelected, isJpsiFromBSelected, 32);
-// Candidate columns for prompt-non-prompt JPsi separation
-DECLARE_SOA_COLUMN(Massee, massee, float);
-DECLARE_SOA_COLUMN(Etaee, etaee, float);
-DECLARE_SOA_COLUMN(Rapee, rapee, float);
-DECLARE_SOA_COLUMN(Phiee, phiee, float);
-DECLARE_SOA_COLUMN(Ptee, ptee, float);
-DECLARE_SOA_COLUMN(Lxyee, lxyee, float);
-DECLARE_SOA_COLUMN(LxyeePoleMass, lxyeePoleMass, float);
-DECLARE_SOA_COLUMN(LRecalxyeePoleMass, lRecalxyeePoleMass, float);
-DECLARE_SOA_COLUMN(Lzee, lzee, float);
-DECLARE_SOA_COLUMN(LxyeePoleMassPVrecomputed, lxyeePoleMassPVrecomputed, float);
-DECLARE_SOA_COLUMN(Vx, vx, float);
-DECLARE_SOA_COLUMN(Vy, vy, float);
-DECLARE_SOA_COLUMN(Vz, vz, float);
-DECLARE_SOA_COLUMN(DcaXY1, dcaXY1, float);
-DECLARE_SOA_COLUMN(DcaZ1, dcaZ1, float);
-DECLARE_SOA_COLUMN(DcaXY2, dcaXY2, float);
-DECLARE_SOA_COLUMN(DcaZ2, dcaZ2, float);
-DECLARE_SOA_COLUMN(AmbiguousInBunchPairs, ambiguousInBunchPairs, bool);
-DECLARE_SOA_COLUMN(AmbiguousOutOfBunchPairs, ambiguousOutOfBunchPairs, bool);
-DECLARE_SOA_COLUMN(MultiplicityFT0A, multiplicityFT0A, float);
-DECLARE_SOA_COLUMN(MultiplicityFT0C, multiplicityFT0C, float);
-DECLARE_SOA_COLUMN(PercentileFT0M, percentileFT0M, float);
-DECLARE_SOA_COLUMN(PercentileFT0C, percentileFT0C, float);
-DECLARE_SOA_COLUMN(MultiplicityNContrib, multiplicityNContrib, float);
-
-// Additional columns for prompt-non-prompt JPsi separation (BDT training)
-DECLARE_SOA_COLUMN(PairSign, pairSign, int8_t);            //! t1.sign() + t2.sign()
-DECLARE_SOA_COLUMN(PairFilter, pairFilter, uint32_t);      //! twoTrackFilter (cut bits + ambiguity bits 28-31)
-DECLARE_SOA_COLUMN(McDecision, mcDecision, uint32_t);      //! MC signal bits, 0 in data
-DECLARE_SOA_COLUMN(CorrAssoc, corrAssoc, bool);            //! correct collision association (MC only, true in data)
-DECLARE_SOA_COLUMN(TauxyeeErr, tauxyeeErr, float);         //! kVertexingTauxyErr: in ns (not cm) and with the reconstructed mass
-DECLARE_SOA_COLUMN(TauzeeErr, tauzeeErr, float);           //! kVertexingTauzErr: in ns (not cm) and with the reconstructed mass
-DECLARE_SOA_COLUMN(LxyeeProjected, lxyeeProjected, float); //! kVertexingLxyProjected
-DECLARE_SOA_COLUMN(LxyeeOverErr, lxyeeOverErr, float);     //! kVertexingLxyOverErr
-DECLARE_SOA_COLUMN(Lxyzee, lxyzee, float);                 //! kVertexingLxyz
-DECLARE_SOA_COLUMN(LxyzeeOverErr, lxyzeeOverErr, float);   //! kVertexingLxyzOverErr
-DECLARE_SOA_COLUMN(Chi2PCAee, chi2PCAee, float);           //! kVertexingChi2PCA
-DECLARE_SOA_COLUMN(CosPAee, cosPAee, float);               //! kCosPointingAngle
-DECLARE_SOA_COLUMN(DcaXYOverSig1, dcaXYOverSig1, float);
-DECLARE_SOA_COLUMN(DcaZOverSig1, dcaZOverSig1, float);
-DECLARE_SOA_COLUMN(DcaXYOverSig2, dcaXYOverSig2, float);
-DECLARE_SOA_COLUMN(DcaZOverSig2, dcaZOverSig2, float);
-
-// Candidate columns for JPsi/muon correlations
-DECLARE_SOA_COLUMN(DeltaEta, deltaEta, float);
-DECLARE_SOA_COLUMN(DeltaPhi, deltaPhi, float);
-} // namespace dqanalysisflags
-
-DECLARE_SOA_TABLE(EventCuts, "AOD", "DQANAEVCUTSA", dqanalysisflags::IsEventSelected);                                                            //!  joinable to ReducedEvents
-DECLARE_SOA_TABLE(MixingHashes, "AOD", "DQANAMIXHASHA", dqanalysisflags::MixingHash);                                                             //!  joinable to ReducedEvents
-DECLARE_SOA_TABLE(BarrelTrackCuts, "AOD", "DQANATRKCUTSA", dqanalysisflags::IsBarrelSelected);                                                    //!  joinable to o2::aod::ReducedTracksAssoc
-DECLARE_SOA_TABLE(BarrelAmbiguities, "AOD", "DQBARRELAMBA", dqanalysisflags::BarrelAmbiguityInBunch, dqanalysisflags::BarrelAmbiguityOutOfBunch); //!  joinable to ReducedBarrelTracks
-DECLARE_SOA_TABLE(MuonTrackCuts, "AOD", "DQANAMUONCUTSA", dqanalysisflags::IsMuonSelected);                                                       //!  joinable to o2::aod::ReducedMuonsAssoc
-DECLARE_SOA_TABLE(MuonAmbiguities, "AOD", "DQMUONAMBA", dqanalysisflags::MuonAmbiguityInBunch, dqanalysisflags::MuonAmbiguityOutOfBunch);         //!  joinable to ReducedMuonTracks
-DECLARE_SOA_TABLE(Prefilter, "AOD", "DQPREFILTERA", dqanalysisflags::IsBarrelSelectedPrefilter);                                                  //!  joinable to o2::aod::ReducedTracksAssoc
-
-DECLARE_SOA_TABLE(BmesonCandidates, "AOD", "DQBMESONSA",
-                  dqanalysisflags::RunNumber, dqanalysisflags::EventIdx, dqanalysisflags::EventTimestamp,
-                  dqanalysisflags::MassBCandidate, dqanalysisflags::MassDileptonCandidate, dqanalysisflags::DeltaMassBCandidate, dqanalysisflags::PtBCandidate, dqanalysisflags::EtaBcandidate, dqanalysisflags::PhiBcandidate, dqanalysisflags::RapBcandidate,
-                  dqanalysisflags::LxyBcandidate, dqanalysisflags::LxyzBcandidate, dqanalysisflags::LzBcandidate,
-                  dqanalysisflags::TauxyBcandidate, dqanalysisflags::TauzBcandidate, dqanalysisflags::CosPBcandidate, dqanalysisflags::Chi2Bcandidate,
-                  dqanalysisflags::GlobalIndexassoc, dqanalysisflags::GlobalIndexleg1, dqanalysisflags::GlobalIndexleg2,
-                  dqanalysisflags::PINassoc, dqanalysisflags::Etaassoc, dqanalysisflags::Ptpair, dqanalysisflags::Etapair,
-                  dqanalysisflags::PINleg1, dqanalysisflags::Etaleg1, dqanalysisflags::PINleg2, dqanalysisflags::Etaleg2,
-                  dqanalysisflags::TpcNSigmaKaAssoc, dqanalysisflags::TpcNSigmaPiAssoc, dqanalysisflags::TpcNsigmaPrAssoc, dqanalysisflags::TofNSigmaKaAssoc,
-                  dqanalysisflags::TpcNsigmaElLeg1, dqanalysisflags::TpcNsigmaPiLeg1, dqanalysisflags::TpcNsigmaPrLeg1,
-                  dqanalysisflags::TpcNsigmaElLeg2, dqanalysisflags::TpcNsigmaPiLeg2, dqanalysisflags::TpcNsigmaPrLeg2,
-                  dqanalysisflags::ItsClusterMapAssoc, dqanalysisflags::ItsClusterMapLeg1, dqanalysisflags::ItsClusterMapLeg2,
-                  dqanalysisflags::ItsChi2Assoc, dqanalysisflags::ItsChi2Leg1, dqanalysisflags::ItsChi2Leg2,
-                  dqanalysisflags::TpcNclAassoc, dqanalysisflags::TpcNclsLeg1, dqanalysisflags::TpcNclsLeg2,
-                  dqanalysisflags::TpcChi2Assoc, dqanalysisflags::TpcChi2Leg1, dqanalysisflags::TpcChi2Leg2,
-                  dqanalysisflags::IsJpsiFromBSelected, dqanalysisflags::IsBarrelSelected);
-
-DECLARE_SOA_TABLE(JPsiMuonCandidates, "AOD", "DQJPSIMUONA",
-                  dqanalysisflags::DeltaEta, dqanalysisflags::DeltaPhi,
-                  dqanalysisflags::MassDileptonCandidate, dqanalysisflags::Ptpair, dqanalysisflags::Etapair, dqanalysisflags::Ptassoc, dqanalysisflags::Etaassoc, dqanalysisflags::Phiassoc,
-                  dqanalysisflags::Ptleg1, dqanalysisflags::Etaleg1, dqanalysisflags::Phileg1, dqanalysisflags::Ptleg2, dqanalysisflags::Etaleg2, dqanalysisflags::Phileg2);
-
-DECLARE_SOA_TABLE(JPsieeCandidates, "AOD", "DQPSEUDOPROPER",
-                  dqanalysisflags::PairFilter, dqanalysisflags::McDecision,
-                  dqanalysisflags::Massee, dqanalysisflags::Ptee, dqanalysisflags::Etaee, dqanalysisflags::Rapee, dqanalysisflags::Phiee,
-                  dqanalysisflags::Lxyee, dqanalysisflags::LxyeePoleMass, dqanalysisflags::Lzee, dqanalysisflags::LxyeePoleMassPVrecomputed,
-                  dqanalysisflags::TauxyeeErr, dqanalysisflags::TauzeeErr,
-                  dqanalysisflags::LxyeeProjected, dqanalysisflags::LxyeeOverErr, dqanalysisflags::Lxyzee, dqanalysisflags::LxyzeeOverErr,
-                  dqanalysisflags::Chi2PCAee, dqanalysisflags::CosPAee,
-                  dqanalysisflags::Vx, dqanalysisflags::Vy, dqanalysisflags::Vz,
-                  dqanalysisflags::Ptleg1, dqanalysisflags::Etaleg1, dqanalysisflags::DcaXY1, dqanalysisflags::DcaZ1, dqanalysisflags::DcaXYOverSig1, dqanalysisflags::DcaZOverSig1,
-                  dqanalysisflags::ItsClusterMapLeg1, dqanalysisflags::ItsChi2Leg1,
-                  dqanalysisflags::Ptleg2, dqanalysisflags::Etaleg2, dqanalysisflags::DcaXY2, dqanalysisflags::DcaZ2, dqanalysisflags::DcaXYOverSig2, dqanalysisflags::DcaZOverSig2,
-                  dqanalysisflags::ItsClusterMapLeg2, dqanalysisflags::ItsChi2Leg2,
-                  dqanalysisflags::AmbiguousInBunchPairs, dqanalysisflags::AmbiguousOutOfBunchPairs, dqanalysisflags::CorrAssoc,
-                  dqanalysisflags::MultiplicityFT0C, dqanalysisflags::PercentileFT0C, dqanalysisflags::MultiplicityNContrib);
-
-} // namespace o2::aod
 // Declarations of various short names
 using MyEvents = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll>;
 using MyEventsBasic = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended>;
@@ -263,32 +95,32 @@ using MyEventsMultExtraQVector = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::
 using MyEventsZdc = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedZdcs>;
 using MyEventsMultExtraZdc = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::ReducedZdcs>;
 using MyEventsMultExtraZdcFit = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::ReducedZdcs, o2::aod::ReducedFITs>;
-using MyEventsSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::EventCuts>;
-using MyEventsMultExtraSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::EventCuts>;
-using MyEventsVtxCovSelectedMultExtra = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::EventCuts, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll>;
-using MyEventsWithGlobalMultHash = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedEventsGlobalTrk, o2::aod::EventCuts, o2::aod::MixingHashes>;
-using MyEventsHashSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::EventCuts, o2::aod::MixingHashes>;
+using MyEventsSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::EventCutsSkimmed>;
+using MyEventsMultExtraSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::EventCutsSkimmed>;
+using MyEventsVtxCovSelectedMultExtra = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::EventCutsSkimmed, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll>;
+using MyEventsWithGlobalMultHash = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedEventsGlobalTrk, o2::aod::EventCutsSkimmed, o2::aod::MixingHashes>;
+using MyEventsHashSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::EventCutsSkimmed, o2::aod::MixingHashes>;
 using MyEventsVtxCov = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov>;
 using MyEventsVtxCovGlobalMult = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedEventsGlobalTrk>;
-using MyEventsVtxCovGlobalMultSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedEventsGlobalTrk, o2::aod::EventCuts>;
-using MyEventsVtxCovSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::EventCuts>;
-using MyEventsVtxCovSelectedInfo = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::EventCuts, o2::aod::ReducedEventsInfo>;
-using MyEventsVtxCovSelectedQvector = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::ReducedEventsVtxCov, o2::aod::EventCuts, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::ReducedEventsMergingTable>;
-using MyEventsVtxCovSelectedQvectorWithHash = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::ReducedEventsVtxCov, o2::aod::EventCuts, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::MixingHashes>;
-using MyEventsVtxCovZdcFitSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedZdcs, o2::aod::ReducedFITs, o2::aod::EventCuts>;
-using MyEventsVtxCovZdcFitSelectedMultExtra = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedZdcs, o2::aod::ReducedFITs, o2::aod::EventCuts, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll>;
+using MyEventsVtxCovGlobalMultSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedEventsGlobalTrk, o2::aod::EventCutsSkimmed>;
+using MyEventsVtxCovSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::EventCutsSkimmed>;
+using MyEventsVtxCovSelectedInfo = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::EventCutsSkimmed, o2::aod::ReducedEventsInfo>;
+using MyEventsVtxCovSelectedQvector = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::ReducedEventsVtxCov, o2::aod::EventCutsSkimmed, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::ReducedEventsMergingTable>;
+using MyEventsVtxCovSelectedQvectorWithHash = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::ReducedEventsVtxCov, o2::aod::EventCutsSkimmed, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::MixingHashes>;
+using MyEventsVtxCovZdcFitSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedZdcs, o2::aod::ReducedFITs, o2::aod::EventCutsSkimmed>;
+using MyEventsVtxCovZdcFitSelectedMultExtra = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsVtxCov, o2::aod::ReducedZdcs, o2::aod::ReducedFITs, o2::aod::EventCutsSkimmed, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll>;
 using MyEventsQvector = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsQvector>;
-using MyEventsHashSelectedQvector = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::EventCuts, o2::aod::MixingHashes, o2::aod::ReducedEventsQvector>;
+using MyEventsHashSelectedQvector = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::EventCutsSkimmed, o2::aod::MixingHashes, o2::aod::ReducedEventsQvector>;
 using MyEventsQvectorCentr = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll>;
 using MyEventsQvectorCentrMerge = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::ReducedEventsMergingTable>;
-using MyEventsQvectorCentrSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::EventCuts>;
-using MyEventsHashSelectedQvectorCentr = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::EventCuts, o2::aod::MixingHashes, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll>;
+using MyEventsQvectorCentrSelected = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll, o2::aod::EventCutsSkimmed>;
+using MyEventsHashSelectedQvectorCentr = o2::soa::Join<o2::aod::ReducedEvents, o2::aod::ReducedEventsExtended, o2::aod::EventCutsSkimmed, o2::aod::MixingHashes, o2::aod::ReducedEventsQvectorCentr, o2::aod::ReducedEventsQvectorCentrExtra, o2::aod::ReducedEventsMultPV, o2::aod::ReducedEventsMultAll>;
 
 using MyBarrelTracks = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelPID>;
-using MyBarrelTracksWithAmbiguities = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelPID, o2::aod::BarrelAmbiguities>;
+using MyBarrelTracksWithAmbiguities = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelPID, o2::aod::BarrelAmbiguitiesSkimmed>;
 using MyBarrelTracksWithCov = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelCov, o2::aod::ReducedTracksBarrelPID>;
-using MyBarrelTracksWithCovWithAmbiguities = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelCov, o2::aod::ReducedTracksBarrelPID, o2::aod::BarrelAmbiguities>;
-using MyBarrelTracksWithCovWithAmbiguitiesWithColl = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelCov, o2::aod::ReducedTracksBarrelPID, o2::aod::BarrelAmbiguities, o2::aod::ReducedTracksBarrelInfo>;
+using MyBarrelTracksWithCovWithAmbiguities = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelCov, o2::aod::ReducedTracksBarrelPID, o2::aod::BarrelAmbiguitiesSkimmed>;
+using MyBarrelTracksWithCovWithAmbiguitiesWithColl = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelCov, o2::aod::ReducedTracksBarrelPID, o2::aod::BarrelAmbiguitiesSkimmed, o2::aod::ReducedTracksBarrelInfo>;
 using MyBarrelTracksWithEMCal = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelPID, o2::aod::ReducedTracksBarrelEMCal>;
 using MyBarrelTracksWithCovWithEMCal = o2::soa::Join<o2::aod::ReducedTracks, o2::aod::ReducedTracksBarrel, o2::aod::ReducedTracksBarrelCov, o2::aod::ReducedTracksBarrelPID, o2::aod::ReducedTracksBarrelEMCal>;
 using MyDielectronCandidates = o2::soa::Join<o2::aod::Dielectrons, o2::aod::DielectronsExtra, o2::aod::DielectronsAll>;
@@ -296,7 +128,7 @@ using MyDitrackCandidates = o2::soa::Join<o2::aod::Ditracks, o2::aod::DitracksEx
 using MyDimuonCandidates = o2::soa::Join<o2::aod::Dimuons, o2::aod::DimuonsExtra>;
 using MyMuonTracks = o2::soa::Join<o2::aod::ReducedMuons, o2::aod::ReducedMuonsExtra>;
 using MyMuonTracksWithCov = o2::soa::Join<o2::aod::ReducedMuons, o2::aod::ReducedMuonsExtra, o2::aod::ReducedMuonsCov>;
-using MyMuonTracksWithCovWithAmbiguities = o2::soa::Join<o2::aod::ReducedMuons, o2::aod::ReducedMuonsExtra, o2::aod::ReducedMuonsCov, o2::aod::MuonAmbiguities>;
+using MyMuonTracksWithCovWithAmbiguities = o2::soa::Join<o2::aod::ReducedMuons, o2::aod::ReducedMuonsExtra, o2::aod::ReducedMuonsCov, o2::aod::MuonAmbiguitiesSkimmed>;
 using MyMuonTracksSelectedWithColl = o2::soa::Join<o2::aod::ReducedMuons, o2::aod::ReducedMuonsExtra, o2::aod::ReducedMuonsInfo, o2::aod::MuonTrackCuts>;
 
 constexpr static uint32_t GkEventFillMap = VarManager::ObjTypes::ReducedEvent | VarManager::ObjTypes::ReducedEventExtended;
@@ -349,7 +181,7 @@ double calculateMu(const double interactionRate, const double nbc)
 // Analysis task that produces event decisions (analysis cut, in bunch pileup and split collision check) and the Hash table used in event mixing
 struct AnalysisEventSelection {
 
-  o2::framework::Produces<o2::aod::EventCuts> eventSel;
+  o2::framework::Produces<o2::aod::EventCutsSkimmed> eventSel;
   o2::framework::Produces<o2::aod::MixingHashes> hash;
   o2::framework::Produces<o2::aod::StoredReducedEvents> jetEvents;
   o2::framework::OutputObj<THashList> fOutputList{"output"};
@@ -777,10 +609,10 @@ struct AnalysisEventSelection {
 // Here one should add all the track cuts needed through the workflow (e.g. cuts for same-even pairing, electron prefiltering, track for dilepton-track correlations)
 struct AnalysisTrackSelection {
   o2::framework::Produces<o2::aod::BarrelTrackCuts> trackSel;
-  o2::framework::Produces<o2::aod::BarrelAmbiguities> trackAmbiguities;
+  o2::framework::Produces<o2::aod::BarrelAmbiguitiesSkimmed> trackAmbiguities;
   o2::framework::OutputObj<THashList> fOutputList{"output"};
 
-  o2::framework::Configurable<std::string> cfgTrackCuts{"cfgTrackCuts", "m", "Comma separated list of barrel track cuts"};
+  o2::framework::Configurable<std::string> cfgTrackCuts{"cfgTrackCuts", "jpsiO2MCdebugCuts2", "Comma separated list of barrel track cuts"};
   o2::framework::Configurable<std::string> cfgBarrelTrackCutsJSON{"cfgBarrelTrackCutsJSON", "", "Additional list of barrel track cuts in JSON format"};
   o2::framework::Configurable<std::string> cfgAddTrackHistogram{"cfgAddTrackHistogram", "", "Comma separated list of histograms"};
   o2::framework::Configurable<std::string> cfgAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
@@ -1099,7 +931,7 @@ struct AnalysisTrackSelection {
 // Here one should add all the track cuts needed through the workflow (e.g. cuts for same-event pairing, track for dilepton-track correlations)
 struct AnalysisMuonSelection {
   o2::framework::Produces<o2::aod::MuonTrackCuts> muonSel;
-  o2::framework::Produces<o2::aod::MuonAmbiguities> muonAmbiguities;
+  o2::framework::Produces<o2::aod::MuonAmbiguitiesSkimmed> muonAmbiguities;
   o2::framework::OutputObj<THashList> fOutputList{"output"};
 
   o2::framework::Configurable<std::string> cfgMuonCuts{"cfgMuonCuts", "muonQualityCuts", "Comma separated list of muon cuts"};
@@ -1297,7 +1129,7 @@ struct AnalysisMuonSelection {
 //  with the sample of tracks to be used in downstream analysis (cfgTrackCuts). If a pair is found to pass
 //  the pair prefilter cut (cfgPrefilterPairCut), the analysis track is tagged to be removed from analysis.
 struct AnalysisPrefilterSelection {
-  o2::framework::Produces<o2::aod::Prefilter> prefilter; // joinable with o2::aod::ReducedTracksAssoc
+  o2::framework::Produces<o2::aod::PrefilterSkimmed> prefilter; // joinable with o2::aod::ReducedTracksAssoc
 
   // Configurables
   o2::framework::Configurable<std::string> cfgPrefilterTrackCut{"cfgPrefilterTrackCut", "", "Prefilter track cut"};
@@ -1629,7 +1461,7 @@ struct AnalysisSameEventPairing {
 
   o2::framework::NoBinningPolicy<o2::aod::dqanalysisflags::MixingHash> hashBin;
 
-  o2::framework::Preslice<o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter>> trackAssocsPerCollision = o2::aod::reducedtrack_association::reducedeventId;
+  o2::framework::Preslice<o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed>> trackAssocsPerCollision = o2::aod::reducedtrack_association::reducedeventId;
   o2::framework::Preslice<o2::soa::Join<o2::aod::ReducedMuonsAssoc, o2::aod::MuonTrackCuts>> muonAssocsPerCollision = o2::aod::reducedtrack_association::reducedeventId;
 
   void init(o2::framework::InitContext& context)
@@ -2396,17 +2228,13 @@ struct AnalysisSameEventPairing {
               // kVertexingProcCode == 0: the fit failed; FillPairVertexing then returns early without updating the
               // projected / pseudo-proper / pointing-angle variables, so they would be stale -> skip the pair
               if (t1.sign() * t2.sign() < 0) {
-                promptNonPromptSepTable(twoTrackFilter, dileptonMcDecision,
+                promptNonPromptSepTable(twoTrackFilter, 0u,
                                         VarManager::fgValues[VarManager::kMass], VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kRap], VarManager::fgValues[VarManager::kPhi],
-                                        VarManager::fgValues[VarManager::kVertexingTauxyProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMass], VarManager::fgValues[VarManager::kVertexingTauzProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMassRecalculatePV],
-                                        VarManager::fgValues[VarManager::kVertexingTauxyErr], VarManager::fgValues[VarManager::kVertexingTauzErr],
-                                        VarManager::fgValues[VarManager::kVertexingLxyProjected], VarManager::fgValues[VarManager::kVertexingLxyOverErr], VarManager::fgValues[VarManager::kVertexingLxyz], VarManager::fgValues[VarManager::kVertexingLxyzOverErr],
-                                        VarManager::fgValues[VarManager::kVertexingChi2PCA], VarManager::fgValues[VarManager::kCosPointingAngle],
+                                        VarManager::fgValues[VarManager::kVertexingTauxyProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMass], VarManager::fgValues[VarManager::kVertexingTauzProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMassRecalculatePV], VarManager::fgValues[VarManager::kVertexingTauxyErr], VarManager::fgValues[VarManager::kVertexingTauzErr],
+                                        VarManager::fgValues[VarManager::kVertexingLxyProjected], VarManager::fgValues[VarManager::kVertexingLxyOverErr], VarManager::fgValues[VarManager::kVertexingLxyz], VarManager::fgValues[VarManager::kVertexingLxyzOverErr], VarManager::fgValues[VarManager::kVertexingChi2PCA], VarManager::fgValues[VarManager::kCosPointingAngle],
                                         VarManager::fgValues[VarManager::kVtxX], VarManager::fgValues[VarManager::kVtxY], VarManager::fgValues[VarManager::kVtxZ],
-                                        t1.pt(), t1.eta(), VarManager::fgValues[VarManager::kDCAxy1], VarManager::fgValues[VarManager::kDCAz1], VarManager::fgValues[VarManager::kDCAxyOverSig1], VarManager::fgValues[VarManager::kDCAzOverSig1],
-                                        VarManager::fgValues[VarManager::kITSclusterMap1], t1.itsChi2NCl(),
-                                        t2.pt(), t2.eta(), VarManager::fgValues[VarManager::kDCAxy2], VarManager::fgValues[VarManager::kDCAz2], VarManager::fgValues[VarManager::kDCAxyOverSig2], VarManager::fgValues[VarManager::kDCAzOverSig2],
-                                        VarManager::fgValues[VarManager::kITSclusterMap2], t2.itsChi2NCl(),
+                                        t1.pt(), t1.eta(), VarManager::fgValues[VarManager::kDCAxy1], VarManager::fgValues[VarManager::kDCAz1], VarManager::fgValues[VarManager::kDCAxyOverSig1], VarManager::fgValues[VarManager::kDCAzOverSig1], t1.itsClusterMap(), t1.itsChi2NCl(),
+                                        t2.pt(), t2.eta(), VarManager::fgValues[VarManager::kDCAxy2], VarManager::fgValues[VarManager::kDCAz2], VarManager::fgValues[VarManager::kDCAxyOverSig2], VarManager::fgValues[VarManager::kDCAzOverSig2], t2.itsClusterMap(), t2.itsChi2NCl(),
                                         ambiInBunch, ambiOutOfBunch, true,
                                         VarManager::fgValues[VarManager::kMultFT0C], VarManager::fgValues[VarManager::kCentFT0C], VarManager::fgValues[VarManager::kVtxNcontribReal]);
               }
@@ -3429,7 +3257,7 @@ struct AnalysisSameEventPairing {
   }
 
   void processAllSkimmed(MyEventsVtxCovSelected const& events,
-                         o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs, MyBarrelTracksWithCovWithAmbiguities const& barrelTracks,
+                         o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs, MyBarrelTracksWithCovWithAmbiguities const& barrelTracks,
                          o2::soa::Join<o2::aod::ReducedMuonsAssoc, o2::aod::MuonTrackCuts> const& muonAssocs, MyMuonTracksWithCovWithAmbiguities const& muons)
   {
     runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithCov, GkTrackFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
@@ -3438,70 +3266,70 @@ struct AnalysisSameEventPairing {
   }
 
   void processBarrelOnlySkimmed(MyEventsVtxCovSelected const& events,
-                                o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                 MyBarrelTracksWithCovWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithCov, GkTrackFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlySkimmedMultExtra(MyEventsVtxCovSelectedMultExtra const& events,
-                                         o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                         o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                          MyBarrelTracksWithCovWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithCov | VarManager::ObjTypes::ReducedEventMultExtra, GkTrackFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlySkimmedFlow(MyEventsVtxCovSelectedQvector const& events,
-                                    o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                    o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                     MyBarrelTracksWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithMultExtraWithQVector, GkTrackFillMap>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlySkimmedNoCov(MyEventsSelected const& events,
-                                     o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                     o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                      MyBarrelTracksWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<false, VarManager::kDecayToEE, GkEventFillMap, GkTrackFillMap>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlySkimmedNoCovWithMultExtra(MyEventsMultExtraSelected const& events,
-                                                  o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                                  o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                                   MyBarrelTracksWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<false, VarManager::kDecayToEE, GkEventFillMapWithMultExtra, GkTrackFillMap>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlyWithCollSkimmed(MyEventsVtxCovSelectedInfo const& events,
-                                        o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                        o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                         MyBarrelTracksWithCovWithAmbiguitiesWithColl const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithCov, GkTrackFillMapWithCovWithColl>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlyWithQvectorCentrSkimmedNoCov(MyEventsQvectorCentrSelected const& events,
-                                                     o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                                     o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                                      MyBarrelTracksWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<false, VarManager::kDecayToEE, GkEventFillMapWithQvectorCentr, GkTrackFillMap>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlyWithQvectorCentrSkimmed(MyEventsQvectorCentrSelected const& events,
-                                                o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                                o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                                 MyBarrelTracksWithCovWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithQvectorCentr, GkTrackFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlyDiKaons(MyEventsVtxCovSelected const& events,
-                                o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                 MyBarrelTracksWithCovWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToKchKch, GkEventFillMapWithCov, GkTrackFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlyDiProtons(MyEventsVtxCovSelected const& events,
-                                  o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                  o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                   MyBarrelTracksWithCovWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToPrAPr, GkEventFillMapWithCov, GkTrackFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
@@ -3509,14 +3337,14 @@ struct AnalysisSameEventPairing {
 
   // New process function with Qvector, Centrality and Vertex Covariance.
   void processBarrelOnlyWithQvectorCentrVtxCovSkimmed(MyEventsVtxCovSelectedQvector const& events,
-                                                      o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                                      o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                                       MyBarrelTracksWithCovWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithCovQvectorCentr, GkTrackFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
   }
 
   void processBarrelOnlySkimmedWithGlobalMult(MyEventsVtxCovGlobalMultSelected const& events,
-                                              o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs,
+                                              o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs,
                                               MyBarrelTracksWithCovWithAmbiguities const& barrelTracks)
   {
     runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithCov, GkTrackFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks);
@@ -3547,14 +3375,14 @@ struct AnalysisSameEventPairing {
   }
 
   void processElectronMuonSkimmed(MyEventsVtxCovSelected const& events,
-                                  o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs, MyBarrelTracksWithCovWithAmbiguities const& barrelTracks,
+                                  o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs, MyBarrelTracksWithCovWithAmbiguities const& barrelTracks,
                                   o2::soa::Join<o2::aod::ReducedMuonsAssoc, o2::aod::MuonTrackCuts> const& muonAssocs, MyMuonTracksWithCovWithAmbiguities const& muons)
   {
     runEmuSameEventPairing<true, VarManager::kElectronMuon, GkEventFillMapWithCov, GkTrackFillMapWithCov, GkMuonFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks, muonAssocsPerCollision, muonAssocs, muons);
   }
 
   void processMixingAllSkimmed(o2::soa::Filtered<MyEventsHashSelected>& events, // o2-linter: disable=const-ref-in-process
-                               o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& trackAssocs, MyBarrelTracksWithCov const& tracks,
+                               o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& trackAssocs, MyBarrelTracksWithCov const& tracks,
                                o2::soa::Join<o2::aod::ReducedMuonsAssoc, o2::aod::MuonTrackCuts> const& muonAssocs, MyMuonTracksWithCovWithAmbiguities const& muons)
   {
     runSameSideMixing<PairTypeEE, GkEventFillMap>(events, trackAssocs, tracks, trackAssocsPerCollision);
@@ -3562,25 +3390,25 @@ struct AnalysisSameEventPairing {
   }
 
   void processMixingBarrelSkimmed(o2::soa::Filtered<MyEventsHashSelected>& events, // o2-linter: disable=const-ref-in-process
-                                  o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& trackAssocs, o2::aod::ReducedTracks const& tracks)
+                                  o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& trackAssocs, o2::aod::ReducedTracks const& tracks)
   {
     runSameSideMixing<PairTypeEE, GkEventFillMap>(events, trackAssocs, tracks, trackAssocsPerCollision);
   }
 
   void processMixingBarrelSkimmedFlow(o2::soa::Filtered<MyEventsVtxCovSelectedQvectorWithHash>& events, // o2-linter: disable=const-ref-in-process
-                                      o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& trackAssocs, o2::aod::ReducedTracks const& tracks)
+                                      o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& trackAssocs, o2::aod::ReducedTracks const& tracks)
   {
     runSameSideMixing<PairTypeEE, GkEventFillMapWithMultExtraWithQVector>(events, trackAssocs, tracks, trackAssocsPerCollision);
   }
 
   void processMixingBarrelWithQvectorCentrSkimmedNoCov(o2::soa::Filtered<MyEventsHashSelectedQvectorCentr>& events, // o2-linter: disable=const-ref-in-process
-                                                       o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& trackAssocs, MyBarrelTracksWithAmbiguities const& tracks)
+                                                       o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& trackAssocs, MyBarrelTracksWithAmbiguities const& tracks)
   {
     runSameSideMixing<PairTypeEE, GkEventFillMapWithQvectorCentr>(events, trackAssocs, tracks, trackAssocsPerCollision);
   }
 
   void processMixingBarrelSkimmedGlobalMult(o2::soa::Filtered<MyEventsWithGlobalMultHash>& events, // o2-linter: disable=const-ref-in-process
-                                            o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& trackAssocs, o2::aod::ReducedTracks const& tracks)
+                                            o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& trackAssocs, o2::aod::ReducedTracks const& tracks)
   {
     runSameSideMixing<PairTypeEE, GkEventFillMapWithCov>(events, trackAssocs, tracks, trackAssocsPerCollision);
   }
@@ -3598,7 +3426,7 @@ struct AnalysisSameEventPairing {
   }
 
   void processMixingElectronMuonSkimmed(o2::soa::Filtered<MyEventsHashSelected>& events, // o2-linter: disable=const-ref-in-process
-                                        o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::Prefilter> const& barrelAssocs, o2::aod::ReducedTracks const& barrelTracks,
+                                        o2::soa::Join<o2::aod::ReducedTracksAssoc, o2::aod::BarrelTrackCuts, o2::aod::PrefilterSkimmed> const& barrelAssocs, o2::aod::ReducedTracks const& barrelTracks,
                                         o2::soa::Join<o2::aod::ReducedMuonsAssoc, o2::aod::MuonTrackCuts> const& muonAssocs, MyMuonTracksWithCovWithAmbiguities const& muons)
   {
     runEmuSameSideMixing<GkEventFillMap>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks, muonAssocsPerCollision, muonAssocs, muons);
@@ -4388,7 +4216,7 @@ struct AnalysisAsymmetricPairing {
 // Dileptons produced with all the selection cuts specified in the same-event pairing task are combined with the
 //   tracks passing the fConfigTrackCut cut. The dileptons cuts from the same-event pairing task are auto-detected
 struct AnalysisDileptonTrack {
-  o2::framework::Produces<o2::aod::BmesonCandidates> tableBMesons;
+  o2::framework::Produces<o2::aod::BmesonCandidatesSkimmed> tableBMesons;
   o2::framework::Produces<o2::aod::JPsiMuonCandidates> dileptonTrackTable;
   o2::framework::OutputObj<THashList> fOutputList{"output"};
 
@@ -4414,7 +4242,7 @@ struct AnalysisDileptonTrack {
   o2::framework::Configurable<bool> cfgUseMCRapcut{"cfgUseMCRapcut", false, "Use Rap cut for dileptons used in the triplet vertexing"};
   o2::framework::Configurable<bool> cfgEnergycorrelator{"cfgEnergycorrelator", false, "Add some hist for energy correlator study"};
   o2::framework::Configurable<bool> cfgApplyMassEC{"cfgApplyMassEC", false, "Apply fit mass for sideband for the energy correlator study"};
-  o2::framework::Configurable<bool> cfgtableBMesons{"cfgtableBMesons", false, "Write out B mesons table for ML analysis"};
+  o2::framework::Configurable<bool> cfgBMesonsTable{"cfgBMesonsTable", false, "Write out B mesons table for ML analysis"};
   o2::framework::Configurable<std::vector<float>> cfgTFitmassEC{"cfgTFitmassEC", std::vector<float>{-0.541438, 2.8, 3.2}, "parameter from the fit fuction and fit range"};
   o2::framework::Configurable<std::vector<float>> cfgTransRange{"cfgTransRange", std::vector<float>{0.333333, 0.666667}, "Transverse region for the energy correlstor analysis"};
 
@@ -4716,10 +4544,10 @@ struct AnalysisDileptonTrack {
     if (!listAccs) {
       LOG(fatal) << "Problem getting TList object with efficiencies!";
     }
-    hEfficiencyDilepton = dynamic_cast<TH2F*>(listAccs->FindObject("hEfficiencyDilepton"));
-    hEfficiencyHadron = dynamic_cast<TH2F*>(listAccs->FindObject("hEfficiencyHadron"));
-    hAcceptanceRec = dynamic_cast<TH2F*>(listAccs->FindObject("hAcceptanceRec"));
-    hAcceptanceGen = dynamic_cast<TH2F*>(listAccs->FindObject("hAcceptanceGen"));
+    hEfficiencyDilepton = dynamic_cast<TH2F*>(listAccs->FindObject("hEfficiency_dilepton"));
+    hEfficiencyHadron = dynamic_cast<TH2F*>(listAccs->FindObject("hEfficiency_hadron"));
+    hAcceptanceRec = dynamic_cast<TH2F*>(listAccs->FindObject("hAcceptance_rec"));
+    hAcceptanceGen = dynamic_cast<TH2F*>(listAccs->FindObject("hAcceptance_gen"));
     hMasswindow = dynamic_cast<TH1F*>(listAccs->FindObject("hMasswindow"));
     if (!hAcceptanceRec || !hAcceptanceGen || !hEfficiencyDilepton || !hEfficiencyHadron || !hMasswindow) {
       LOG(fatal) << "Problem getting histograms from the TList object with efficiencies!";
@@ -4839,7 +4667,7 @@ struct AnalysisDileptonTrack {
           }
 
           // table to be written out for ML analysis
-          if (cfgtableBMesons) {
+          if (cfgBMesonsTable) {
             tableBMesons(event.runNumber(), event.globalIndex(), event.timestamp(), fValuesHadron[VarManager::kPairMass], dilepton.mass(), fValuesHadron[VarManager::kDeltaMass], fValuesHadron[VarManager::kPairPt], fValuesHadron[VarManager::kPairEta], fValuesHadron[VarManager::kPairPhi], fValuesHadron[VarManager::kPairRap],
                          fValuesHadron[VarManager::kVertexingLxy], fValuesHadron[VarManager::kVertexingLxyz], fValuesHadron[VarManager::kVertexingLz],
                          fValuesHadron[VarManager::kVertexingTauxy], fValuesHadron[VarManager::kVertexingTauz], fValuesHadron[VarManager::kCosPointingAngle],

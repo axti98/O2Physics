@@ -21,6 +21,7 @@
 #include "PWGDQ/Core/MixingHandler.h"
 #include "PWGDQ/Core/MixingLibrary.h"
 #include "PWGDQ/Core/VarManager.h"
+#include "PWGDQ/DataModel/ReducedAnalysisTables.h"
 #include "PWGDQ/DataModel/ReducedInfoTables.h"
 
 #include "Common/CCDB/RCTSelectionFlags.h"
@@ -82,147 +83,6 @@ using namespace o2::framework;
 using namespace o2::framework::expressions;
 using namespace o2::aod;
 using namespace o2::common::core;
-
-namespace o2::aod
-{
-namespace dqanalysisflags
-{
-DECLARE_SOA_COLUMN(MixingHash, mixingHash, int);                 //! Hash used in event mixing
-DECLARE_SOA_BITMAP_COLUMN(IsEventSelected, isEventSelected, 32); //! Event decision
-
-DECLARE_SOA_BITMAP_COLUMN(IsBarrelSelected, isBarrelSelected, 32);                   //! Barrel track decisions
-DECLARE_SOA_COLUMN(BarrelAmbiguityInBunch, barrelAmbiguityInBunch, int8_t);          //! Barrel track in-bunch ambiguity
-DECLARE_SOA_COLUMN(BarrelAmbiguityOutOfBunch, barrelAmbiguityOutOfBunch, int8_t);    //! Barrel track out of bunch ambiguity
-DECLARE_SOA_BITMAP_COLUMN(IsBarrelSelectedPrefilter, isBarrelSelectedPrefilter, 32); //! Barrel prefilter decisions (joinable to o2::aod::ReducedTracksAssoc)
-
-DECLARE_SOA_BITMAP_COLUMN(IsMuonSelected, isMuonSelected, 32);                //! Muon track decisions (joinable to o2::aod::ReducedMuonsAssoc)
-DECLARE_SOA_COLUMN(MuonAmbiguityInBunch, muonAmbiguityInBunch, int8_t);       //! Muon track in-bunch ambiguity
-DECLARE_SOA_COLUMN(MuonAmbiguityOutOfBunch, muonAmbiguityOutOfBunch, int8_t); //! Muon track out of bunch ambiguity
-
-// Bcandidate columns
-DECLARE_SOA_COLUMN(RunNumber, runNumber, uint64_t);
-DECLARE_SOA_COLUMN(EventIdx, eventIdx, uint64_t);
-DECLARE_SOA_COLUMN(EventTimestamp, eventTimestamp, uint64_t);
-DECLARE_SOA_COLUMN(MassBcandidate, massBcandidate, float);
-DECLARE_SOA_COLUMN(MassDileptonCandidate, massDileptonCandidate, float);
-DECLARE_SOA_COLUMN(DeltaMassBcandidate, deltaMassBcandidate, float);
-DECLARE_SOA_COLUMN(PtBCandidate, ptBCandidate, float);
-DECLARE_SOA_COLUMN(EtaBcandidate, etaBcandidate, float);
-DECLARE_SOA_COLUMN(PhiBcandidate, phiBcandidate, float);
-DECLARE_SOA_COLUMN(RapBcandidate, rapBcandidate, float);
-DECLARE_SOA_COLUMN(LxyBcandidate, lxyBcandidate, float);
-DECLARE_SOA_COLUMN(LxyBcandidateErr, lxyBcandidateErr, float);
-DECLARE_SOA_COLUMN(LxyzBcandidate, lxyzBcandidate, float);
-DECLARE_SOA_COLUMN(LxyzBcandidateErr, lxyzBcandidateErr, float);
-DECLARE_SOA_COLUMN(LzBcandidate, lzBcandidate, float);
-DECLARE_SOA_COLUMN(LzBcandidateErr, lzBcandidateErr, float);
-DECLARE_SOA_COLUMN(TauxyBcandidate, tauxyBcandidate, float);
-DECLARE_SOA_COLUMN(TauxyBcandidateErr, tauxyBcandidateErr, float);
-DECLARE_SOA_COLUMN(TauzBcandidate, tauzBcandidate, float);
-DECLARE_SOA_COLUMN(TauzBcandidateErr, tauzBcandidateErr, float);
-DECLARE_SOA_COLUMN(CosPBcandidate, cosPBcandidate, float);
-DECLARE_SOA_COLUMN(Chi2Bcandidate, chi2Bcandidate, float);
-DECLARE_SOA_COLUMN(GlobalIndexassoc, globalIndexassoc, uint64_t);
-DECLARE_SOA_COLUMN(GlobalIndexleg1, globalIndexleg1, uint64_t);
-DECLARE_SOA_COLUMN(GlobalIndexleg2, globalIndexleg2, uint64_t);
-DECLARE_SOA_COLUMN(Ptassoc, ptassoc, float);
-DECLARE_SOA_COLUMN(PINassoc, pINassoc, float);
-DECLARE_SOA_COLUMN(Etaassoc, etaassoc, float);
-DECLARE_SOA_COLUMN(Phiassoc, phiassoc, float);
-DECLARE_SOA_COLUMN(Ptpair, ptpair, float);
-DECLARE_SOA_COLUMN(Etapair, etapair, float);
-DECLARE_SOA_COLUMN(Ptleg1, ptleg1, float);
-DECLARE_SOA_COLUMN(PINleg1, pINleg1, float);
-DECLARE_SOA_COLUMN(Etaleg1, etaleg1, float);
-DECLARE_SOA_COLUMN(Phileg1, phileg1, float);
-DECLARE_SOA_COLUMN(Ptleg2, ptleg2, float);
-DECLARE_SOA_COLUMN(PINleg2, pINleg2, float);
-DECLARE_SOA_COLUMN(Etaleg2, etaleg2, float);
-DECLARE_SOA_COLUMN(Phileg2, phileg2, float);
-DECLARE_SOA_COLUMN(TpcNSigmaKaAssoc, tpcNSigmaKaAssoc, float);
-DECLARE_SOA_COLUMN(TpcNSigmaPiAssoc, tpcNSigmaPiAssoc, float);
-DECLARE_SOA_COLUMN(TpcNSigmaPrAssoc, tpcNSigmaPrAssoc, float);
-DECLARE_SOA_COLUMN(TofNSigmaKaAssoc, tofNSigmaKaAssoc, float);
-DECLARE_SOA_COLUMN(TpcNSigmaElLeg1, tpcNSigmaElLeg1, float);
-DECLARE_SOA_COLUMN(TpcNSigmaPiLeg1, tpcNSigmaPiLeg1, float);
-DECLARE_SOA_COLUMN(TpcNSigmaPrLeg1, tpcNSigmaPrLeg1, float);
-DECLARE_SOA_COLUMN(TpcNSigmaElLeg2, tpcNSigmaElLeg2, float);
-DECLARE_SOA_COLUMN(TpcNSigmaPiLeg2, tpcNSigmaPiLeg2, float);
-DECLARE_SOA_COLUMN(TpcNSigmaPrLeg2, tpcNSigmaPrLeg2, float);
-DECLARE_SOA_COLUMN(ItsClusterMapAssoc, itsClusterMapAssoc, uint8_t);
-DECLARE_SOA_COLUMN(ItsClusterMapLeg1, itsClusterMapLeg1, uint8_t);
-DECLARE_SOA_COLUMN(ItsClusterMapLeg2, itsClusterMapLeg2, uint8_t);
-DECLARE_SOA_COLUMN(ItsChi2Assoc, itsChi2Assoc, float);
-DECLARE_SOA_COLUMN(ItsChi2Leg1, itsChi2Leg1, float);
-DECLARE_SOA_COLUMN(ItsChi2Leg2, itsChi2Leg2, float);
-DECLARE_SOA_COLUMN(TpcNclsAssoc, tpcNclsAssoc, float);
-DECLARE_SOA_COLUMN(TpcNclsLeg1, tpcNclsLeg1, float);
-DECLARE_SOA_COLUMN(TpcNclsLeg2, tpcNclsLeg2, float);
-DECLARE_SOA_COLUMN(TpcChi2Assoc, tpcChi2Assoc, float);
-DECLARE_SOA_COLUMN(TpcChi2Leg1, tpcChi2Leg1, float);
-DECLARE_SOA_COLUMN(TpcChi2Leg2, tpcChi2Leg2, float);
-DECLARE_SOA_BITMAP_COLUMN(IsJpsiFromBSelected, isJpsiFromBSelected, 32);
-DECLARE_SOA_COLUMN(DeltaEta, deltaEta, float);
-DECLARE_SOA_COLUMN(DeltaPhi, deltaPhi, float);
-
-DECLARE_SOA_COLUMN(Massee, massee, float);
-DECLARE_SOA_COLUMN(Etaee, etaee, float);
-DECLARE_SOA_COLUMN(Rapee, rapee, float);
-DECLARE_SOA_COLUMN(Phiee, phiee, float);
-DECLARE_SOA_COLUMN(Ptee, ptee, float);
-DECLARE_SOA_COLUMN(Lxyee, lxyee, float);
-DECLARE_SOA_COLUMN(LxyeePoleMass, lxyeePoleMass, float);
-DECLARE_SOA_COLUMN(Lzee, lzee, float);
-DECLARE_SOA_COLUMN(LxyeePoleMassPVrecomputed, lxyeePoleMassPVrecomputed, float);
-DECLARE_SOA_COLUMN(Vx, vx, float);
-DECLARE_SOA_COLUMN(Vy, vy, float);
-DECLARE_SOA_COLUMN(Vz, vz, float);
-DECLARE_SOA_COLUMN(DcaXY1, dcaXY1, float);
-DECLARE_SOA_COLUMN(DcaZ1, dcaZ1, float);
-DECLARE_SOA_COLUMN(DcaXY2, dcaXY2, float);
-DECLARE_SOA_COLUMN(DcaZ2, dcaZ2, float);
-DECLARE_SOA_COLUMN(MultiplicityFT0A, multiplicityFT0A, float);
-DECLARE_SOA_COLUMN(MultiplicityFT0C, multiplicityFT0C, float);
-DECLARE_SOA_COLUMN(PercentileFT0M, percentileFT0M, float);
-DECLARE_SOA_COLUMN(MultiplicityNContrib, multiplicityNContrib, float);
-DECLARE_SOA_COLUMN(AmbiguousInBunchPairs, ambiguousInBunchPairs, bool);
-DECLARE_SOA_COLUMN(AmbiguousOutOfBunchPairs, ambiguousOutOfBunchPairs, bool);
-DECLARE_SOA_COLUMN(CorrAssoc, corrAssoc, bool);
-} // namespace dqanalysisflags
-
-DECLARE_SOA_TABLE(EventCuts, "AOD", "DQANAEVCUTS", dqanalysisflags::IsEventSelected);
-DECLARE_SOA_TABLE(MixingHashes, "AOD", "DQANAMIXHASHA", dqanalysisflags::MixingHash);
-DECLARE_SOA_TABLE(BarrelTrackCuts, "AOD", "DQANATRKCUTS", dqanalysisflags::IsBarrelSelected);
-DECLARE_SOA_TABLE(BarrelAmbiguities, "AOD", "DQBARRELAMB", dqanalysisflags::BarrelAmbiguityInBunch, dqanalysisflags::BarrelAmbiguityOutOfBunch);
-DECLARE_SOA_TABLE(Prefilter, "AOD", "DQPREFILTER", dqanalysisflags::IsBarrelSelectedPrefilter);
-DECLARE_SOA_TABLE(MuonTrackCuts, "AOD", "DQANAMUONCUTS", dqanalysisflags::IsMuonSelected);                                               //! joinable to FwdTrackAssoc
-DECLARE_SOA_TABLE(MuonAmbiguities, "AOD", "DQMUONAMB", dqanalysisflags::MuonAmbiguityInBunch, dqanalysisflags::MuonAmbiguityOutOfBunch); //! joinable to FwdTracks
-
-DECLARE_SOA_TABLE(JPsieeCandidates, "AOD", "DQPSEUDOPROPER",
-                  dqanalysisflags::Massee, dqanalysisflags::Ptee, dqanalysisflags::Etaee, dqanalysisflags::Rapee, dqanalysisflags::Phiee,
-                  dqanalysisflags::Lxyee, dqanalysisflags::LxyeePoleMass, dqanalysisflags::Lzee, dqanalysisflags::LxyeePoleMassPVrecomputed,
-                  dqanalysisflags::Vx, dqanalysisflags::Vy, dqanalysisflags::Vz, dqanalysisflags::DcaXY1, dqanalysisflags::DcaZ1, dqanalysisflags::ItsClusterMapLeg1, dqanalysisflags::TpcNSigmaElLeg1, dqanalysisflags::DcaXY2, dqanalysisflags::DcaZ2, dqanalysisflags::ItsClusterMapLeg2, dqanalysisflags::TpcNSigmaElLeg2,
-                  dqanalysisflags::AmbiguousInBunchPairs, dqanalysisflags::AmbiguousOutOfBunchPairs, dqanalysisflags::MultiplicityFT0A, dqanalysisflags::MultiplicityFT0C, dqanalysisflags::PercentileFT0M, dqanalysisflags::MultiplicityNContrib);
-
-DECLARE_SOA_TABLE(BmesonCandidates, "AOD", "DQBMESONS",
-                  dqanalysisflags::RunNumber, dqanalysisflags::EventIdx, dqanalysisflags::EventTimestamp,
-                  dqanalysisflags::MassBcandidate, dqanalysisflags::MassDileptonCandidate, dqanalysisflags::DeltaMassBcandidate,
-                  dqanalysisflags::PtBCandidate, dqanalysisflags::EtaBcandidate, dqanalysisflags::PhiBcandidate, dqanalysisflags::RapBcandidate,
-                  dqanalysisflags::LxyBcandidate, dqanalysisflags::LxyBcandidateErr, dqanalysisflags::LxyzBcandidate, dqanalysisflags::LxyzBcandidateErr,
-                  dqanalysisflags::LzBcandidate, dqanalysisflags::LzBcandidateErr, dqanalysisflags::TauxyBcandidate, dqanalysisflags::TauxyBcandidateErr,
-                  dqanalysisflags::TauzBcandidate, dqanalysisflags::TauzBcandidateErr, dqanalysisflags::CosPBcandidate, dqanalysisflags::Chi2Bcandidate,
-                  dqanalysisflags::GlobalIndexassoc, dqanalysisflags::GlobalIndexleg1, dqanalysisflags::GlobalIndexleg2,
-                  dqanalysisflags::PINassoc, dqanalysisflags::Etaassoc, dqanalysisflags::Ptpair, dqanalysisflags::Etapair,
-                  dqanalysisflags::PINleg1, dqanalysisflags::Etaleg1, dqanalysisflags::PINleg2, dqanalysisflags::Etaleg2,
-                  dqanalysisflags::TpcNSigmaKaAssoc, dqanalysisflags::TpcNSigmaPiAssoc, dqanalysisflags::TpcNSigmaPrAssoc, dqanalysisflags::TofNSigmaKaAssoc,
-                  dqanalysisflags::TpcNSigmaElLeg1, dqanalysisflags::TpcNSigmaPiLeg1, dqanalysisflags::TpcNSigmaPrLeg1,
-                  dqanalysisflags::TpcNSigmaElLeg2, dqanalysisflags::TpcNSigmaPiLeg2, dqanalysisflags::TpcNSigmaPrLeg2,
-                  dqanalysisflags::ItsClusterMapAssoc, dqanalysisflags::ItsClusterMapLeg1, dqanalysisflags::ItsClusterMapLeg2,
-                  dqanalysisflags::ItsChi2Assoc, dqanalysisflags::ItsChi2Leg1, dqanalysisflags::ItsChi2Leg2,
-                  dqanalysisflags::TpcNclsAssoc, dqanalysisflags::TpcNclsLeg1, dqanalysisflags::TpcNclsLeg2,
-                  dqanalysisflags::TpcChi2Assoc, dqanalysisflags::TpcChi2Leg1, dqanalysisflags::TpcChi2Leg2,
-                  dqanalysisflags::IsJpsiFromBSelected, dqanalysisflags::IsBarrelSelected);
-} // namespace o2::aod
 
 // Using definitions (data-only)
 using MyEvents = soa::Join<aod::Collisions, aod::EvSels, aod::Mults, aod::MultsExtra>;
@@ -902,7 +762,7 @@ struct AnalysisTrackSelection {
     runTrackSelection<GkEventFillMapWithMults, GkTrackFillMapWithCovPIDExtra>(assocs, bcs, events, tracks);
   }
 
-  void processWithCovAndGlobalMult(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsSelected const& events, MyBarrelTracksWithCov const& tracks)
+  void processWithCovAndGlobalMult(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsGlobalMultSelected const& events, MyBarrelTracksWithCov const& tracks)
   {
     runTrackSelection<GkEventFillMapWithMults, GkTrackFillMapWithCovPIDExtra>(assocs, bcs, events, tracks);
   }
@@ -1832,6 +1692,24 @@ struct AnalysisSameEventPairing {
                                 VarManager::fgValues[VarManager::kVertexingTauzProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjected],
                                 VarManager::fgValues[VarManager::kVertexingLzProjected], VarManager::fgValues[VarManager::kVertexingLxyProjected]);
             }
+            constexpr bool EventHasVtxCovForTable = ((TEventFillMap & VarManager::ObjTypes::ReducedEventVtxCov) > 0);
+            if constexpr (EventHasVtxCovForTable) {
+              const bool ambiInBunch = (twoTrackFilter & (1u << 28)) || (twoTrackFilter & (1u << 29));
+              const bool ambiOutOfBunch = (twoTrackFilter & (1u << 30)) || (twoTrackFilter & (1u << 31));
+              // kVertexingProcCode == 0: the fit failed; FillPairVertexing then returns early without updating the
+              // projected / pseudo-proper / pointing-angle variables, so they would be stale -> skip the pair
+              if (t1.sign() * t2.sign() < 0) {
+                promptNonPromptSepTable(twoTrackFilter, 0u,
+                                        VarManager::fgValues[VarManager::kMass], VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kRap], VarManager::fgValues[VarManager::kPhi],
+                                        VarManager::fgValues[VarManager::kVertexingTauxyProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMass], VarManager::fgValues[VarManager::kVertexingTauzProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMassRecalculatePV], VarManager::fgValues[VarManager::kVertexingTauxyErr], VarManager::fgValues[VarManager::kVertexingTauzErr],
+                                        VarManager::fgValues[VarManager::kVertexingLxyProjected], VarManager::fgValues[VarManager::kVertexingLxyOverErr], VarManager::fgValues[VarManager::kVertexingLxyz], VarManager::fgValues[VarManager::kVertexingLxyzOverErr], VarManager::fgValues[VarManager::kVertexingChi2PCA], VarManager::fgValues[VarManager::kCosPointingAngle],
+                                        VarManager::fgValues[VarManager::kVtxX], VarManager::fgValues[VarManager::kVtxY], VarManager::fgValues[VarManager::kVtxZ],
+                                        t1.pt(), t1.eta(), VarManager::fgValues[VarManager::kDCAxy1], VarManager::fgValues[VarManager::kDCAz1], VarManager::fgValues[VarManager::kDCAxyOverSig1], VarManager::fgValues[VarManager::kDCAzOverSig1], t1.itsClusterMap(), t1.itsChi2NCl(),
+                                        t2.pt(), t2.eta(), VarManager::fgValues[VarManager::kDCAxy2], VarManager::fgValues[VarManager::kDCAz2], VarManager::fgValues[VarManager::kDCAxyOverSig2], VarManager::fgValues[VarManager::kDCAzOverSig2], t2.itsClusterMap(), t2.itsChi2NCl(),
+                                        ambiInBunch, ambiOutOfBunch, true,
+                                        VarManager::fgValues[VarManager::kMultFT0C], VarManager::fgValues[VarManager::kCentFT0C], VarManager::fgValues[VarManager::kVtxNcontribReal]);
+              }
+            }
           }
 
           if constexpr (EventHasQvector) {
@@ -1846,10 +1724,6 @@ struct AnalysisSameEventPairing {
           if (twoTrackFilter & (1u << static_cast<uint32_t>(icut))) {
             if (sign1 * sign2 < 0) { // opposite sign pairs
               fHistMan->FillHistClass(histNames[icut][0].Data(), static_cast<float*>(VarManager::fgValues));
-              promptNonPromptSepTable(VarManager::fgValues[VarManager::kMass], VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kRap], VarManager::fgValues[VarManager::kPhi],
-                                      VarManager::fgValues[VarManager::kVertexingTauxyProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMass], VarManager::fgValues[VarManager::kVertexingTauzProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMassRecalculatePV],
-                                      VarManager::fgValues[VarManager::kVtxX], VarManager::fgValues[VarManager::kVtxY], VarManager::fgValues[VarManager::kVtxZ], VarManager::fgValues[VarManager::kDCAxy1], VarManager::fgValues[VarManager::kDCAz1], VarManager::fgValues[VarManager::kITSclusterMap1], VarManager::fgValues[VarManager::kTPCnSigmaEl1], VarManager::fgValues[VarManager::kDCAxy2], VarManager::fgValues[VarManager::kDCAz2], VarManager::fgValues[VarManager::kITSclusterMap2], VarManager::fgValues[VarManager::kTPCnSigmaEl2],
-                                      isAmbiInBunch, isAmbiOutOfBunch, VarManager::fgValues[VarManager::kMultFT0A], VarManager::fgValues[VarManager::kMultFT0C], VarManager::fgValues[VarManager::kCentFT0M], VarManager::fgValues[VarManager::kVtxNcontribReal]);
               if (fConfigOptions.cfgQA) {
                 if (isAmbiInBunch) {
                   fHistMan->FillHistClass(histNames[icut][3].Data(), static_cast<float*>(VarManager::fgValues));
