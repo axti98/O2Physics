@@ -152,6 +152,8 @@ inline constexpr int NumDalitzSelections = 8;
 
 inline constexpr int NumTPCPostCalibrationTypes = 4;
 
+inline constexpr int MinMixNSelEdges = 2;
+
 // Track defaults
 inline constexpr int NumDCAPars = 2;
 inline constexpr int IndexDCAxy = 0;
@@ -216,6 +218,10 @@ inline constexpr double InvalidZnEnergy = -1.e12;
 inline constexpr int ZDCNeutronNTowers = 4;
 
 inline constexpr float CurvatureNormalizationFactor = 2.466;
+
+// Machine Learning
+inline constexpr int BdtPrompt = 1;
+inline constexpr int BdtNonPrompt = 1;
 
 // Hadron defaults
 inline constexpr float InitialHadronMass = 0.0f;

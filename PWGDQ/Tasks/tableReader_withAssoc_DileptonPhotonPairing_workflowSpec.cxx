@@ -393,7 +393,7 @@ struct AnalysisDileptonPhoton {
       fHistME.emplace_back(Form("DileptonPhotonME_%s", name.Data()));
       fHistMEAcc.emplace_back(Form("DileptonPhotonMEAcc_%s", name.Data()));
       if (isSE) {
-        DefineHistograms(fHistMan, fHistDilepton.back(), ""); // standard DQ pair histograms ("DileptonsSelected" classes)
+        defineHistograms(fHistMan, fHistDilepton.back(), ""); // standard DQ pair histograms ("DileptonsSelected" classes)
         addHistClass(fHistSE.back().Data(), "dilepton-photon-mass");
         if (fConfigAcceptanceCut) {
           addHistClass(fHistSEAcc.back().Data(), "dilepton-photon-mass");
@@ -437,7 +437,7 @@ struct AnalysisDileptonPhoton {
         fHistSEAccMC.emplace_back();
         for (auto const* sig : fRecSignalsDilepton) {
           fHistDileptonMC.back().emplace_back(Form("DileptonsSelected_%s_matchedMC_%s", name.Data(), sig->GetName()));
-          DefineHistograms(fHistMan, fHistDileptonMC.back().back(), "");
+          defineHistograms(fHistMan, fHistDileptonMC.back().back(), "");
         }
         for (auto const* sig : fRecSignalsTriplet) {
           fHistSEMC.back().emplace_back(Form("DileptonPhoton_%s_matchedMC_%s", name.Data(), sig->GetName()));
@@ -686,9 +686,9 @@ struct AnalysisDileptonPhoton {
       VarManager::ResetValues(0, VarManager::kNVars, fValuesDilepton);
       VarManager::ResetValues(0, VarManager::kNVars, fValuesPhoton);
       VarManager::ResetValues(0, VarManager::kNVars, fValuesTriplet);
-      VarManager::FillEvent<gkEventFillMapWithCov>(event, fValuesDilepton);
-      VarManager::FillEvent<gkEventFillMapWithCov>(event, fValuesPhoton);
-      VarManager::FillEvent<gkEventFillMapWithCov>(event, fValuesTriplet);
+      VarManager::FillEvent<GkEventFillMapWithCov>(event, fValuesDilepton);
+      VarManager::FillEvent<GkEventFillMapWithCov>(event, fValuesPhoton);
+      VarManager::FillEvent<GkEventFillMapWithCov>(event, fValuesTriplet);
 
       auto evPhotons = photons.sliceBy(photonsPerEvent, event.globalIndex());
       auto evDileptons = dileptons.sliceBy(dielectronsPerEvent, event.globalIndex());
@@ -806,11 +806,11 @@ struct AnalysisDileptonPhoton {
 
       // dileptons of event 1 x photons of event 2
       VarManager::ResetValues(0, VarManager::kNVars, fValuesTriplet);
-      VarManager::FillEvent<gkEventFillMap>(event1, fValuesTriplet);
+      VarManager::FillEvent<GkEventFillMap>(event1, fValuesTriplet);
       pairDileptonsPhotons<true>(dil1, pho2, sel2, tracks);
       // dileptons of event 2 x photons of event 1
       VarManager::ResetValues(0, VarManager::kNVars, fValuesTriplet);
-      VarManager::FillEvent<gkEventFillMap>(event2, fValuesTriplet);
+      VarManager::FillEvent<GkEventFillMap>(event2, fValuesTriplet);
       pairDileptonsPhotons<true>(dil2, pho1, sel1, tracks);
     }
   }
