@@ -1096,7 +1096,7 @@ struct AnalysisMuonSelection {
   o2::framework::OutputObj<THashList> fOutputList{"output"};
 
   o2::framework::Configurable<std::string> cfgMuonCuts{"cfgMuonCuts", "muonQualityCuts", "Comma separated list of muon cuts"};
-  o2::framework::Configurable<std::string> cfgBarrelTrackCutsJSON{"cfgBarrelTrackCutsJSON", "", "Additional list of muon cuts in JSON format"};
+  o2::framework::Configurable<std::string> cfgMuonCutsJSON{"cfgMuonCutsJSON", "", "Additional list of muon cuts in JSON format"};
   o2::framework::Configurable<bool> cfgQA{"cfgQA", false, "If true, fill QA histograms"};
   o2::framework::Configurable<std::string> cfgAddMuonHistogram{"cfgAddMuonHistogram", "", "Comma separated list of histograms"};
   o2::framework::Configurable<std::string> cfgAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
@@ -1131,7 +1131,7 @@ struct AnalysisMuonSelection {
       }
     }
     // extra cuts from JSON
-    TString addCutsStr = cfgBarrelTrackCutsJSON.value;
+    TString addCutsStr = cfgMuonCutsJSON.value;
     if (addCutsStr != "") {
       std::vector<AnalysisCut*> addCuts = o2::aod::dqcuts::getCutsFromJSON(addCutsStr.Data());
       for (auto const& t : addCuts) {
@@ -4395,7 +4395,7 @@ struct AnalysisDileptonTrack {
   o2::framework::Configurable<float> cfgDileptonTauxyCut{"cfgDileptonTauxyCut", -10000, "Tauxy cut for dileptons used to select the non-prompt Jpsi"};
   o2::framework::Configurable<bool> cfgUseKFVertexing{"cfgUseKFVertexing", false, "Use KF Particle for secondary vertex reconstruction (DCAFitter is used by default)"};
 
-  o2::framework::Configurable<std::string> cfgAsymmetricPairingHistogramsSubgroups{"cfgAsymmetricPairingHistogramsSubgroups", "invmass,vertexing", "Comma separated list of dilepton-track histogram subgroups"};
+  o2::framework::Configurable<std::string> cfgDileptonTrackHistogramsSubgroups{"cfgDileptonTrackHistogramsSubgroups", "invmass,vertexing", "Comma separated list of dilepton-track histogram subgroups"};
   o2::framework::Configurable<std::string> cfgAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
   o2::framework::Configurable<int> cfgMixingDepth{"cfgMixingDepth", 5, "Event mixing pool depth"};
 
@@ -4629,13 +4629,13 @@ struct AnalysisDileptonTrack {
             continue;
           }
 
-          defineHistograms(fHistMan, Form("DileptonTrack_%s_%s", pairLegCutName.Data(), fTrackCutNames[iCutTrack].Data()), cfgAsymmetricPairingHistogramsSubgroups.value.data());
+          defineHistograms(fHistMan, Form("DileptonTrack_%s_%s", pairLegCutName.Data(), fTrackCutNames[iCutTrack].Data()), cfgDileptonTrackHistogramsSubgroups.value.data());
 
           if (!cfgPairingStrCommonTrackCuts.IsNull()) {
             std::unique_ptr<TObjArray> objArrayCommon(cfgPairingStrCommonTrackCuts.Tokenize(","));
             for (int iCommonCut = 0; iCommonCut < fNCommonTrackCuts; ++iCommonCut) {
               defineHistograms(fHistMan, Form("DileptonsSelected_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data()), "barrel,vertexing");
-              defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fTrackCutNames[iCutTrack].Data()), cfgAsymmetricPairingHistogramsSubgroups.value.data());
+              defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fTrackCutNames[iCutTrack].Data()), cfgDileptonTrackHistogramsSubgroups.value.data());
             }
           }
 
@@ -4643,13 +4643,13 @@ struct AnalysisDileptonTrack {
 
             for (int iPairCut = 0; iPairCut < fNPairCuts; ++iPairCut) {
               defineHistograms(fHistMan, Form("DileptonsSelected_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data()), "barrel,vertexing");
-              defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data()), cfgAsymmetricPairingHistogramsSubgroups.value.data());
+              defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data()), cfgDileptonTrackHistogramsSubgroups.value.data());
 
               if (!cfgPairingStrCommonTrackCuts.IsNull()) {
                 std::unique_ptr<TObjArray> objArrayCommon(cfgPairingStrCommonTrackCuts.Tokenize(","));
                 for (int iCommonCut = 0; iCommonCut < fNCommonTrackCuts; ++iCommonCut) {
                   defineHistograms(fHistMan, Form("DileptonsSelected_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data()), "barrel,vertexing");
-                  defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data()), cfgAsymmetricPairingHistogramsSubgroups.value.data());
+                  defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data()), cfgDileptonTrackHistogramsSubgroups.value.data());
                 }
               }
             }

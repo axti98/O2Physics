@@ -164,9 +164,6 @@ inline constexpr int RotationType1 = 1;
 inline constexpr int RotationType2 = 2;
 inline constexpr int RotationType3 = 3;
 
-inline constexpr int BdtSingleClassOutput = 1;
-inline constexpr int BdtMultiClassOutput = 3;
-
 // Bimodality defaults
 inline constexpr int BimodalMinDataSize = 3;
 inline constexpr float BimodalityInvalidBinWidth = -1.0;
@@ -221,7 +218,10 @@ inline constexpr float CurvatureNormalizationFactor = 2.466;
 
 // Machine Learning
 inline constexpr int BdtPrompt = 1;
-inline constexpr int BdtNonPrompt = 1;
+inline constexpr int BdtNonPrompt = 2;
+
+inline constexpr int BdtSingleClassOutput = 1;
+inline constexpr int BdtMultiClassOutput = 3;
 
 // Hadron defaults
 inline constexpr float InitialHadronMass = 0.0f;
