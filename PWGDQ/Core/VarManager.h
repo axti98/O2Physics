@@ -3221,8 +3221,8 @@ void VarManager::FillTrack(T const& track, float* values)
     values[kPhi] = track.phi();
     values[kCharge] = track.sign();
     if (fgUsedVars[kPhiTPCOuter]) {
-      if (track.pt() > o2::dqconstants::defaults::minPtOuterTPCReferenceR * fgMagField) {
-        values[kPhiTPCOuter] = RecoDecay::constrainAngle(track.phi() - track.sign() * (o2::constants::math::PIHalf - std::acos(o2::dqconstants::defaults::minPtOuterTPCReferenceR * fgMagField / track.pt())));
+      if (track.pt() > o2::dqconstants::defaults::MinPtOuterTPCReferenceR * fgMagField) {
+        values[kPhiTPCOuter] = RecoDecay::constrainAngle(track.phi() - track.sign() * (o2::constants::math::PIHalf - std::acos(o2::dqconstants::defaults::MinPtOuterTPCReferenceR * fgMagField / track.pt())));
       } else {
         values[kPhiTPCOuter] = o2::dqconstants::InvalidValueF;
       }
@@ -8310,8 +8310,8 @@ void VarManager::FillPairVertexingAlice3(C const& collision, T const& t1, T cons
       double t1Component = 1.0 / (1.0 + std::pow(m1 / t1.p(), 2));
       double t2Component = 1.0 / (1.0 + std::pow(m2 / t2.p(), 2));
 
-      double multipleScatteringContribution = 2 * std::pow(o2::dqconstants::defaults::multipleScatteringResLimit, 2);
-      double trackResContribution = 2 * std::pow(o2::dqconstants::defaults::trackResolutionResLimit / v12.Pt(), 2) * (1.0 / (t1Component + t2Component));
+      double multipleScatteringContribution = 2 * std::pow(o2::dqconstants::defaults::MultipleScatteringResLimit, 2);
+      double trackResContribution = 2 * std::pow(o2::dqconstants::defaults::TrackResolutionResLimit / v12.Pt(), 2) * (1.0 / (t1Component + t2Component));
 
       values[kDCAResolution] = 1.e-4 * std::sqrt(multipleScatteringContribution + trackResContribution);
       values[kDCASignificance] = values[kVertexingImpactParameter] / values[kDCAResolution];
@@ -8482,8 +8482,8 @@ void VarManager::FillTripletVertexingALICE3(C const& collision, T const& t1, T c
     double t2Component = 1.0 / (1.0 + std::pow(m2 / t2.p(), 2));
     double t3Component = 1.0 / (1.0 + std::pow(m3 / t3.p(), 2));
 
-    double multipleScatteringContribution = 2 * std::pow(o2::dqconstants::defaults::multipleScatteringResLimit, 2);
-    double trackResContribution = 2 * std::pow(o2::dqconstants::defaults::trackResolutionResLimit / v123.Pt(), 2) * (1.0 / (t1Component + t2Component + t3Component));
+    double multipleScatteringContribution = 2 * std::pow(o2::dqconstants::defaults::MultipleScatteringResLimit, 2);
+    double trackResContribution = 2 * std::pow(o2::dqconstants::defaults::TrackResolutionResLimit / v123.Pt(), 2) * (1.0 / (t1Component + t2Component + t3Component));
 
     values[kDCAResolution] = 1.e-4 * std::sqrt(multipleScatteringContribution + trackResContribution);
     values[kDCASignificance] = values[kVertexingImpactParameter] / values[kDCAResolution];

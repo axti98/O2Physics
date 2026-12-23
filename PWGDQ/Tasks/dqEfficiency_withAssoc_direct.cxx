@@ -89,24 +89,26 @@ namespace o2::aod
 {
 namespace dqanalysisflags
 {
-DECLARE_SOA_BITMAP_COLUMN(IsEventSelected, isEventSelected, 32);                     //! Event decision
+DECLARE_SOA_COLUMN(MixingHash, mixingHash, int);                 //! Hash used in event mixing
+DECLARE_SOA_BITMAP_COLUMN(IsEventSelected, isEventSelected, 32); //! Event decision
+
 DECLARE_SOA_BITMAP_COLUMN(IsBarrelSelected, isBarrelSelected, 32);                   //! Barrel track decisions
 DECLARE_SOA_COLUMN(BarrelAmbiguityInBunch, barrelAmbiguityInBunch, int8_t);          //! Barrel track in-bunch ambiguity
 DECLARE_SOA_COLUMN(BarrelAmbiguityOutOfBunch, barrelAmbiguityOutOfBunch, int8_t);    //! Barrel track out of bunch ambiguity
-DECLARE_SOA_BITMAP_COLUMN(IsBarrelSelectedPrefilter, isBarrelSelectedPrefilter, 32); //! Barrel prefilter decisions (joinable to ReducedTracksAssoc)
-/*
-DECLARE_SOA_BITMAP_COLUMN(IsMuonSelected, isMuonSelected, 32);                       //! Muon track decisions (joinable to ReducedMuonsAssoc)
-DECLARE_SOA_COLUMN(MuonAmbiguityInBunch, muonAmbiguityInBunch, int8_t);              //! Muon track in-bunch ambiguity
-DECLARE_SOA_COLUMN(MuonAmbiguityOutOfBunch, muonAmbiguityOutOfBunch, int8_t);        //! Muon track out of bunch ambiguity
-*/
-// Bcandidate columns for ML analysis of B->Jpsi+K
+DECLARE_SOA_BITMAP_COLUMN(IsBarrelSelectedPrefilter, isBarrelSelectedPrefilter, 32); //! Barrel prefilter decisions (joinable to o2::aod::ReducedTracksAssoc)
+
+DECLARE_SOA_BITMAP_COLUMN(IsMuonSelected, isMuonSelected, 32);                //! Muon track decisions (joinable to o2::aod::ReducedMuonsAssoc)
+DECLARE_SOA_COLUMN(MuonAmbiguityInBunch, muonAmbiguityInBunch, int8_t);       //! Muon track in-bunch ambiguity
+DECLARE_SOA_COLUMN(MuonAmbiguityOutOfBunch, muonAmbiguityOutOfBunch, int8_t); //! Muon track out of bunch ambiguity
+
+// Bcandidate columns
 DECLARE_SOA_COLUMN(RunNumber, runNumber, uint64_t);
 DECLARE_SOA_COLUMN(EventIdx, eventIdx, uint64_t);
 DECLARE_SOA_COLUMN(EventTimestamp, eventTimestamp, uint64_t);
-DECLARE_SOA_COLUMN(massBcandidate, MBcandidate, float);
+DECLARE_SOA_COLUMN(MassBcandidate, massBcandidate, float);
 DECLARE_SOA_COLUMN(MassDileptonCandidate, massDileptonCandidate, float);
-DECLARE_SOA_COLUMN(deltaMassBcandidate, deltaMBcandidate, float);
-DECLARE_SOA_COLUMN(pTBcandidate, PtBcandidate, float);
+DECLARE_SOA_COLUMN(DeltaMassBcandidate, deltaMassBcandidate, float);
+DECLARE_SOA_COLUMN(PtBCandidate, ptBCandidate, float);
 DECLARE_SOA_COLUMN(EtaBcandidate, etaBcandidate, float);
 DECLARE_SOA_COLUMN(PhiBcandidate, phiBcandidate, float);
 DECLARE_SOA_COLUMN(RapBcandidate, rapBcandidate, float);
@@ -120,13 +122,7 @@ DECLARE_SOA_COLUMN(TauxyBcandidate, tauxyBcandidate, float);
 DECLARE_SOA_COLUMN(TauxyBcandidateErr, tauxyBcandidateErr, float);
 DECLARE_SOA_COLUMN(TauzBcandidate, tauzBcandidate, float);
 DECLARE_SOA_COLUMN(TauzBcandidateErr, tauzBcandidateErr, float);
-DECLARE_SOA_COLUMN(MCLxyBcandidate, MClxyBcandidate, float);
-DECLARE_SOA_COLUMN(MCLxyzBcandidate, MClxyzBcandidate, float);
-DECLARE_SOA_COLUMN(MCLzBcandidate, MClzBcandidate, float);
-DECLARE_SOA_COLUMN(MCTauxyBcandidate, MCtauxyBcandidate, float);
-DECLARE_SOA_COLUMN(MCTauzBcandidate, MCtauzBcandidate, float);
 DECLARE_SOA_COLUMN(CosPBcandidate, cosPBcandidate, float);
-DECLARE_SOA_COLUMN(MCCosPBcandidate, MCcosPBcandidate, float);
 DECLARE_SOA_COLUMN(Chi2Bcandidate, chi2Bcandidate, float);
 DECLARE_SOA_COLUMN(GlobalIndexassoc, globalIndexassoc, uint64_t);
 DECLARE_SOA_COLUMN(GlobalIndexleg1, globalIndexleg1, uint64_t);
@@ -145,29 +141,28 @@ DECLARE_SOA_COLUMN(Ptleg2, ptleg2, float);
 DECLARE_SOA_COLUMN(PINleg2, pINleg2, float);
 DECLARE_SOA_COLUMN(Etaleg2, etaleg2, float);
 DECLARE_SOA_COLUMN(Phileg2, phileg2, float);
-DECLARE_SOA_COLUMN(TPCnsigmaKaassoc, tpcnsigmaKaassoc, float);
-DECLARE_SOA_COLUMN(TPCnsigmaPiassoc, tpcnsigmaPiassoc, float);
-DECLARE_SOA_COLUMN(TPCnsigmaPrassoc, tpcnsigmaPrassoc, float);
-DECLARE_SOA_COLUMN(TOFnsigmaKaassoc, tofnsigmaKaassoc, float);
-DECLARE_SOA_COLUMN(TPCnsigmaElleg1, tpcnsigmaElleg1, float);
-DECLARE_SOA_COLUMN(TPCnsigmaPileg1, tpcnsigmaPileg1, float);
-DECLARE_SOA_COLUMN(TPCnsigmaPrleg1, tpcnsigmaPrleg1, float);
-DECLARE_SOA_COLUMN(TPCnsigmaElleg2, tpcnsigmaElleg2, float);
-DECLARE_SOA_COLUMN(TPCnsigmaPileg2, tpcnsigmaPileg2, float);
-DECLARE_SOA_COLUMN(TPCnsigmaPrleg2, tpcnsigmaPrleg2, float);
-DECLARE_SOA_COLUMN(ITSClusterMapassoc, itsClusterMapassoc, uint8_t);
-DECLARE_SOA_COLUMN(ITSClusterMapleg1, itsClusterMapleg1, uint8_t);
-DECLARE_SOA_COLUMN(ITSClusterMapleg2, itsClusterMapleg2, uint8_t);
-DECLARE_SOA_COLUMN(ITSChi2assoc, itsChi2assoc, float);
-DECLARE_SOA_COLUMN(ITSChi2leg1, itsChi2leg1, float);
-DECLARE_SOA_COLUMN(ITSChi2leg2, itsChi2leg2, float);
-DECLARE_SOA_COLUMN(TPCNclsassoc, tpcNclsassoc, float);
-DECLARE_SOA_COLUMN(TPCNclsleg1, tpcNclsleg1, float);
-DECLARE_SOA_COLUMN(TPCNclsleg2, tpcNclsleg2, float);
-DECLARE_SOA_COLUMN(TPCChi2assoc, tpcChi2assoc, float);
-DECLARE_SOA_COLUMN(TPCChi2leg1, tpcChi2leg1, float);
-DECLARE_SOA_COLUMN(TPCChi2leg2, tpcChi2leg2, float);
-DECLARE_SOA_COLUMN(McFlag, mcFlag, int8_t);
+DECLARE_SOA_COLUMN(TpcNSigmaKaAssoc, tpcNSigmaKaAssoc, float);
+DECLARE_SOA_COLUMN(TpcNSigmaPiAssoc, tpcNSigmaPiAssoc, float);
+DECLARE_SOA_COLUMN(TpcNSigmaPrAssoc, tpcNSigmaPrAssoc, float);
+DECLARE_SOA_COLUMN(TofNSigmaKaAssoc, tofNSigmaKaAssoc, float);
+DECLARE_SOA_COLUMN(TpcNSigmaElLeg1, tpcNSigmaElLeg1, float);
+DECLARE_SOA_COLUMN(TpcNSigmaPiLeg1, tpcNSigmaPiLeg1, float);
+DECLARE_SOA_COLUMN(TpcNSigmaPrLeg1, tpcNSigmaPrLeg1, float);
+DECLARE_SOA_COLUMN(TpcNSigmaElLeg2, tpcNSigmaElLeg2, float);
+DECLARE_SOA_COLUMN(TpcNSigmaPiLeg2, tpcNSigmaPiLeg2, float);
+DECLARE_SOA_COLUMN(TpcNSigmaPrLeg2, tpcNSigmaPrLeg2, float);
+DECLARE_SOA_COLUMN(ItsClusterMapAssoc, itsClusterMapAssoc, uint8_t);
+DECLARE_SOA_COLUMN(ItsClusterMapLeg1, itsClusterMapLeg1, uint8_t);
+DECLARE_SOA_COLUMN(ItsClusterMapLeg2, itsClusterMapLeg2, uint8_t);
+DECLARE_SOA_COLUMN(ItsChi2Assoc, itsChi2Assoc, float);
+DECLARE_SOA_COLUMN(ItsChi2Leg1, itsChi2Leg1, float);
+DECLARE_SOA_COLUMN(ItsChi2Leg2, itsChi2Leg2, float);
+DECLARE_SOA_COLUMN(TpcNclsAssoc, tpcNclsAssoc, float);
+DECLARE_SOA_COLUMN(TpcNclsLeg1, tpcNclsLeg1, float);
+DECLARE_SOA_COLUMN(TpcNclsLeg2, tpcNclsLeg2, float);
+DECLARE_SOA_COLUMN(TpcChi2Assoc, tpcChi2Assoc, float);
+DECLARE_SOA_COLUMN(TpcChi2Leg1, tpcChi2Leg1, float);
+DECLARE_SOA_COLUMN(TpcChi2Leg2, tpcChi2Leg2, float);
 DECLARE_SOA_BITMAP_COLUMN(IsJpsiFromBSelected, isJpsiFromBSelected, 32);
 DECLARE_SOA_COLUMN(DeltaEta, deltaEta, float);
 DECLARE_SOA_COLUMN(DeltaPhi, deltaPhi, float);
@@ -178,7 +173,7 @@ DECLARE_SOA_COLUMN(Rapee, rapee, float);
 DECLARE_SOA_COLUMN(Phiee, phiee, float);
 DECLARE_SOA_COLUMN(Ptee, ptee, float);
 DECLARE_SOA_COLUMN(Lxyee, lxyee, float);
-DECLARE_SOA_COLUMN(LxyeePoleMass, lxyeepolemass, float);
+DECLARE_SOA_COLUMN(LxyeePoleMass, lxyeePoleMass, float);
 DECLARE_SOA_COLUMN(Lzee, lzee, float);
 DECLARE_SOA_COLUMN(LxyeePoleMassPVrecomputed, lxyeePoleMassPVrecomputed, float);
 DECLARE_SOA_COLUMN(Vx, vx, float);
@@ -188,13 +183,13 @@ DECLARE_SOA_COLUMN(DcaXY1, dcaXY1, float);
 DECLARE_SOA_COLUMN(DcaZ1, dcaZ1, float);
 DECLARE_SOA_COLUMN(DcaXY2, dcaXY2, float);
 DECLARE_SOA_COLUMN(DcaZ2, dcaZ2, float);
-DECLARE_SOA_COLUMN(MultiplicityFT0A, multiplicityFT0AJPsi2ee, float);
-DECLARE_SOA_COLUMN(MultiplicityFT0C, multiplicityFT0CJPsi2ee, float);
-DECLARE_SOA_COLUMN(PercentileFT0M, percentileFT0MJPsi2ee, float);
-DECLARE_SOA_COLUMN(MultiplicityNContrib, multiplicityNContribJPsi2ee, float);
-DECLARE_SOA_COLUMN(AmbiguousInBunchPairs, AmbiguousJpsiPairsInBunch, bool);
-DECLARE_SOA_COLUMN(AmbiguousOutOfBunchPairs, AmbiguousJpsiPairsOutOfBunch, bool);
-DECLARE_SOA_COLUMN(Corrassoc, corrassoc, bool);
+DECLARE_SOA_COLUMN(MultiplicityFT0A, multiplicityFT0A, float);
+DECLARE_SOA_COLUMN(MultiplicityFT0C, multiplicityFT0C, float);
+DECLARE_SOA_COLUMN(PercentileFT0M, percentileFT0M, float);
+DECLARE_SOA_COLUMN(MultiplicityNContrib, multiplicityNContrib, float);
+DECLARE_SOA_COLUMN(AmbiguousInBunchPairs, ambiguousInBunchPairs, bool);
+DECLARE_SOA_COLUMN(AmbiguousOutOfBunchPairs, ambiguousOutOfBunchPairs, bool);
+
 // Candidate columns efficiency calculation for prompt-non-prompt JPsi separation
 DECLARE_SOA_COLUMN(OniaPt, oniaPt, float);
 DECLARE_SOA_COLUMN(OniaY, oniaY, float);
@@ -202,6 +197,16 @@ DECLARE_SOA_COLUMN(OniaEta, oniaEta, float);
 DECLARE_SOA_COLUMN(OniaPhi, oniaPhi, float);
 DECLARE_SOA_COLUMN(OniaVz, oniaVz, float);
 DECLARE_SOA_COLUMN(OniaVtxZ, oniaVtxZ, float);
+
+// MC specific columns
+DECLARE_SOA_COLUMN(CorrAssoc, corrAssoc, bool);
+DECLARE_SOA_COLUMN(McLxyBCandidate, mcLxyBCandidate, float);
+DECLARE_SOA_COLUMN(McLxyzBCandidate, mcLxyzBCandidate, float);
+DECLARE_SOA_COLUMN(McLzBCandidate, mcLzBCandidate, float);
+DECLARE_SOA_COLUMN(McTauxyBCandidate, mcTauxyBCandidate, float);
+DECLARE_SOA_COLUMN(McTauzBCandidate, mcTauzBCandidate, float);
+DECLARE_SOA_COLUMN(McCosPBCandidate, mcCosPBCandidate, float);
+DECLARE_SOA_COLUMN(McFlag, mcFlag, int8_t);
 } // namespace dqanalysisflags
 
 DECLARE_SOA_TABLE(EventCuts, "AOD", "DQANAEVCUTS", dqanalysisflags::IsEventSelected);                                                            //!  joinable to ReducedEvents                                                           //!  joinable to ReducedEvents
@@ -211,60 +216,34 @@ DECLARE_SOA_TABLE(Prefilter, "AOD", "DQPREFILTER", dqanalysisflags::IsBarrelSele
 DECLARE_SOA_TABLE(JPsieeCandidates, "AOD", "DQPSEUDOPROPER",
                   dqanalysisflags::Massee, dqanalysisflags::Ptee, dqanalysisflags::Etaee, dqanalysisflags::Rapee, dqanalysisflags::Phiee,
                   dqanalysisflags::Lxyee, dqanalysisflags::LxyeePoleMass, dqanalysisflags::Lzee, dqanalysisflags::LxyeePoleMassPVrecomputed,
-                  dqanalysisflags::Vx, dqanalysisflags::Vy, dqanalysisflags::Vz, dqanalysisflags::DcaXY1, dqanalysisflags::DcaZ1, dqanalysisflags::ITSClusterMapleg1, dqanalysisflags::TPCnsigmaElleg1, dqanalysisflags::DcaXY2, dqanalysisflags::DcaZ2, dqanalysisflags::ITSClusterMapleg2, dqanalysisflags::TPCnsigmaElleg2,
-                  dqanalysisflags::AmbiguousInBunchPairs, dqanalysisflags::AmbiguousOutOfBunchPairs, dqanalysisflags::Corrassoc, dqanalysisflags::MultiplicityFT0A, dqanalysisflags::MultiplicityFT0C, dqanalysisflags::PercentileFT0M, dqanalysisflags::MultiplicityNContrib);
-DECLARE_SOA_TABLE(OniaMCTruth, "AOD", "MCTRUTHONIA", dqanalysisflags::OniaPt, dqanalysisflags::OniaEta, dqanalysisflags::OniaY, dqanalysisflags::OniaPhi, dqanalysisflags::OniaVz, dqanalysisflags::OniaVtxZ, dqanalysisflags::MultiplicityFT0A, dqanalysisflags::MultiplicityFT0C, dqanalysisflags::PercentileFT0M, dqanalysisflags::MultiplicityNContrib);
+                  dqanalysisflags::Vx, dqanalysisflags::Vy, dqanalysisflags::Vz, dqanalysisflags::DcaXY1, dqanalysisflags::DcaZ1, dqanalysisflags::ItsClusterMapLeg1, dqanalysisflags::TpcNSigmaElLeg1, dqanalysisflags::DcaXY2, dqanalysisflags::DcaZ2,
+                  dqanalysisflags::ItsClusterMapLeg2, dqanalysisflags::TpcNSigmaElLeg2, dqanalysisflags::AmbiguousInBunchPairs, dqanalysisflags::AmbiguousOutOfBunchPairs, dqanalysisflags::CorrAssoc,
+                  dqanalysisflags::MultiplicityFT0A, dqanalysisflags::MultiplicityFT0C, dqanalysisflags::PercentileFT0M, dqanalysisflags::MultiplicityNContrib);
 
-/*DECLARE_SOA_TABLE(MuonTrackCuts, "AOD", "DQANAMUONCUTS", dqanalysisflags::IsMuonSelected);                                                       //!  joinable to ReducedMuonsAssoc
-DECLARE_SOA_TABLE(MuonAmbiguities, "AOD", "DQMUONAMB", dqanalysisflags::MuonAmbiguityInBunch, dqanalysisflags::MuonAmbiguityOutOfBunch);         //!  joinable to ReducedMuonTracks
-*/
 DECLARE_SOA_TABLE(BmesonCandidates, "AOD", "DQBMESONS",
                   dqanalysisflags::RunNumber, dqanalysisflags::EventIdx, dqanalysisflags::EventTimestamp,
-                  dqanalysisflags::massBcandidate, dqanalysisflags::MassDileptonCandidate, dqanalysisflags::deltaMassBcandidate, dqanalysisflags::pTBcandidate, dqanalysisflags::EtaBcandidate, dqanalysisflags::PhiBcandidate, dqanalysisflags::RapBcandidate,
-                  dqanalysisflags::LxyBcandidate, dqanalysisflags::LxyBcandidateErr, dqanalysisflags::LxyzBcandidate, dqanalysisflags::LxyzBcandidateErr, dqanalysisflags::LzBcandidate, dqanalysisflags::LzBcandidateErr,
-                  dqanalysisflags::TauxyBcandidate, dqanalysisflags::TauxyBcandidateErr, dqanalysisflags::TauzBcandidate, dqanalysisflags::TauzBcandidateErr, dqanalysisflags::CosPBcandidate, dqanalysisflags::Chi2Bcandidate,
-                  dqanalysisflags::MCLxyBcandidate, dqanalysisflags::MCLxyzBcandidate, dqanalysisflags::MCLzBcandidate,
-                  dqanalysisflags::MCTauxyBcandidate, dqanalysisflags::MCTauzBcandidate, dqanalysisflags::MCCosPBcandidate,
+                  dqanalysisflags::MassBcandidate, dqanalysisflags::MassDileptonCandidate, dqanalysisflags::DeltaMassBcandidate,
+                  dqanalysisflags::PtBCandidate, dqanalysisflags::EtaBcandidate, dqanalysisflags::PhiBcandidate, dqanalysisflags::RapBcandidate,
+                  dqanalysisflags::LxyBcandidate, dqanalysisflags::LxyBcandidateErr, dqanalysisflags::LxyzBcandidate, dqanalysisflags::LxyzBcandidateErr,
+                  dqanalysisflags::LzBcandidate, dqanalysisflags::LzBcandidateErr, dqanalysisflags::TauxyBcandidate, dqanalysisflags::TauxyBcandidateErr,
+                  dqanalysisflags::TauzBcandidate, dqanalysisflags::TauzBcandidateErr, dqanalysisflags::CosPBcandidate, dqanalysisflags::Chi2Bcandidate,
                   dqanalysisflags::GlobalIndexassoc, dqanalysisflags::GlobalIndexleg1, dqanalysisflags::GlobalIndexleg2,
                   dqanalysisflags::PINassoc, dqanalysisflags::Etaassoc, dqanalysisflags::Ptpair, dqanalysisflags::Etapair,
                   dqanalysisflags::PINleg1, dqanalysisflags::Etaleg1, dqanalysisflags::PINleg2, dqanalysisflags::Etaleg2,
-                  dqanalysisflags::TPCnsigmaKaassoc, dqanalysisflags::TPCnsigmaPiassoc, dqanalysisflags::TPCnsigmaPrassoc, dqanalysisflags::TOFnsigmaKaassoc,
-                  dqanalysisflags::TPCnsigmaElleg1, dqanalysisflags::TPCnsigmaPileg1, dqanalysisflags::TPCnsigmaPrleg1,
-                  dqanalysisflags::TPCnsigmaElleg2, dqanalysisflags::TPCnsigmaPileg2, dqanalysisflags::TPCnsigmaPrleg2,
-                  dqanalysisflags::ITSClusterMapassoc, dqanalysisflags::ITSClusterMapleg1, dqanalysisflags::ITSClusterMapleg2,
-                  dqanalysisflags::ITSChi2assoc, dqanalysisflags::ITSChi2leg1, dqanalysisflags::ITSChi2leg2,
-                  dqanalysisflags::TPCNclsassoc, dqanalysisflags::TPCNclsleg1, dqanalysisflags::TPCNclsleg2,
-                  dqanalysisflags::TPCChi2assoc, dqanalysisflags::TPCChi2leg1, dqanalysisflags::TPCChi2leg2,
-                  dqanalysisflags::IsJpsiFromBSelected, dqanalysisflags::IsBarrelSelected, dqanalysisflags::McFlag);
-/*DECLARE_SOA_TABLE(JPsiMuonCandidates, "AOD", "DQJPSIMUONA",
-                  dqanalysisflags::DeltaEta, dqanalysisflags::DeltaPhi,
-                  dqanalysisflags::MassDileptonCandidate, dqanalysisflags::Ptpair, dqanalysisflags::Etapair, dqanalysisflags::Ptassoc, dqanalysisflags::Etaassoc, dqanalysisflags::Phiassoc,
-                  dqanalysisflags::Ptleg1, dqanalysisflags::Etaleg1, dqanalysisflags::Phileg1, dqanalysisflags::Ptleg2, dqanalysisflags::Etaleg2, dqanalysisflags::Phileg2,
-                  dqanalysisflags::McFlag);*/
+                  dqanalysisflags::TpcNSigmaKaAssoc, dqanalysisflags::TpcNSigmaPiAssoc, dqanalysisflags::TpcNSigmaPrAssoc, dqanalysisflags::TofNSigmaKaAssoc,
+                  dqanalysisflags::TpcNSigmaElLeg1, dqanalysisflags::TpcNSigmaPiLeg1, dqanalysisflags::TpcNSigmaPrLeg1,
+                  dqanalysisflags::TpcNSigmaElLeg2, dqanalysisflags::TpcNSigmaPiLeg2, dqanalysisflags::TpcNSigmaPrLeg2,
+                  dqanalysisflags::ItsClusterMapAssoc, dqanalysisflags::ItsClusterMapLeg1, dqanalysisflags::ItsClusterMapLeg2,
+                  dqanalysisflags::ItsChi2Assoc, dqanalysisflags::ItsChi2Leg1, dqanalysisflags::ItsChi2Leg2,
+                  dqanalysisflags::TpcNclsAssoc, dqanalysisflags::TpcNclsLeg1, dqanalysisflags::TpcNclsLeg2,
+                  dqanalysisflags::TpcChi2Assoc, dqanalysisflags::TpcChi2Leg1, dqanalysisflags::TpcChi2Leg2,
+                  dqanalysisflags::IsJpsiFromBSelected, dqanalysisflags::IsBarrelSelected,
+                  dqanalysisflags::McLxyBCandidate, dqanalysisflags::McLxyzBCandidate, dqanalysisflags::McLzBCandidate,
+                  dqanalysisflags::McTauxyBCandidate, dqanalysisflags::McTauzBCandidate, dqanalysisflags::McCosPBCandidate, dqanalysisflags::McFlag);
+
+DECLARE_SOA_TABLE(OniaMCTruth, "AOD", "MCTRUTHONIA", dqanalysisflags::OniaPt, dqanalysisflags::OniaEta, dqanalysisflags::OniaY, dqanalysisflags::OniaPhi, dqanalysisflags::OniaVz, dqanalysisflags::OniaVtxZ, dqanalysisflags::MultiplicityFT0A, dqanalysisflags::MultiplicityFT0C, dqanalysisflags::PercentileFT0M, dqanalysisflags::MultiplicityNContrib);
 } // namespace o2::aod
 
-// Declarations of various short names
-// using MyEvents = soa::Join<aod::ReducedEvents, aod::ReducedEventsExtended, aod::ReducedMCEventLabels>;
-/*using MyEventsSelected = soa::Join<aod::ReducedEvents, aod::ReducedEventsExtended, aod::EventCuts, aod::ReducedMCEventLabels>;
-using MyEventsVtxCov = soa::Join<aod::ReducedEvents, aod::ReducedEventsExtended, aod::ReducedEventsVtxCov, aod::ReducedMCEventLabels>;
-
-using MyEventsVtxCovSelectedMultExtra = soa::Join<aod::ReducedEvents, aod::ReducedEventsExtended, aod::ReducedEventsVtxCov, aod::EventCuts, aod::ReducedEventsMultPV, aod::ReducedEventsMultAll, aod::ReducedMCEventLabels>;
-using MyEventsVtxCovSelectedQvector = soa::Join<aod::ReducedEvents, aod::ReducedEventsExtended, aod::ReducedEventsVtxCov, aod::EventCuts, aod::ReducedEventsQvector>;
-using MyEventsQvector = soa::Join<aod::ReducedEvents, aod::ReducedEventsExtended, aod::ReducedEventsQvector>;
-using MyEventsVtxCovHashSelected = soa::Join<aod::ReducedEvents, aod::ReducedEventsExtended, aod::ReducedEventsVtxCov, aod::EventCuts, aod::ReducedMCEventLabels, aod::MixingHashes>;
-
-using MyBarrelTracks = soa::Join<aod::ReducedTracks, aod::ReducedTracksBarrel, aod::ReducedTracksBarrelPID, aod::ReducedTracksBarrelLabels>;
-using MyBarrelTracksWithAmbiguities = soa::Join<aod::ReducedTracks, aod::ReducedTracksBarrel, aod::ReducedTracksBarrelPID, aod::BarrelAmbiguities, aod::ReducedTracksBarrelLabels>;
-using MyBarrelTracksWithCov = soa::Join<aod::ReducedTracks, aod::ReducedTracksBarrel, aod::ReducedTracksBarrelCov, aod::ReducedTracksBarrelPID, aod::ReducedTracksBarrelLabels>;
-using MyBarrelTracksWithCovWithAmbiguities = soa::Join<aod::ReducedTracks, aod::ReducedTracksBarrel, aod::ReducedTracksBarrelCov, aod::ReducedTracksBarrelPID, aod::BarrelAmbiguities, aod::ReducedTracksBarrelLabels>;
-using MyBarrelTracksWithCovWithAmbiguitiesWithColl = soa::Join<aod::ReducedTracks, aod::ReducedTracksBarrel, aod::ReducedTracksBarrelCov, aod::ReducedTracksBarrelPID, aod::BarrelAmbiguities, aod::ReducedTracksBarrelLabels, aod::ReducedTracksBarrelInfo>;
-
-using MyDitrackCandidates = soa::Join<aod::Ditracks, aod::DitracksExtra>;
-using MyDimuonCandidates = soa::Join<aod::Dimuons, aod::DimuonsExtra>;
-
-using MyMuonTracksWithCovWithAmbiguities = soa::Join<aod::ReducedMuons, aod::ReducedMuonsExtra, aod::ReducedMuonsCov, aod::MuonAmbiguities, aod::ReducedMuonsLabels>;
-*/
-// using MyMuonTracksSelectedWithColl = soa::Join<aod::ReducedMuons, aod::ReducedMuonsExtra, aod::ReducedMuonsInfo, aod::MuonTrackCuts>;
 using MyEvents = soa::Join<aod::Collisions, aod::EvSels, aod::Mults, aod::MultsExtra, aod::McCollisionLabels>;
 using MyEventsGlobalMult = soa::Join<aod::Collisions, aod::EvSels, aod::Mults, aod::MultsExtra, aod::GlobalTrackMultiplicity, aod::McCollisionLabels>;
 using MyEventsSelected = soa::Join<aod::Collisions, aod::EvSels, aod::Mults, aod::MultsExtra, aod::McCollisionLabels, aod::EventCuts>;
@@ -290,22 +269,14 @@ using MyBarrelTracksWithCovWithAmbiguities = soa::Join<aod::Tracks, aod::TracksE
                                                        aod::pidTPCFullKa, aod::pidTPCFullPr,
                                                        aod::McTrackLabels, aod::BarrelAmbiguities>;
 using MyDielectronCandidates = soa::Join<aod::Dielectrons, aod::DielectronsExtra>;
-// using MyMuons = soa::Join<aod::FwdTracks, aod::McFwdTrackLabels, aod::FwdTracksDCA>;
-// using MyMuonsWithCov = soa::Join<aod::FwdTracks, aod::FwdTracksCov, aod::McFwdTrackLabels, aod::FwdTracksDCA>;
 
 // bit maps used for the Fill functions of the VarManager
-constexpr static uint32_t gkEventFillMapWithMults = VarManager::ObjTypes::BC | VarManager::ObjTypes::Collision | VarManager::ObjTypes::CollisionMult | VarManager::ObjTypes::CollisionMultExtra;
-constexpr static uint32_t gkEventFillMapWithCentAndMults = VarManager::ObjTypes::BC | VarManager::ObjTypes::Collision | VarManager::ObjTypes::CollisionCent | VarManager::ObjTypes::CollisionMult | VarManager::ObjTypes::CollisionMultExtra;
-constexpr static uint32_t gkTrackFillMapWithCov = VarManager::ObjTypes::Track | VarManager::ObjTypes::TrackExtra | VarManager::ObjTypes::TrackDCA | VarManager::ObjTypes::TrackCov | VarManager::ObjTypes::TrackPID;
-constexpr static uint32_t gkTrackFillMapWithDalitzBits = VarManager::ObjTypes::Track | VarManager::ObjTypes::TrackExtra | VarManager::ObjTypes::TrackDCA | VarManager::ObjTypes::TrackTPCPID | VarManager::ObjTypes::DalitzBits;
-constexpr static uint32_t gkTrackFillMapWithCovNoTOF = VarManager::ObjTypes::Track | VarManager::ObjTypes::TrackExtra | VarManager::ObjTypes::TrackDCA | VarManager::ObjTypes::TrackCov | VarManager::ObjTypes::TrackTPCPID | VarManager::ObjTypes::TrackTOFService;
-// constexpr static uint32_t gkTrackFillMap = VarManager::ObjTypes::ReducedTrack | VarManager::ObjTypes::ReducedTrackBarrel | VarManager::ObjTypes::ReducedTrackBarrelPID;
-// constexpr static uint32_t gkTrackFillMapWithCov = VarManager::ObjTypes::ReducedTrack | VarManager::ObjTypes::ReducedTrackBarrel | VarManager::ObjTypes::ReducedTrackBarrelCov | VarManager::ObjTypes::ReducedTrackBarrelPID;
-// constexpr static uint32_t gkTrackFillMapWithCovWithColl = VarManager::ObjTypes::ReducedTrack | VarManager::ObjTypes::ReducedTrackBarrel | VarManager::ObjTypes::ReducedTrackBarrelCov | VarManager::ObjTypes::ReducedTrackBarrelPID | VarManager::ObjTypes::ReducedTrackCollInfo;
-
-// constexpr static uint32_t gkMuonFillMap = VarManager::ObjTypes::Muon;
-// constexpr static uint32_t gkMuonFillMapWithCov = VarManager::ObjTypes::Muon | VarManager::ObjTypes::MuonCov;
-constexpr static uint32_t gkDileptonFillMap = VarManager::ObjTypes::ReducedTrack | VarManager::ObjTypes::Pair; // fill map
+constexpr static uint32_t GkEventFillMapWithMults = VarManager::ObjTypes::BC | VarManager::ObjTypes::Collision | VarManager::ObjTypes::CollisionMult | VarManager::ObjTypes::CollisionMultExtra;
+constexpr static uint32_t GkEventFillMapWithCentAndMults = VarManager::ObjTypes::BC | VarManager::ObjTypes::Collision | VarManager::ObjTypes::CollisionCent | VarManager::ObjTypes::CollisionMult | VarManager::ObjTypes::CollisionMultExtra;
+constexpr static uint32_t GkTrackFillMapWithCov = VarManager::ObjTypes::Track | VarManager::ObjTypes::TrackExtra | VarManager::ObjTypes::TrackDCA | VarManager::ObjTypes::TrackCov | VarManager::ObjTypes::TrackPID;
+constexpr static uint32_t GkTrackFillMapWithDalitzBits = VarManager::ObjTypes::Track | VarManager::ObjTypes::TrackExtra | VarManager::ObjTypes::TrackDCA | VarManager::ObjTypes::TrackTPCPID | VarManager::ObjTypes::DalitzBits;
+constexpr static uint32_t GkTrackFillMapWithCovNoTOF = VarManager::ObjTypes::Track | VarManager::ObjTypes::TrackExtra | VarManager::ObjTypes::TrackDCA | VarManager::ObjTypes::TrackCov | VarManager::ObjTypes::TrackTPCPID | VarManager::ObjTypes::TrackTOFService;
+constexpr static uint32_t GkDileptonFillMap = VarManager::ObjTypes::ReducedTrack | VarManager::ObjTypes::Pair; // fill map
 
 namespace dqefficiency_helpers
 {
@@ -315,44 +286,34 @@ inline TString* varUnits() { return static_cast<TString*>(VarManager::fgVariable
 } // namespace dqefficiency_helpers
 
 // Global function used to define needed histogram classes
-void DefineHistograms(HistogramManager* histMan, const TString& histClasses, const char* histGroups); // defines histograms for all tasks
-
-template <typename TMap>
-void PrintBitMap(TMap map, int nbits)
-{
-  std::string msg;
-  for (int i = 0; i < nbits; i++) {
-    msg += ((map & (TMap(1) << i)) > 0 ? "1" : "0");
-  }
-  LOG(info) << msg;
-}
+void defineHistograms(HistogramManager* histMan, const TString& histClasses, const char* histGroups); // defines histograms for all tasks
 
 // Analysis task that produces event decisions and the Hash table used in event mixing
 struct AnalysisEventSelection {
   Produces<aod::EventCuts> eventSel;
   OutputObj<THashList> fOutputList{"output"};
-  Configurable<std::string> fConfigEventCuts{"cfgEventCuts", "eventStandard", "Event selection"};
-  Configurable<std::string> fConfigEventCutsJSON{"cfgEventCutsJSON", "", "Additional event cuts specified in JSON format"};
-  Configurable<std::string> fConfigEventMCCuts{"cfgEventMCCuts", "", "Event selection for MC Truth"};
-  Configurable<std::string> fConfigEventMCCutsJSON{"cfgEventMCCutsJSON", "", "Additional MC event cuts specified in JSON format"};
-  Configurable<bool> fConfigQA{"cfgQA", false, "If true, fill QA histograms"};
-  Configurable<std::string> fConfigAddEventHistogram{"cfgAddEventHistogram", "", "Comma separated list of histograms"};
-  Configurable<std::string> fConfigAddEventMCHistogram{"cfgAddEventMCHistogram", "generator", "Comma separated list of histograms"};
-  Configurable<std::string> fConfigAddJSONHistograms{"cfgAddJSONHistograms", "", "Add event histograms defined via JSON formatting (see HistogramsLibrary)"};
+  Configurable<std::string> cfgEventCuts{"cfgEventCuts", "eventStandard", "Event selection"};
+  Configurable<std::string> cfgEventCutsJSON{"cfgEventCutsJSON", "", "Additional event cuts specified in JSON format"};
+  Configurable<std::string> cfgEventMCCuts{"cfgEventMCCuts", "", "Event selection for MC Truth"};
+  Configurable<std::string> cfgEventMCCutsJSON{"cfgEventMCCutsJSON", "", "Additional MC event cuts specified in JSON format"};
+  Configurable<bool> cfgQA{"cfgQA", false, "If true, fill QA histograms"};
+  Configurable<std::string> cfgAddEventHistogram{"cfgAddEventHistogram", "", "Comma separated list of histograms"};
+  Configurable<std::string> cfgAddEventMCHistogram{"cfgAddEventMCHistogram", "generator", "Comma separated list of histograms"};
+  Configurable<std::string> cfgAddJSONHistograms{"cfgAddJSONHistograms", "", "Add event histograms defined via JSON formatting (see HistogramsLibrary)"};
 
-  Configurable<float> fConfigSplitCollisionsDeltaZ{"cfgSplitCollisionsDeltaZ", 1.0, "maximum delta-z (cm) between two collisions to consider them as split candidates"};
-  Configurable<unsigned int> fConfigSplitCollisionsDeltaBC{"cfgSplitCollisionsDeltaBC", 100, "maximum delta-BC between two collisions to consider them as split candidates; do not apply if value is negative"};
-  Configurable<bool> fConfigCheckSplitCollisions{"cfgCheckSplitCollisions", false, "If true, run the split collision check and fill histograms"};
+  Configurable<float> cfgSplitCollisionsDeltaZ{"cfgSplitCollisionsDeltaZ", 1.0, "maximum delta-z (cm) between two collisions to consider them as split candidates"};
+  Configurable<unsigned int> cfgSplitCollisionsDeltaBC{"cfgSplitCollisionsDeltaBC", 100, "maximum delta-BC between two collisions to consider them as split candidates; do not apply if value is negative"};
+  Configurable<bool> cfgCheckSplitCollisions{"cfgCheckSplitCollisions", false, "If true, run the split collision check and fill histograms"};
 
   // RCT selection
   struct : ConfigurableGroup {
-    Configurable<bool> fConfigUseRCT{"cfgUseRCT", false, "Enable event selection with RCT flags"};
-    Configurable<bool> fCheckZDC{"cfgCheckZDC", false, "Check ZDC quality in the RCT flag checker"};
-    Configurable<std::string> fConfigRCTLabel{"cfgRCTLabel", "CBT", "RCT flag labels : CBT, CBT_hadronPID, CBT_electronPID, CBT_calo, CBT_muon, CBT_muon_glo"};
+    Configurable<bool> cfgUseRCT{"cfgUseRCT", false, "Enable event selection with RCT flags"};
+    Configurable<bool> cfgCheckZDC{"cfgCheckZDC", false, "Check ZDC quality in the RCT flag checker"};
+    Configurable<std::string> cfgRCTLabel{"cfgRCTLabel", "CBT", "RCT flag labels : CBT, CBT_hadronPID, CBT_electronPID, CBT_calo, CBT_muon, CBT_muon_glo"};
   } fConfigRCT;
 
-  Configurable<std::string> fConfigCcdbUrl{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};
-  Configurable<int64_t> fConfigNoLaterThan{"ccdb-no-later-than", std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), "latest acceptable timestamp of creation for the object"};
+  Configurable<std::string> cfgCcdbUrl{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};                                                                                                                                  // o2-linter: disable=name/configurable (Backward compatibility)
+  Configurable<int64_t> fConfigNoLaterThan{"ccdb-no-later-than", std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), "latest acceptable timestamp of creation for the object"}; // o2-linter: disable=name/configurable (Backward compatibility)
 
   HistogramManager* fHistMan = nullptr;
 
@@ -385,7 +346,7 @@ struct AnalysisEventSelection {
     VarManager::SetDefaultVarNames();
 
     fEventCut = new AnalysisCompositeCut(true);
-    TString eventCutStr = fConfigEventCuts.value;
+    TString eventCutStr = cfgEventCuts.value;
     if (eventCutStr != "") {
       AnalysisCut* cut = dqcuts::getAnalysisCut(eventCutStr.Data());
       if (cut != nullptr) {
@@ -393,7 +354,7 @@ struct AnalysisEventSelection {
       }
     }
     // Additional cuts via JSON
-    TString eventCutJSONStr = fConfigEventCutsJSON.value;
+    TString eventCutJSONStr = cfgEventCutsJSON.value;
     if (eventCutJSONStr != "") {
       std::vector<AnalysisCut*> jsonCuts = dqcuts::getCutsFromJSON(eventCutJSONStr.Data());
       for (const auto& cutIt : jsonCuts) {
@@ -404,7 +365,7 @@ struct AnalysisEventSelection {
     const auto firstMCVariable = AnalysisCut::fgUsedVars.size();
 
     fMCEventCut = new AnalysisCompositeCut(true);
-    TString eventMCCutStr = fConfigEventMCCuts.value;
+    TString eventMCCutStr = cfgEventMCCuts.value;
     if (eventMCCutStr != "") {
       AnalysisCut* cut = dqcuts::getAnalysisCut(eventMCCutStr.Data());
       if (cut != nullptr) {
@@ -412,7 +373,7 @@ struct AnalysisEventSelection {
       }
     }
 
-    TString eventMCCutJSONStr = fConfigEventMCCutsJSON.value;
+    TString eventMCCutJSONStr = cfgEventMCCutsJSON.value;
     if (eventMCCutJSONStr != "") {
       std::vector<AnalysisCut*> jsonCuts = dqcuts::getCutsFromJSON(eventMCCutJSONStr.Data());
       for (const auto& cutIt : jsonCuts) {
@@ -430,37 +391,37 @@ struct AnalysisEventSelection {
 
     VarManager::SetUseVars(AnalysisCut::fgUsedVars); // provide the list of required variables so that VarManager knows what to fill
 
-    if (fConfigQA) {
+    if (cfgQA) {
       fHistMan = new HistogramManager("analysisHistos", "", VarManager::kNVars);
       fHistMan->SetUseDefaultVariableNames(true);
       fHistMan->SetDefaultVarNames(dqefficiency_helpers::varNames(), dqefficiency_helpers::varUnits());
-      DefineHistograms(fHistMan, "TimeFrameStats;Event_BeforeCuts;Event_AfterCuts;", fConfigAddEventHistogram.value.data());
-      if (fConfigCheckSplitCollisions) {
-        DefineHistograms(fHistMan, "OutOfBunchCorrelations;SameBunchCorrelations;", "");
+      defineHistograms(fHistMan, "TimeFrameStats;Event_BeforeCuts;Event_AfterCuts;", cfgAddEventHistogram.value.data());
+      if (cfgCheckSplitCollisions) {
+        defineHistograms(fHistMan, "OutOfBunchCorrelations;SameBunchCorrelations;", "");
       }
-      DefineHistograms(fHistMan, "EventsMC;EventsMC_AfterCuts", fConfigAddEventMCHistogram.value.data());
+      defineHistograms(fHistMan, "EventsMC;EventsMC_AfterCuts", cfgAddEventMCHistogram.value.data());
 
       fHistMan->AddHistClass("EventMC_BeforeCuts");
       fHistMan->AddHistClass("EventMC_AfterCuts");
 
-      dqhistograms::AddHistogramsFromJSON(fHistMan, fConfigAddJSONHistograms.value.c_str()); // aditional histograms via JSON
+      dqhistograms::AddHistogramsFromJSON(fHistMan, cfgAddJSONHistograms.value.c_str()); // aditional histograms via JSON
       VarManager::SetUseVars(fHistMan->GetUsedVars());
       fOutputList.setObject(fHistMan->GetMainHistogramList());
     }
 
-    if (!fConfigQA && (!fConfigEventMCCuts.value.empty() || !fConfigEventMCCutsJSON.value.empty())) {
+    if (!cfgQA && (!cfgEventMCCuts.value.empty() || !cfgEventMCCutsJSON.value.empty())) {
       LOG(warn) << "MC event cuts are configured, but QA histogram filling is disabled. The MC event cuts will have no effect.";
     }
 
     fCurrentRun = -1;
-    fCCDB->setURL(fConfigCcdbUrl.value);
+    fCCDB->setURL(cfgCcdbUrl.value);
     fCCDB->setCaching(true);
     fCCDB->setLocalObjectValidityChecking();
     fCCDB->setCreatedNotAfter(fConfigNoLaterThan.value);
-    fCCDBApi.init(fConfigCcdbUrl.value);
+    fCCDBApi.init(cfgCcdbUrl.value);
 
-    if (fConfigRCT.fConfigUseRCT.value) {
-      rctChecker.init(fConfigRCT.fConfigRCTLabel, fConfigRCT.fCheckZDC.value);
+    if (fConfigRCT.cfgUseRCT.value) {
+      rctChecker.init(fConfigRCT.cfgRCTLabel, fConfigRCT.cfgCheckZDC.value);
     }
   }
 
@@ -480,7 +441,7 @@ struct AnalysisEventSelection {
     VarManager::FillTimeFrame(bcs);
     VarManager::FillTimeFrame(events);
     VarManager::FillTimeFrame(mcEvents);
-    if (fConfigQA) {
+    if (cfgQA) {
       fHistMan->FillHistClass("TimeFrameStats", dqefficiency_helpers::varValues());
     }
 
@@ -506,22 +467,22 @@ struct AnalysisEventSelection {
         VarManager::FillEvent<VarManager::ObjTypes::CollisionMC>(mcCollision);
         VarManager::FillEventMCMatch(event, mcCollision);
 
-        if (fConfigQA) {
+        if (cfgQA) {
           mcDecision = fMCEventCut->isSelected(dqefficiency_helpers::varValues());
         }
       }
 
       bool decision = false;
       // if QA is requested fill histograms before event selections
-      if (fConfigQA) {
+      if (cfgQA) {
         fHistMan->FillHistClass("Event_BeforeCuts", dqefficiency_helpers::varValues()); // automatically fill all the histograms in the class Event
 
         if (mcDecision) {
           fHistMan->FillHistClass("EventMC_BeforeCuts", dqefficiency_helpers::varValues());
         }
       }
-      if (fEventCut->isSelected(dqefficiency_helpers::varValues()) && (!fConfigRCT.fConfigUseRCT.value || rctChecker(event))) {
-        if (fConfigQA) {
+      if (fEventCut->isSelected(dqefficiency_helpers::varValues()) && (!fConfigRCT.cfgUseRCT.value || rctChecker(event))) {
+        if (cfgQA) {
           fHistMan->FillHistClass("Event_AfterCuts", dqefficiency_helpers::varValues());
 
           if (mcDecision) {
@@ -544,7 +505,7 @@ struct AnalysisEventSelection {
       // Reset the fValues array and fill event observables
       VarManager::ResetValues(0, VarManager::kNEventWiseVariables);
       VarManager::FillEvent<VarManager::ObjTypes::CollisionMC>(event);
-      if (fConfigQA) {
+      if (cfgQA) {
         fHistMan->FillHistClass("EventsMC", dqefficiency_helpers::varValues());
         if (fMCEventCut->isSelected(dqefficiency_helpers::varValues())) {
           fHistMan->FillHistClass("EventsMC_AfterCuts", dqefficiency_helpers::varValues());
@@ -573,11 +534,11 @@ struct AnalysisEventSelection {
             auto ev2 = events.rawIteratorAt(*ev2It);
             // compute 2-event quantities and mark the candidate split collisions
             VarManager::FillTwoEvents(ev1, ev2);
-            if (std::fabs(VarManager::fgValues[VarManager::kTwoEvDeltaZ]) < fConfigSplitCollisionsDeltaZ) { // this is a possible collision split
+            if (std::fabs(VarManager::fgValues[VarManager::kTwoEvDeltaZ]) < cfgSplitCollisionsDeltaZ) { // this is a possible collision split
               collisionSplittingMap[*ev1It] = true;
               collisionSplittingMap[*ev2It] = true;
             }
-            if (fConfigQA) {
+            if (cfgQA) {
               fHistMan->FillHistClass("SameBunchCorrelations", dqefficiency_helpers::varValues());
             }
           } // end second event loop
@@ -587,7 +548,7 @@ struct AnalysisEventSelection {
       // loop over the following BCs in the TF
       for (auto bc2It = std::next(bc1It); bc2It != fBCCollMap.end(); ++bc2It) {
         uint64_t bc2 = bc2It->first;
-        if ((bc2 > bc1 ? bc2 - bc1 : bc1 - bc2) > fConfigSplitCollisionsDeltaBC) {
+        if ((bc2 > bc1 ? bc2 - bc1 : bc1 - bc2) > cfgSplitCollisionsDeltaBC) {
           break;
         }
         auto const& bc2Events = bc2It->second;
@@ -600,11 +561,11 @@ struct AnalysisEventSelection {
             auto ev2 = events.rawIteratorAt(ev2It);
             // compute 2-event quantities and mark the candidate split collisions
             VarManager::FillTwoEvents(ev1, ev2);
-            if (std::fabs(VarManager::fgValues[VarManager::kTwoEvDeltaZ]) < fConfigSplitCollisionsDeltaZ) { // this is a possible collision split
+            if (std::fabs(VarManager::fgValues[VarManager::kTwoEvDeltaZ]) < cfgSplitCollisionsDeltaZ) { // this is a possible collision split
               collisionSplittingMap[ev1It] = true;
               collisionSplittingMap[ev2It] = true;
             }
-            if (fConfigQA) {
+            if (cfgQA) {
               fHistMan->FillHistClass("OutOfBunchCorrelations", dqefficiency_helpers::varValues());
             }
           }
@@ -633,20 +594,20 @@ struct AnalysisEventSelection {
 
   void processDirect(MyEvents const& events, BCsWithTimestamps const& bcs, soa::Join<aod::McCollisions, aod::McCollsExtra, aod::MultMCExtras> const& mcEvents)
   {
-    runEventSelection<gkEventFillMapWithMults>(events, bcs, mcEvents);
-    publishSelections<gkEventFillMapWithMults>(events);
+    runEventSelection<GkEventFillMapWithMults>(events, bcs, mcEvents);
+    publishSelections<GkEventFillMapWithMults>(events);
   }
 
   void processDirectGlobalMult(MyEventsGlobalMult const& events, BCsWithTimestamps const& bcs, soa::Join<aod::McCollisions, aod::McCollsExtra, aod::MultMCExtras, aod::McGlobalMultiplicities> const& mcEvents)
   {
-    runEventSelection<gkEventFillMapWithMults>(events, bcs, mcEvents);
-    publishSelections<gkEventFillMapWithMults>(events);
+    runEventSelection<GkEventFillMapWithMults>(events, bcs, mcEvents);
+    publishSelections<GkEventFillMapWithMults>(events);
   }
 
   void processPbPbDirect(MyEventsWithCentAndMults const& events, BCsWithTimestamps const& bcs, soa::Join<aod::McCollisions, aod::McCollsExtra, aod::MultMCExtras> const& mcEvents)
   {
-    runEventSelection<gkEventFillMapWithCentAndMults>(events, bcs, mcEvents);
-    publishSelections<gkEventFillMapWithCentAndMults>(events);
+    runEventSelection<GkEventFillMapWithCentAndMults>(events, bcs, mcEvents);
+    publishSelections<GkEventFillMapWithCentAndMults>(events);
   }
 
   void processDummy(const aod::Collisions&)
@@ -665,20 +626,20 @@ struct AnalysisTrackSelection {
   Produces<aod::BarrelAmbiguities> trackAmbiguities;
   OutputObj<THashList> fOutputList{"output"};
 
-  Configurable<std::string> fConfigCuts{"cfgTrackCuts", "jpsiO2MCdebugCuts2", "Comma separated list of barrel track cuts"};
-  Configurable<std::string> fConfigCutsJSON{"cfgBarrelTrackCutsJSON", "", "Additional list of barrel track cuts in JSON format"};
-  Configurable<bool> fConfigQA{"cfgQA", false, "If true, fill QA histograms"};
-  Configurable<std::string> fConfigAddTrackHistogram{"cfgAddTrackHistogram", "", "Comma separated list of histograms"};
-  Configurable<std::string> fConfigAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
-  Configurable<bool> fConfigPublishAmbiguity{"cfgPublishAmbiguity", true, "If true, publish ambiguity table and fill QA histograms"};
-  Configurable<std::string> fConfigCcdbUrl{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};
-  Configurable<std::string> fConfigCcdbPathTPC{"ccdb-path-tpc", "Users/z/zhxiong/TPCPID/PostCalib", "base path to the ccdb object"};
-  Configurable<int64_t> fConfigNoLaterThan{"ccdb-no-later-than", std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), "latest acceptable timestamp of creation for the object"};
-  Configurable<bool> fConfigComputeTPCpostCalib{"cfgTPCpostCalib", false, "If true, compute TPC post-calibrated n-sigmas"};
+  Configurable<std::string> cfgTrackCuts{"cfgTrackCuts", "jpsiO2MCdebugCuts2", "Comma separated list of barrel track cuts"};
+  Configurable<std::string> cfgBarrelTrackCutsJSON{"cfgBarrelTrackCutsJSON", "", "Additional list of barrel track cuts in JSON format"};
+  Configurable<bool> cfgQA{"cfgQA", false, "If true, fill QA histograms"};
+  Configurable<std::string> cfgAddTrackHistogram{"cfgAddTrackHistogram", "", "Comma separated list of histograms"};
+  Configurable<std::string> cfgAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
+  Configurable<bool> cfgPublishAmbiguity{"cfgPublishAmbiguity", true, "If true, publish ambiguity table and fill QA histograms"};
+  Configurable<std::string> cfgCcdbUrl{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};                                                                                                                                  // o2-linter: disable=name/configurable (Backward compatibility)
+  Configurable<std::string> fConfigCcdbPathTPC{"ccdb-path-tpc", "Users/z/zhxiong/TPCPID/PostCalib", "base path to the ccdb object"};                                                                                                            // o2-linter: disable=name/configurable (Backward compatibility)
+  Configurable<int64_t> fConfigNoLaterThan{"ccdb-no-later-than", std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), "latest acceptable timestamp of creation for the object"}; // o2-linter: disable=name/configurable (Backward compatibility)
+  Configurable<bool> cfgTPCpostCalib{"cfgTPCpostCalib", false, "If true, compute TPC post-calibrated n-sigmas"};
   Configurable<std::string> grpmagPath{"grpmagPath", "GLO/Config/GRPMagField", "CCDB path of the GRPMagField object"};
 
-  Configurable<std::string> fConfigMCSignals{"cfgTrackMCSignals", "", "Comma separated list of MC signals"};
-  Configurable<std::string> fConfigMCSignalsJSON{"cfgTrackMCsignalsJSON", "", "Additional list of MC signals via JSON"};
+  Configurable<std::string> cfgTrackMCSignals{"cfgTrackMCSignals", "", "Comma separated list of MC signals"};
+  Configurable<std::string> cfgTrackMCsignalsJSON{"cfgTrackMCsignalsJSON", "", "Additional list of MC signals via JSON"};
 
   Service<o2::ccdb::BasicCCDBManager> fCCDB{};
   Service<o2::pid::tof::TOFResponse> fTofResponse{};
@@ -711,7 +672,7 @@ struct AnalysisTrackSelection {
     VarManager::SetDefaultVarNames();
 
     fCurrentRun = 0;
-    TString cutNamesStr = fConfigCuts.value;
+    TString cutNamesStr = cfgTrackCuts.value;
     if (!cutNamesStr.IsNull()) {
       std::unique_ptr<TObjArray> objArray(cutNamesStr.Tokenize(","));
       for (int icut = 0; icut < objArray->GetEntries(); ++icut) {
@@ -719,7 +680,7 @@ struct AnalysisTrackSelection {
       }
     }
     // add extra cuts from JSON
-    TString addTrackCutsStr = fConfigCutsJSON.value;
+    TString addTrackCutsStr = cfgBarrelTrackCutsJSON.value;
     if (addTrackCutsStr != "") {
       std::vector<AnalysisCut*> addTrackCuts = dqcuts::getCutsFromJSON(addTrackCutsStr.Data());
       for (const auto& t : addTrackCuts) {
@@ -728,7 +689,7 @@ struct AnalysisTrackSelection {
     }
     VarManager::SetUseVars(AnalysisCut::fgUsedVars); // provide the list of required variables so that VarManager knows what to fill
 
-    TString configSigNamesStr = fConfigMCSignals.value;
+    TString configSigNamesStr = cfgTrackMCSignals.value;
     std::unique_ptr<TObjArray> sigNamesArray(configSigNamesStr.Tokenize(","));
     // Setting the MC signals
     for (int isig = 0; isig < sigNamesArray->GetEntries(); ++isig) {
@@ -741,7 +702,7 @@ struct AnalysisTrackSelection {
       }
     }
     // Add the MCSignals from the JSON config
-    TString addMCSignalsStr = fConfigMCSignalsJSON.value;
+    TString addMCSignalsStr = cfgTrackMCsignalsJSON.value;
     if (addMCSignalsStr != "") {
       std::vector<MCSignal*> addMCSignals = dqmcsignals::GetMCSignalsFromJSON(addMCSignalsStr.Data());
       for (const auto& mcIt : addMCSignals) {
@@ -752,7 +713,7 @@ struct AnalysisTrackSelection {
       }
     }
 
-    if (fConfigQA) {
+    if (cfgQA) {
       fHistMan = new HistogramManager("analysisHistos", "aa", VarManager::kNVars);
       fHistMan->SetUseDefaultVariableNames(true);
       fHistMan->SetDefaultVarNames(dqefficiency_helpers::varNames(), dqefficiency_helpers::varUnits());
@@ -774,16 +735,16 @@ struct AnalysisTrackSelection {
         }
       }
 
-      DefineHistograms(fHistMan, histClasses.Data(), fConfigAddTrackHistogram.value.data());
-      if (fConfigPublishAmbiguity) {
-        DefineHistograms(fHistMan, "TrackBarrel_AmbiguityInBunch;TrackBarrel_AmbiguityOutOfBunch;", "ambiguity");
+      defineHistograms(fHistMan, histClasses.Data(), cfgAddTrackHistogram.value.data());
+      if (cfgPublishAmbiguity) {
+        defineHistograms(fHistMan, "TrackBarrel_AmbiguityInBunch;TrackBarrel_AmbiguityOutOfBunch;", "ambiguity");
       }
-      dqhistograms::AddHistogramsFromJSON(fHistMan, fConfigAddJSONHistograms.value.c_str()); // ad-hoc histograms via JSON
-      VarManager::SetUseVars(fHistMan->GetUsedVars());                                       // provide the list of required variables so that VarManager knows what to fill
+      dqhistograms::AddHistogramsFromJSON(fHistMan, cfgAddJSONHistograms.value.c_str()); // ad-hoc histograms via JSON
+      VarManager::SetUseVars(fHistMan->GetUsedVars());                                   // provide the list of required variables so that VarManager knows what to fill
       fOutputList.setObject(fHistMan->GetMainHistogramList());
     }
 
-    fCCDB->setURL(fConfigCcdbUrl.value);
+    fCCDB->setURL(cfgCcdbUrl.value);
     fCCDB->setCaching(true);
     fCCDB->setLocalObjectValidityChecking();
     fCCDB->setCreatedNotAfter(fConfigNoLaterThan.value);
@@ -808,13 +769,13 @@ struct AnalysisTrackSelection {
     VarManager::ResetValues(0, VarManager::kNVars);
     VarManager::FillTimeFrame(events);
     VarManager::FillTimeFrame(tracks);
-    if (fConfigQA) {
+    if (cfgQA) {
       fHistMan->FillHistClass("TimeFrameStats", dqefficiency_helpers::varValues());
     }
 
     //  TODO: Check if postcalibration needed for MC
     if (bcs.size() > 0 && fCurrentRun != bcs.begin().runNumber()) {
-      if (fConfigComputeTPCpostCalib) {
+      if (cfgTPCpostCalib) {
         auto calibList = fCCDB->getForTimeStamp<TList>(fConfigCcdbPathTPC.value, bcs.begin().timestamp());
         VarManager::SetCalibrationObject(VarManager::kTPCElectronMean, calibList->FindObject("mean_map_electron"));
         VarManager::SetCalibrationObject(VarManager::kTPCElectronSigma, calibList->FindObject("sigma_map_electron"));
@@ -876,7 +837,7 @@ struct AnalysisTrackSelection {
         VarManager::FillTrackMC(tracksMC, trackMC);
       }
 
-      if (fConfigQA) {
+      if (cfgQA) {
         fHistMan->FillHistClass("AssocsBarrel_BeforeCuts", dqefficiency_helpers::varValues());
       }
 
@@ -885,7 +846,7 @@ struct AnalysisTrackSelection {
       for (auto cut = fTrackCuts.begin(); cut != fTrackCuts.end(); cut++, iCut++) {
         if ((*cut)->isSelected(dqefficiency_helpers::varValues())) {
           filterMap |= (1u << static_cast<uint32_t>(iCut));
-          if (fConfigQA) {
+          if (cfgQA) {
             fHistMan->FillHistClass(fHistNamesReco[iCut], dqefficiency_helpers::varValues());
           }
         }
@@ -894,7 +855,7 @@ struct AnalysisTrackSelection {
 
       // compute MC matching decisions and fill histograms for matched associations
       int isig = 0;
-      if (fConfigQA) {
+      if (cfgQA) {
         if (filterMap > 0 && track.has_mcParticle()) {
           // loop over all MC signals
           for (auto sig = fMCSignals.begin(); sig != fMCSignals.end(); sig++, isig++) {
@@ -913,10 +874,10 @@ struct AnalysisTrackSelection {
             }
           } // end loop over MC signals
         } // end if (filterMap > 0)
-      } // end if (fConfigQA)
+      } // end if (cfgQA)
 
       // count the number of associations per track
-      if (fConfigPublishAmbiguity && filterMap > 0) {
+      if (cfgPublishAmbiguity && filterMap > 0) {
         if (event.isEventSelected_bit(1)) {
           // for this track, count the number of associated collisions with in-bunch pileup and out of bunch associations
           if (fNAssocsInBunch.find(track.globalIndex()) == fNAssocsInBunch.end()) {
@@ -941,8 +902,8 @@ struct AnalysisTrackSelection {
     //  QA the collision-track associations
     //  TODO: some tracks can be associated to both collisions that have in bunch pileup and collisions from different bunches
     //        So one could QA these tracks separately
-    if (fConfigPublishAmbiguity) {
-      if (fConfigQA) {
+    if (cfgPublishAmbiguity) {
+      if (cfgQA) {
         for (const auto& [trackIdx, evIndices] : fNAssocsInBunch) {
           if (evIndices.size() == 1) {
             continue;
@@ -984,29 +945,29 @@ struct AnalysisTrackSelection {
   void processWithCov(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsSelected const& events, MyBarrelTracksWithCov const& tracks,
                       McCollisions const& eventsMC, McParticles const& tracksMC)
   {
-    runTrackSelection<gkEventFillMapWithMults, gkTrackFillMapWithCov>(assocs, bcs, events, tracks, eventsMC, tracksMC);
+    runTrackSelection<GkEventFillMapWithMults, GkTrackFillMapWithCov>(assocs, bcs, events, tracks, eventsMC, tracksMC);
   }
   void processWithCovAndMultGlobal(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsGlobalMultSelected const& events, MyBarrelTracksWithCov const& tracks,
                                    McCollisions const& eventsMC, McParticles const& tracksMC)
   {
-    runTrackSelection<gkEventFillMapWithMults, gkTrackFillMapWithCov>(assocs, bcs, events, tracks, eventsMC, tracksMC);
+    runTrackSelection<GkEventFillMapWithMults, GkTrackFillMapWithCov>(assocs, bcs, events, tracks, eventsMC, tracksMC);
   }
   void processWithCent(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsSelectedWithCentAndMults const& events, MyBarrelTracksWithCov const& tracks,
                        McCollisions const& eventsMC, McParticles const& tracksMC)
   {
-    runTrackSelection<gkEventFillMapWithCentAndMults, gkTrackFillMapWithCov>(assocs, bcs, events, tracks, eventsMC, tracksMC);
+    runTrackSelection<GkEventFillMapWithCentAndMults, GkTrackFillMapWithCov>(assocs, bcs, events, tracks, eventsMC, tracksMC);
   }
   void processWithCovTOFService(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsSelected const& events, MyBarrelTracksWithCovNoTOF const& tracks,
                                 McCollisions const& eventsMC, McParticles const& tracksMC)
   {
     fTofResponse->processSetup(bcs.iteratorAt(0));
     auto tracksWithTOFservice = soa::Attach<MyBarrelTracksWithCovNoTOF, o2::aod::TOFNSigmaDynEl, o2::aod::TOFNSigmaDynPi, o2::aod::TOFNSigmaDynKa, o2::aod::TOFNSigmaDynPr>(tracks);
-    runTrackSelection<gkEventFillMapWithMults, gkTrackFillMapWithCovNoTOF>(assocs, bcs, events, tracksWithTOFservice, eventsMC, tracksMC);
+    runTrackSelection<GkEventFillMapWithMults, GkTrackFillMapWithCovNoTOF>(assocs, bcs, events, tracksWithTOFservice, eventsMC, tracksMC);
   }
   void processWithDalitzBits(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsSelected const& events, MyBarrelTracksWithDalitzBits const& tracks,
                              McCollisions const& eventsMC, McParticles const& tracksMC)
   {
-    runTrackSelection<gkEventFillMapWithMults, gkTrackFillMapWithDalitzBits>(assocs, bcs, events, tracks, eventsMC, tracksMC);
+    runTrackSelection<GkEventFillMapWithMults, GkTrackFillMapWithDalitzBits>(assocs, bcs, events, tracks, eventsMC, tracksMC);
   }
   void processDummy(const MyEvents&)
   {
@@ -1025,11 +986,11 @@ struct AnalysisPrefilterSelection {
   Produces<aod::Prefilter> prefilter; // joinable with TracksAssoc
 
   // Configurables
-  Configurable<std::string> fConfigPrefilterTrackCut{"cfgPrefilterTrackCut", "", "Prefilter track cut"};
-  Configurable<std::string> fConfigPrefilterPairCut{"cfgPrefilterPairCut", "", "Prefilter pair cut"};
-  Configurable<std::string> fConfigTrackCuts{"cfgTrackCuts", "", "Track cuts for which to run the prefilter"};
+  Configurable<std::string> cfgPrefilterTrackCut{"cfgPrefilterTrackCut", "", "Prefilter track cut"};
+  Configurable<std::string> cfgPrefilterPairCut{"cfgPrefilterPairCut", "", "Prefilter pair cut"};
+  Configurable<std::string> cfgTrackCuts{"cfgTrackCuts", "", "Track cuts for which to run the prefilter"};
   // Track related options
-  Configurable<bool> fPropTrack{"cfgPropTrack", false, "Propagate tracks to associated collision to recalculate DCA and momentum vector"};
+  Configurable<bool> cfgPropTrack{"cfgPropTrack", false, "Propagate tracks to associated collision to recalculate DCA and momentum vector"};
 
   struct : ConfigurableGroup {
     std::string prefix = "DCAFitterSettings";
@@ -1067,7 +1028,7 @@ struct AnalysisPrefilterSelection {
 
     bool runPrefilter = true;
     // get the list of track cuts to be prefiltered
-    TString trackCutsStr = fConfigTrackCuts.value;
+    TString trackCutsStr = cfgTrackCuts.value;
     TObjArray* objArrayTrackCuts = nullptr;
     if (!trackCutsStr.IsNull()) {
       objArrayTrackCuts = trackCutsStr.Tokenize(",");
@@ -1079,7 +1040,7 @@ struct AnalysisPrefilterSelection {
       runPrefilter = false;
     }
     // get the cut to be used as loose selection
-    TString prefilterTrackCutStr = fConfigPrefilterTrackCut.value;
+    TString prefilterTrackCutStr = cfgPrefilterTrackCut.value;
     if (prefilterTrackCutStr.IsNull()) {
       LOG(warn) << " No prefilter loose selection specified! Prefilter will not be run";
       runPrefilter = false;
@@ -1115,13 +1076,13 @@ struct AnalysisPrefilterSelection {
         if (objArrayTrackCuts->FindObject(tempStr.Data()) != nullptr) {
           fPrefilterMask |= (1u << static_cast<uint32_t>(icut));
         }
-        if (tempStr.CompareTo(fConfigPrefilterTrackCut.value) == 0) {
+        if (tempStr.CompareTo(cfgPrefilterTrackCut.value) == 0) {
           fPrefilterCutBit = icut;
         }
       }
       // setup the prefilter pair cut
       fPairCut = new AnalysisCompositeCut(true);
-      TString pairCutStr = fConfigPrefilterPairCut.value;
+      TString pairCutStr = cfgPrefilterPairCut.value;
       if (!pairCutStr.IsNull()) {
         fPairCut = dqcuts::getCompositeCut(pairCutStr.Data());
       }
@@ -1163,9 +1124,9 @@ struct AnalysisPrefilterSelection {
       }
 
       // compute pair quantities
-      VarManager::FillPair<VarManager::kDecayToEE, gkTrackFillMapWithCov>(track1, track2);
-      if (fPropTrack) {
-        VarManager::FillPairCollision<VarManager::kDecayToEE, gkTrackFillMapWithCov>(event, track1, track2);
+      VarManager::FillPair<VarManager::kDecayToEE, GkTrackFillMapWithCov>(track1, track2);
+      if (cfgPropTrack) {
+        VarManager::FillPairCollision<VarManager::kDecayToEE, GkTrackFillMapWithCov>(event, track1, track2);
       }
       // if the pair fullfils the criteria, add an entry into the prefilter map for the two tracks
       if (fPairCut->isSelected(dqefficiency_helpers::varValues())) {
@@ -1233,8 +1194,8 @@ struct AnalysisSameEventPairing {
   Produces<aod::DileptonInfo> dileptonInfoList;
   Produces<aod::DileptonsMiniTreeGen> dileptonMiniTreeGen;
   Produces<aod::DileptonsMiniTreeRec> dileptonMiniTreeRec;
-  Produces<aod::JPsieeCandidates> PromptNonPromptSepTable;
-  Produces<aod::OniaMCTruth> MCTruthTableEffi;
+  Produces<aod::JPsieeCandidates> promptNonPromptSepTable;
+  Produces<aod::OniaMCTruth> mcTruthTableEffi;
 
   o2::base::MatLayerCylSet* fLUT = nullptr;
   int fCurrentRun = 0; // needed to detect if the run changed and trigger update of calibrations etc.
@@ -1242,53 +1203,52 @@ struct AnalysisSameEventPairing {
   OutputObj<THashList> fOutputList{"output"};
 
   struct : ConfigurableGroup {
-    Configurable<std::string> track{"cfgTrackCuts", "jpsiO2MCdebugCuts2", "Comma separated list of barrel track cuts"};
-    Configurable<std::string> muon{"cfgMuonCuts", "", "Comma separated list of muon cuts"};
-    Configurable<std::string> pair{"cfgPairCuts", "", "Comma separated list of pair cuts, !!! Use only if you know what you are doing, otherwise leave empty"};
-    Configurable<bool> fConfigQA{"cfgQA", false, "If true, fill QA histograms"};
-    Configurable<bool> fConfigMCtruthQA{"cfgMCtruthQA", false, "If true, fill QA histograms with default"};
-    Configurable<bool> fConfigPseudoHEQA{"cfgPseudoHEQA", false, "If true, fill QA histograms with pseudo-proper decay length analysis with polarization HE"};
-    Configurable<bool> fConfigPseudoCSQA{"cfgPseudoCSQA", false, "If true, fill QA histograms with pseudo-proper decay length analysis with polarization CS"};
-    Configurable<bool> fConfigPseudoRMQA{"cfgPseudoRMQA", false, "If true, fill QA histograms with pseudo-proper decay length analysis with polarization RM"};
-    Configurable<bool> fConfigTruthPbPbMIDYHE{"cfgTruthPbPbmidyHE", false, "If true, fill QA histograms with dielectron pairs in helicity frame"};
-    Configurable<bool> fConfigTruthPbPbMIDYCS{"cfgTruthPbPbmidyCS", false, "If true, fill QA histograms with dielectron pairs in collion-soper frame"};
-    Configurable<bool> fConfigTruthPbPbMIDYGJB1{"cfgTruthPbPbmidyGJB1", false, "If true, fill QA histograms with dielectron pairs in Gottfried-Jackson frame, beam 1 (+z)"};
-    Configurable<bool> fConfigTruthPbPbMIDYGJB2{"cfgTruthPbPbmidyGJB2", false, "If true, fill QA histograms with dielectron pairs in Gottfried-Jackson frame, beam 2 (-z)"};
-    Configurable<bool> fConfigTruthPbPbMIDYRM{"cfgTruthPbPbmidyRM", false, "If true, fill QA histograms with dielectron pairs in random frame (cos theta RM)"};
-    Configurable<bool> fConfigTruthPbPbMIDYPhiTildeHE{"cfgTruthPbPbmidyPhiTildeHE", false, "If true, fill QA histograms with dielectron pairs in helicity frame (phi tilde HE)"};
-    Configurable<std::string> fConfigAddSEPHistogram{"cfgAddSEPHistogram", "", "Comma separated list of histograms"};
-    Configurable<std::string> fConfigAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
-    Configurable<bool> useRemoteField{"cfgUseRemoteField", false, "Chose whether to fetch the magnetic field from ccdb or set it manually"};
-    Configurable<float> magField{"cfgMagField", 5.0f, "Manually set magnetic field"};
-    Configurable<bool> flatTables{"cfgFlatTables", false, "Produce a single flat tables with all relevant information of the pairs and single tracks"};
-    Configurable<bool> disableVertexing{"cfgDisableVertexing", false, "Possibility to disable secondary vertexing wihtout creating a new process function"};
-    Configurable<bool> useKFVertexing{"cfgUseKFVertexing", false, "Use KF Particle for secondary vertex reconstruction (DCAFitter is used by default)"};
-    Configurable<bool> recomputePV{"cfgRecomputePV", false, "Recompute primary vertex using PVertexer to calculate unbiased pseudoproperDL"};
-    Configurable<bool> removeDiamondConstrPV{"cfgRemoveDiamondPV", false, "remove diamond constrain for PV recomputation"};
-    Configurable<bool> useAbsDCA{"cfgUseAbsDCA", false, "Use absolute DCA minimization instead of chi^2 minimization in secondary vertexing"};
-    Configurable<bool> propToPCA{"cfgPropToPCA", false, "Propagate tracks to secondary vertex"};
-    Configurable<bool> corrFullGeo{"cfgCorrFullGeo", false, "Use full geometry to correct for MCS effects in track propagation"};
-    Configurable<bool> noCorr{"cfgNoCorrFwdProp", false, "Do not correct for MCS effects in track propagation"};
-    Configurable<std::string> collisionSystem{"syst", "pp", "Collision system, pp or PbPb"};
-    Configurable<float> centerMassEnergy{"energy", 13600, "Center of mass energy in GeV"};
-    Configurable<bool> fPropTrack{"cfgPropTrack", true, "Propgate tracks to associated collision to recalculate DCA and momentum vector"};
-    Configurable<bool> fConfigMiniTree{"cfgMiniTree", false, "Produce a single flat table with minimal information for analysis"};
-    Configurable<float> fConfigMiniTreeMinMass{"cfgMiniTreeMinMass", 2, "Min. mass cut for minitree"};
-    Configurable<float> fConfigMiniTreeMaxMass{"cfgMiniTreeMaxMass", 5, "Max. mass cut for minitree"};
+    Configurable<std::string> cfgTrackCuts{"cfgTrackCuts", "jpsiO2MCdebugCuts2", "Comma separated list of barrel track cuts"};
+    Configurable<std::string> cfgPairCuts{"cfgPairCuts", "", "Comma separated list of pair cuts, !!! Use only if you know what you are doing, otherwise leave empty"};
+    Configurable<bool> cfgQA{"cfgQA", false, "If true, fill QA histograms"};
+    Configurable<bool> cfgMCtruthQA{"cfgMCtruthQA", false, "If true, fill QA histograms with default"};
+    Configurable<bool> cfgPseudoHEQA{"cfgPseudoHEQA", false, "If true, fill QA histograms with pseudo-proper decay length analysis with polarization HE"};
+    Configurable<bool> cfgPseudoCSQA{"cfgPseudoCSQA", false, "If true, fill QA histograms with pseudo-proper decay length analysis with polarization CS"};
+    Configurable<bool> cfgPseudoRMQA{"cfgPseudoRMQA", false, "If true, fill QA histograms with pseudo-proper decay length analysis with polarization RM"};
+    Configurable<bool> cfgTruthPbPbmidyHE{"cfgTruthPbPbmidyHE", false, "If true, fill QA histograms with dielectron pairs in helicity frame"};
+    Configurable<bool> cfgTruthPbPbmidyCS{"cfgTruthPbPbmidyCS", false, "If true, fill QA histograms with dielectron pairs in collion-soper frame"};
+    Configurable<bool> cfgTruthPbPbmidyGJB1{"cfgTruthPbPbmidyGJB1", false, "If true, fill QA histograms with dielectron pairs in Gottfried-Jackson frame, beam 1 (+z)"};
+    Configurable<bool> cfgTruthPbPbmidyGJB2{"cfgTruthPbPbmidyGJB2", false, "If true, fill QA histograms with dielectron pairs in Gottfried-Jackson frame, beam 2 (-z)"};
+    Configurable<bool> cfgTruthPbPbmidyRM{"cfgTruthPbPbmidyRM", false, "If true, fill QA histograms with dielectron pairs in random frame (cos theta RM)"};
+    Configurable<bool> cfgTruthPbPbmidyPhiTildeHE{"cfgTruthPbPbmidyPhiTildeHE", false, "If true, fill QA histograms with dielectron pairs in helicity frame (phi tilde HE)"};
+    Configurable<std::string> cfgAddSEPHistogram{"cfgAddSEPHistogram", "", "Comma separated list of histograms"};
+    Configurable<std::string> cfgAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
+    Configurable<bool> cfgUseRemoteField{"cfgUseRemoteField", false, "Chose whether to fetch the magnetic field from ccdb or set it manually"};
+    Configurable<float> cfgMagField{"cfgMagField", 5.0f, "Manually set magnetic field"};
+    Configurable<bool> cfgFlatTables{"cfgFlatTables", false, "Produce a single flat tables with all relevant information of the pairs and single tracks"};
+    Configurable<bool> cfgDisableVertexing{"cfgDisableVertexing", false, "Possibility to disable secondary vertexing wihtout creating a new process function"};
+    Configurable<bool> cfgUseKFVertexing{"cfgUseKFVertexing", false, "Use KF Particle for secondary vertex reconstruction (DCAFitter is used by default)"};
+    Configurable<bool> cfgRecomputePV{"cfgRecomputePV", false, "Recompute primary vertex using PVertexer to calculate unbiased pseudoproperDL"};
+    Configurable<bool> cfgRemoveDiamondPV{"cfgRemoveDiamondPV", false, "remove diamond constrain for PV recomputation"};
+    Configurable<bool> cfgUseAbsDCA{"cfgUseAbsDCA", false, "Use absolute DCA minimization instead of chi^2 minimization in secondary vertexing"};
+    Configurable<bool> cfgPropToPCA{"cfgPropToPCA", false, "Propagate tracks to secondary vertex"};
+    Configurable<bool> cfgCorrFullGeo{"cfgCorrFullGeo", false, "Use full geometry to correct for MCS effects in track propagation"};
+    Configurable<bool> cfgNoCorrFwdProp{"cfgNoCorrFwdProp", false, "Do not correct for MCS effects in track propagation"};
+    Configurable<std::string> syst{"syst", "pp", "Collision system, pp or PbPb"};
+    Configurable<float> energy{"energy", 13600, "Center of mass energy in GeV"};
+    Configurable<bool> cfgPropTrack{"cfgPropTrack", true, "Propgate tracks to associated collision to recalculate DCA and momentum vector"};
+    Configurable<bool> cfgMiniTree{"cfgMiniTree", false, "Produce a single flat table with minimal information for analysis"};
+    Configurable<float> cfgMiniTreeMinMass{"cfgMiniTreeMinMass", 2, "Min. mass cut for minitree"};
+    Configurable<float> cfgMiniTreeMaxMass{"cfgMiniTreeMaxMass", 5, "Max. mass cut for minitree"};
   } fConfigOptions;
 
   struct : ConfigurableGroup {
-    Configurable<std::string> genSignals{"cfgMCGenSignals", "", "Comma separated list of MC signals (generated)"};
-    Configurable<std::string> genSignalsJSON{"cfgMCGenSignalsJSON", "", "Additional list of MC signals (generated) via JSON"};
-    Configurable<std::string> recSignals{"cfgMCRecSignals", "", "Comma separated list of MC signals (reconstructed)"};
-    Configurable<std::string> recSignalsJSON{"cfgMCRecSignalsJSON", "", "Comma separated list of MC signals (reconstructed) via JSON"};
-    Configurable<bool> skimSignalOnly{"cfgSkimSignalOnly", false, "Configurable to select only matched candidates"};
-    Configurable<std::string> MCgenAcc{"cfgMCGenAccCuts", "", "Comma separated list of MC generated particles acceptance cuts, !!! Use only if you know what you are doing, otherwise leave empty"};
+    Configurable<std::string> cfgMCGenSignals{"cfgMCGenSignals", "", "Comma separated list of MC signals (generated)"};
+    Configurable<std::string> cfgMCGenSignalsJSON{"cfgMCGenSignalsJSON", "", "Additional list of MC signals (generated) via JSON"};
+    Configurable<std::string> cfgMCRecSignals{"cfgMCRecSignals", "", "Comma separated list of MC signals (reconstructed)"};
+    Configurable<std::string> cfgMCRecSignalsJSON{"cfgMCRecSignalsJSON", "", "Comma separated list of MC signals (reconstructed) via JSON"};
+    Configurable<bool> cfgSkimSignalOnly{"cfgSkimSignalOnly", false, "Configurable to select only matched candidates"};
+    Configurable<std::string> cfgMCGenAccCuts{"cfgMCGenAccCuts", "", "Comma separated list of MC generated particles acceptance cuts, !!! Use only if you know what you are doing, otherwise leave empty"};
   } fConfigMC;
 
   struct : ConfigurableGroup {
-    Configurable<std::string> url{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};
-    Configurable<std::string> grpMagPath{"grpmagPath", "GLO/Config/GRPMagField", "CCDB path of the GRPMagField object"};
+    Configurable<std::string> url{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"}; // o2-linter: disable=name/configurable (Backward compatibility)
+    Configurable<std::string> grpmagPath{"grpmagPath", "GLO/Config/GRPMagField", "CCDB path of the GRPMagField object"};
     Configurable<std::string> lutPath{"lutPath", "GLO/Param/MatLUT", "Path of the Lut parametrization"};
     Configurable<std::string> geoPath{"geoPath", "GLO/Config/GeometryAligned", "Path of the geometry file"};
   } fConfigCCDB;
@@ -1302,20 +1262,19 @@ struct AnalysisSameEventPairing {
   // vectors needed for PV recomputation
   std::vector<int64_t> pvContribGlobIDs;
   std::vector<o2::track::TrackParCov> pvContribTrackPars;
-  std::vector<bool> vec_useTrk_PVrefit;
+  std::vector<bool> vecUseTrkPvRefit;
 
   // keep histogram class names in maps, so we don't have to buld their names in the pair loops
   std::map<int, std::vector<TString>> fTrackHistNames;
   std::map<int, std::vector<TString>> fBarrelHistNamesMCmatched;
-  // std::map<int, std::vector<TString>> fMuonHistNames;
-  // std::map<int, std::vector<TString>> fMuonHistNamesMCmatched;
+
   std::vector<MCSignal*> fRecMCSignals;
   std::vector<MCSignal*> fGenMCSignals;
   MCSignal* fEFromJpsiSignal = nullptr;
 
   std::vector<AnalysisCompositeCut> fPairCuts;
-  std::vector<AnalysisCut*> fMCGenAccCuts;
-  bool fUseMCGenAccCut = false;
+  std::vector<AnalysisCut*> fcfgMCGenAccCutsCuts;
+  bool fUsecfgMCGenAccCutsCut = false;
 
   uint32_t fTrackFilterMask = 0; // mask for the track cuts required in this task to be applied on the barrel cuts produced upstream
   uint32_t fMuonFilterMask = 0;  // mask for the muon cuts required in this task to be applied on the muon cuts produced upstream
@@ -1325,10 +1284,8 @@ struct AnalysisSameEventPairing {
   bool fHasTwoProngGenMCsignals = false;
 
   bool fEnableBarrelHistos = false;
-  // bool fEnableMuonHistos;
 
   Preslice<soa::Join<aod::TrackAssoc, aod::BarrelTrackCuts, aod::Prefilter>> trackAssocsPerCollision = aod::track_association::collisionId;
-  // Preslice<soa::Join<aod::ReducedMuonsAssoc, aod::MuonTrackCuts>> muonAssocsPerCollision = aod::reducedtrack_association::reducedeventId;
 
   void init(o2::framework::InitContext& context)
   {
@@ -1346,11 +1303,9 @@ struct AnalysisSameEventPairing {
 
     VarManager::SetDefaultVarNames();
 
-    // fEnableMuonHistos = context.mOptions.get<bool>("processMuonOnlySkimmed");
-
     // Keep track of all the histogram class names to avoid composing strings in the pairing loop
     TString histNames = "";
-    TString cutNamesStr = fConfigOptions.pair.value;
+    TString cutNamesStr = fConfigOptions.cfgPairCuts.value;
     if (!cutNamesStr.IsNull()) {
       std::unique_ptr<TObjArray> objArray(cutNamesStr.Tokenize(","));
       for (int icut = 0; icut < objArray->GetEntries(); ++icut) {
@@ -1360,19 +1315,14 @@ struct AnalysisSameEventPairing {
 
     // get the list of cuts for tracks/muons, check that they were played by the barrel/muon selection tasks
     //   and make a mask for active cuts (barrel and muon selection tasks may run more cuts, needed for other analyses)
-    TString trackCutsStr = fConfigOptions.track.value;
+    TString trackCutsStr = fConfigOptions.cfgTrackCuts.value;
     TObjArray* objArrayTrackCuts = nullptr;
     if (!trackCutsStr.IsNull()) {
       objArrayTrackCuts = trackCutsStr.Tokenize(",");
     }
-    /*TString muonCutsStr = fConfigOptions.muon.value;
-    TObjArray* objArrayMuonCuts = nullptr;
-    if (!muonCutsStr.IsNull()) {
-      objArrayMuonCuts = muonCutsStr.Tokenize(",");
-    }*/
 
     // Setting the MC rec signal names
-    TString sigNamesStr = fConfigMC.recSignals.value;
+    TString sigNamesStr = fConfigMC.cfgMCRecSignals.value;
     std::unique_ptr<TObjArray> objRecSigArray(sigNamesStr.Tokenize(","));
     for (int isig = 0; isig < objRecSigArray->GetEntries(); ++isig) {
       MCSignal* sig = o2::aod::dqmcsignals::GetMCSignal(objRecSigArray->At(isig)->GetName());
@@ -1385,7 +1335,7 @@ struct AnalysisSameEventPairing {
     }
 
     // Add the MCSignals from the JSON config
-    TString addMCSignalsStr = fConfigMC.recSignalsJSON.value;
+    TString addMCSignalsStr = fConfigMC.cfgMCRecSignalsJSON.value;
     if (addMCSignalsStr != "") {
       std::vector<MCSignal*> addMCSignals = dqmcsignals::GetMCSignalsFromJSON(addMCSignalsStr.Data());
       for (const auto& mcIt : addMCSignals) {
@@ -1413,16 +1363,16 @@ struct AnalysisSameEventPairing {
     }
 
     // get the mc generated acceptance cuts (for computing acceptance)
-    TString mcgenCutsStr = fConfigMC.MCgenAcc.value;
+    TString mcgenCutsStr = fConfigMC.cfgMCGenAccCuts.value;
     if (!mcgenCutsStr.IsNull()) {
       std::unique_ptr<TObjArray> objArray(mcgenCutsStr.Tokenize(","));
       for (int icut = 0; icut < objArray->GetEntries(); ++icut) {
         AnalysisCut* cut = dqcuts::getAnalysisCut(objArray->At(icut)->GetName());
         if (cut != nullptr) {
-          fMCGenAccCuts.push_back(cut);
+          fcfgMCGenAccCutsCuts.push_back(cut);
         }
       }
-      fUseMCGenAccCut = true;
+      fUsecfgMCGenAccCutsCut = true;
     }
 
     // check that the barrel track cuts array required in this task is not empty
@@ -1443,7 +1393,7 @@ struct AnalysisSameEventPairing {
               Form("PairsBarrelSEPM_%s", objArray->At(icut)->GetName()),
               Form("PairsBarrelSEPP_%s", objArray->At(icut)->GetName()),
               Form("PairsBarrelSEMM_%s", objArray->At(icut)->GetName())};
-            if (fConfigOptions.fConfigQA) {
+            if (fConfigOptions.cfgQA) {
               // assign separate hist directories for ambiguous tracks
               names.push_back(Form("PairsBarrelSEPM_ambiguousInBunch_%s", objArray->At(icut)->GetName()));
               names.push_back(Form("PairsBarrelSEPP_ambiguousInBunch_%s", objArray->At(icut)->GetName()));
@@ -1483,7 +1433,7 @@ struct AnalysisSameEventPairing {
                   Form("PairsBarrelSEPM_%s_%s", objArray->At(icut)->GetName(), sig->GetName()),
                   Form("PairsBarrelSEPP_%s_%s", objArray->At(icut)->GetName(), sig->GetName()),
                   Form("PairsBarrelSEMM_%s_%s", objArray->At(icut)->GetName(), sig->GetName())};
-                if (fConfigOptions.fConfigQA) {
+                if (fConfigOptions.cfgQA) {
                   names.push_back(Form("PairsBarrelSEPMCorrectAssoc_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
                   names.push_back(Form("PairsBarrelSEPMIncorrectAssoc_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
                   names.push_back(Form("PairsBarrelSEPM_ambiguousInBunch_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
@@ -1504,100 +1454,9 @@ struct AnalysisSameEventPairing {
       }
     }
 
-    /*
-    // get the muon track selection cuts
-    getTaskOptionValue<string>(context, "analysis-muon-selection", "cfgMuonCuts", tempCuts, false);
-    tempCutsStr = tempCuts;
-    // check also the cuts added via JSON and add them to the string of cuts
-    getTaskOptionValue<string>(context, "analysis-muon-selection", "cfgMuonCutsJSON", tempCuts, false);
-    TString addMuonCutsStr = tempCuts;
-    if (addMuonCutsStr != "") {
-      std::vector<AnalysisCut*> addMuonCuts = dqcuts::getCutsFromJSON(addMuonCutsStr.Data());
-      for (const auto& t : addMuonCuts) {
-        tempCutsStr += Form(",%s", t->GetName());
-      }
-    }
-
-    // check that in this task we have specified muon cuts
-    if (!muonCutsStr.IsNull()) {
-      // loop over the muon cuts computed by the muon selection task and build a filter mask for those required in this task
-      std::unique_ptr<TObjArray> objArray(tempCutsStr.Tokenize(","));
-      fNCutsMuon = objArray->GetEntries();
-      for (int icut = 0; icut < objArray->GetEntries(); ++icut) {
-        TString tempStr = objArray->At(icut)->GetName();
-        if (objArrayMuonCuts->FindObject(tempStr.Data()) != nullptr) {
-          // update the filter mask
-          fMuonFilterMask |= (1u << icut);
-
-          if (fEnableMuonHistos) {
-            // assign pair hist directories for each required muon cut
-            std::vector<TString> names = {
-              Form("PairsMuonSEPM_%s", objArray->At(icut)->GetName()),
-              Form("PairsMuonSEPP_%s", objArray->At(icut)->GetName()),
-              Form("PairsMuonSEMM_%s", objArray->At(icut)->GetName())};
-            if (fConfigOptions.fConfigQA) {
-              // assign separate hist directories for ambiguous tracks
-              names.push_back(Form("PairsMuonSEPM_ambiguousInBunch_%s", objArray->At(icut)->GetName()));
-              names.push_back(Form("PairsMuonSEPP_ambiguousInBunch_%s", objArray->At(icut)->GetName()));
-              names.push_back(Form("PairsMuonSEMM_ambiguousInBunch_%s", objArray->At(icut)->GetName()));
-              names.push_back(Form("PairsMuonSEPM_ambiguousOutOfBunch_%s", objArray->At(icut)->GetName()));
-              names.push_back(Form("PairsMuonSEPP_ambiguousOutOfBunch_%s", objArray->At(icut)->GetName()));
-              names.push_back(Form("PairsMuonSEMM_ambiguousOutOfBunch_%s", objArray->At(icut)->GetName()));
-            }
-            for (const auto& n : names) {
-              histNames += Form("%s;", n.Data());
-            }
-            fMuonHistNames[icut] = names;
-
-            // if there are specified pair cuts, assign hist dirs for each muon cut - pair cut combination
-            TString cutNamesStr = fConfigOptions.pair.value;
-            if (!cutNamesStr.IsNull()) { // if pair cuts
-              std::unique_ptr<TObjArray> objArrayPair(cutNamesStr.Tokenize(","));
-              fNPairCuts = objArrayPair->GetEntries();
-              for (int iPairCut = 0; iPairCut < fNPairCuts; ++iPairCut) { // loop over pair cuts
-                names = {
-                  Form("PairsMuonSEPM_%s_%s", objArray->At(icut)->GetName(), objArrayPair->At(iPairCut)->GetName()),
-                  Form("PairsMuonSEPP_%s_%s", objArray->At(icut)->GetName(), objArrayPair->At(iPairCut)->GetName()),
-                  Form("PairsMuonSEMM_%s_%s", objArray->At(icut)->GetName(), objArrayPair->At(iPairCut)->GetName())};
-                histNames += Form("%s;%s;%s;", names[0].Data(), names[1].Data(), names[2].Data());
-                fMuonHistNames[fNCutsMuon + icut * fNCutsMuon + iPairCut] = names;
-              } // end loop (pair cuts)
-            } // end if (pair cuts)
-
-            // assign hist directories for pairs matched to MC signals for each (muon cut, MCrec signal) combination
-            if (!sigNamesStr.IsNull()) {
-              for (unsigned int isig = 0; isig < fRecMCSignals.size(); isig++) {
-                auto sig = fRecMCSignals.at(isig);
-                names = {
-                  Form("PairsMuonSEPM_%s_%s", objArray->At(icut)->GetName(), sig->GetName()),
-                  Form("PairsMuonSEPP_%s_%s", objArray->At(icut)->GetName(), sig->GetName()),
-                  Form("PairsMuonSEMM_%s_%s", objArray->At(icut)->GetName(), sig->GetName()),
-                };
-                if (fConfigOptions.fConfigQA) {
-                  names.push_back(Form("PairsMuonSEPMCorrectAssoc_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
-                  names.push_back(Form("PairsMuonSEPMIncorrectAssoc_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
-                  names.push_back(Form("PairsMuonSEPM_ambiguousInBunch_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
-                  names.push_back(Form("PairsMuonSEPM_ambiguousInBunchCorrectAssoc_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
-                  names.push_back(Form("PairsMuonSEPM_ambiguousInBunchIncorrectAssoc_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
-                  names.push_back(Form("PairsMuonSEPM_ambiguousOutOfBunch_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
-                  names.push_back(Form("PairsMuonSEPM_ambiguousOutOfBunchCorrectAssoc_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
-                  names.push_back(Form("PairsMuonSEPM_ambiguousOutOfBunchIncorrectAssoc_%s_%s", objArray->At(icut)->GetName(), sig->GetName()));
-                }
-                for (const auto& n : names) {
-                  histNames += Form("%s;", n.Data());
-                }
-                fMuonHistNamesMCmatched.try_emplace(icut * fRecMCSignals.size() + isig, names);
-              } // end loop over MC signals
-            }
-          }
-        }
-      } // end loop over cuts
-    } // end if (muonCutsStr)
-*/
-
     // Add histogram classes for each specified MCsignal at the generator level
     // TODO: create a std::vector of hist classes to be used at Fill time, to avoid using Form in the process function
-    TString sigGenNamesStr = fConfigMC.genSignals.value;
+    TString sigGenNamesStr = fConfigMC.cfgMCGenSignals.value;
     std::unique_ptr<TObjArray> objGenSigArray(sigGenNamesStr.Tokenize(","));
     for (int isig = 0; isig < objGenSigArray->GetEntries(); isig++) {
       MCSignal* sig = o2::aod::dqmcsignals::GetMCSignal(objGenSigArray->At(isig)->GetName());
@@ -1607,7 +1466,7 @@ struct AnalysisSameEventPairing {
     }
 
     // Add the MCSignals from the JSON config
-    TString addMCSignalsGenStr = fConfigMC.genSignalsJSON.value;
+    TString addMCSignalsGenStr = fConfigMC.cfgMCGenSignalsJSON.value;
     if (addMCSignalsGenStr != "") {
       std::vector<MCSignal*> addMCSignals = dqmcsignals::GetMCSignalsFromJSON(addMCSignalsGenStr.Data());
       for (const auto& mcIt : addMCSignals) {
@@ -1623,69 +1482,69 @@ struct AnalysisSameEventPairing {
         histNames += Form("MCTruthGen_%s;", sig->GetName()); // TODO: Add these names to a std::vector to avoid using Form in the process function
         histNames += Form("MCTruthGenSel_%s;", sig->GetName());
       } else if (sig->GetNProngs() == o2::dqconstants::TwoProng) {
-        if (fConfigOptions.fConfigMCtruthQA.value) {
+        if (fConfigOptions.cfgMCtruthQA.value) {
           histNames += Form("MCTruthGenPairSel_%s;", sig->GetName()); // after event selection
         }
-        if (fConfigOptions.fConfigPseudoHEQA.value) {
+        if (fConfigOptions.cfgPseudoHEQA.value) {
           histNames += Form("MCTruthGenPseudoPolPairHESel_%s;", sig->GetName());
         }
-        if (fConfigOptions.fConfigPseudoCSQA.value) {
+        if (fConfigOptions.cfgPseudoCSQA.value) {
           histNames += Form("MCTruthGenPseudoPolPairCSSel_%s;", sig->GetName());
         }
-        if (fConfigOptions.fConfigPseudoRMQA.value) {
+        if (fConfigOptions.cfgPseudoRMQA.value) {
           histNames += Form("MCTruthGenPseudoPolPairRMSel_%s;", sig->GetName());
         }
-        if (fConfigOptions.fConfigTruthPbPbMIDYHE.value) {
+        if (fConfigOptions.cfgTruthPbPbmidyHE.value) {
           histNames += Form("MCTruthGenPoldielectronPbPbPairHESel_%s;", sig->GetName());
         }
-        if (fConfigOptions.fConfigTruthPbPbMIDYCS.value) {
+        if (fConfigOptions.cfgTruthPbPbmidyCS.value) {
           histNames += Form("MCTruthGenPoldielectronPbPbPairCSSel_%s;", sig->GetName());
         }
-        if (fConfigOptions.fConfigTruthPbPbMIDYGJB1.value) {
+        if (fConfigOptions.cfgTruthPbPbmidyGJB1.value) {
           histNames += Form("MCTruthGenPoldielectronPbPbPairGJB1Sel_%s;", sig->GetName());
         }
-        if (fConfigOptions.fConfigTruthPbPbMIDYGJB2.value) {
+        if (fConfigOptions.cfgTruthPbPbmidyGJB2.value) {
           histNames += Form("MCTruthGenPoldielectronPbPbPairGJB2Sel_%s;", sig->GetName());
         }
-        if (fConfigOptions.fConfigTruthPbPbMIDYRM.value) {
+        if (fConfigOptions.cfgTruthPbPbmidyRM.value) {
           histNames += Form("MCTruthGenPoldielectronPbPbPairRMSel_%s;", sig->GetName());
         }
-        if (fConfigOptions.fConfigTruthPbPbMIDYPhiTildeHE.value) {
+        if (fConfigOptions.cfgTruthPbPbmidyPhiTildeHE.value) {
           histNames += Form("MCTruthGenPoldielectronPbPbPairPhiTildeHESel_%s;", sig->GetName());
         }
         fHasTwoProngGenMCsignals = true;
       }
-      // for these pair level signals, also add histograms for each MCgenAcc cut if specified
-      if (fUseMCGenAccCut) {
-        for (const auto& cut : fMCGenAccCuts) {
-          if (fConfigOptions.fConfigMCtruthQA.value) {
-            histNames += Form("MCTruthGenPairSel_%s_%s;", sig->GetName(), cut->GetName()); // after event selection and MCgenAcc cut
+      // for these pair level signals, also add histograms for each cfgMCGenAccCuts cut if specified
+      if (fUsecfgMCGenAccCutsCut) {
+        for (const auto& cut : fcfgMCGenAccCutsCuts) {
+          if (fConfigOptions.cfgMCtruthQA.value) {
+            histNames += Form("MCTruthGenPairSel_%s_%s;", sig->GetName(), cut->GetName()); // after event selection and cfgMCGenAccCuts cut
           }
-          if (fConfigOptions.fConfigPseudoHEQA.value) {
+          if (fConfigOptions.cfgPseudoHEQA.value) {
             histNames += Form("MCTruthGenPseudoPolPairHESel_%s_%s;", sig->GetName(), cut->GetName());
           }
-          if (fConfigOptions.fConfigPseudoCSQA.value) {
+          if (fConfigOptions.cfgPseudoCSQA.value) {
             histNames += Form("MCTruthGenPseudoPolPairCSSel_%s_%s;", sig->GetName(), cut->GetName());
           }
-          if (fConfigOptions.fConfigPseudoRMQA.value) {
+          if (fConfigOptions.cfgPseudoRMQA.value) {
             histNames += Form("MCTruthGenPseudoPolPairRMSel_%s_%s;", sig->GetName(), cut->GetName());
           }
-          if (fConfigOptions.fConfigTruthPbPbMIDYHE.value) {
+          if (fConfigOptions.cfgTruthPbPbmidyHE.value) {
             histNames += Form("MCTruthGenPoldielectronPbPbPairHESel_%s_%s;", sig->GetName(), cut->GetName());
           }
-          if (fConfigOptions.fConfigTruthPbPbMIDYCS.value) {
+          if (fConfigOptions.cfgTruthPbPbmidyCS.value) {
             histNames += Form("MCTruthGenPoldielectronPbPbPairCSSel_%s_%s;", sig->GetName(), cut->GetName());
           }
-          if (fConfigOptions.fConfigTruthPbPbMIDYGJB1.value) {
+          if (fConfigOptions.cfgTruthPbPbmidyGJB1.value) {
             histNames += Form("MCTruthGenPoldielectronPbPbPairGJB1Sel_%s_%s;", sig->GetName(), cut->GetName());
           }
-          if (fConfigOptions.fConfigTruthPbPbMIDYGJB2.value) {
+          if (fConfigOptions.cfgTruthPbPbmidyGJB2.value) {
             histNames += Form("MCTruthGenPoldielectronPbPbPairGJB2Sel_%s_%s;", sig->GetName(), cut->GetName());
           }
-          if (fConfigOptions.fConfigTruthPbPbMIDYRM.value) {
+          if (fConfigOptions.cfgTruthPbPbmidyRM.value) {
             histNames += Form("MCTruthGenPoldielectronPbPbPairRMSel_%s_%s;", sig->GetName(), cut->GetName());
           }
-          if (fConfigOptions.fConfigTruthPbPbMIDYPhiTildeHE.value) {
+          if (fConfigOptions.cfgTruthPbPbmidyPhiTildeHE.value) {
             histNames += Form("MCTruthGenPoldielectronPbPbPairPhiTildeHESel_%s_%s;", sig->GetName(), cut->GetName());
           }
         }
@@ -1698,9 +1557,9 @@ struct AnalysisSameEventPairing {
     fCCDB->setCaching(true);
     fCCDB->setLocalObjectValidityChecking();
 
-    if (fConfigOptions.noCorr) {
+    if (fConfigOptions.cfgNoCorrFwdProp) {
       VarManager::SetupFwdDCAFitterNoCorr();
-    } else if (fConfigOptions.corrFullGeo || (fConfigOptions.useKFVertexing && fConfigOptions.propToPCA)) {
+    } else if (fConfigOptions.cfgCorrFullGeo || (fConfigOptions.cfgUseKFVertexing && fConfigOptions.cfgPropToPCA)) {
       if (!o2::base::GeometryManager::isGeometryLoaded()) {
         fCCDB->get<TGeoManager>(fConfigCCDB.geoPath);
       }
@@ -1713,11 +1572,11 @@ struct AnalysisSameEventPairing {
     fHistMan->SetUseDefaultVariableNames(kTRUE);
     fHistMan->SetDefaultVarNames(dqefficiency_helpers::varNames(), dqefficiency_helpers::varUnits());
 
-    VarManager::SetCollisionSystem(TString(fConfigOptions.collisionSystem), fConfigOptions.centerMassEnergy); // set collision system and center of mass energy
+    VarManager::SetCollisionSystem(TString(fConfigOptions.syst), fConfigOptions.energy); // set collision system and center of mass energy
 
-    DefineHistograms(fHistMan, histNames.Data(), fConfigOptions.fConfigAddSEPHistogram.value.data());     // define all histograms
-    dqhistograms::AddHistogramsFromJSON(fHistMan, fConfigOptions.fConfigAddJSONHistograms.value.c_str()); // ad-hoc histograms via JSON
-    VarManager::SetUseVars(fHistMan->GetUsedVars());                                                      // provide the list of required variables so that VarManager knows what to fill
+    defineHistograms(fHistMan, histNames.Data(), fConfigOptions.cfgAddSEPHistogram.value.data());     // define all histograms
+    dqhistograms::AddHistogramsFromJSON(fHistMan, fConfigOptions.cfgAddJSONHistograms.value.c_str()); // ad-hoc histograms via JSON
+    VarManager::SetUseVars(fHistMan->GetUsedVars());                                                  // provide the list of required variables so that VarManager knows what to fill
     fOutputList.setObject(fHistMan->GetMainHistogramList());
 
     LOG(info) << "AnalysisSameEventPairing::init() completed";
@@ -1726,37 +1585,37 @@ struct AnalysisSameEventPairing {
   void initParamsFromCCDB(uint64_t timestamp, bool withTwoProngFitter = true)
   {
     LOG(info) << "AnalysisSameEventPairing::initParamsFromCCDB() called for timestamp " << timestamp;
-    if (fConfigOptions.useRemoteField.value) {
-      auto grpmag = fCCDB->getForTimeStamp<o2::parameters::GRPMagField>(fConfigCCDB.grpMagPath, timestamp);
+    if (fConfigOptions.cfgUseRemoteField.value) {
+      auto grpmag = fCCDB->getForTimeStamp<o2::parameters::GRPMagField>(fConfigCCDB.grpmagPath, timestamp);
       o2::base::MatLayerCylSet* lut = o2::base::MatLayerCylSet::rectifyPtrFromFile(fCCDB->get<o2::base::MatLayerCylSet>(fConfigCCDB.lutPath));
-      float magField = 0.0;
+      float cfgMagField = 0.0;
       if (grpmag != nullptr) {
-        magField = grpmag->getNominalL3Field();
+        cfgMagField = grpmag->getNominalL3Field();
         o2::base::Propagator::initFieldFromGRP(grpmag);
         o2::base::Propagator::Instance()->setMatLUT(lut);
       } else {
         LOGF(fatal, "GRP object is not available in CCDB at timestamp=%llu", timestamp);
       }
       if (withTwoProngFitter) {
-        if (fConfigOptions.useKFVertexing.value) {
-          VarManager::SetupTwoProngKFParticle(magField);
+        if (fConfigOptions.cfgUseKFVertexing.value) {
+          VarManager::SetupTwoProngKFParticle(cfgMagField);
         } else {
-          VarManager::SetupTwoProngDCAFitter(magField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, fConfigOptions.useAbsDCA.value); // TODO: get these parameters from Configurables
-          VarManager::SetupTwoProngFwdDCAFitter(magField, true, 200.0f, 1.0e-3f, 0.9f, fConfigOptions.useAbsDCA.value);
+          VarManager::SetupTwoProngDCAFitter(cfgMagField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, fConfigOptions.cfgUseAbsDCA.value); // TODO: get these parameters from Configurables
+          VarManager::SetupTwoProngFwdDCAFitter(cfgMagField, true, 200.0f, 1.0e-3f, 0.9f, fConfigOptions.cfgUseAbsDCA.value);
         }
       } else {
-        VarManager::SetupTwoProngDCAFitter(magField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, fConfigOptions.useAbsDCA.value); // needed because take in varmanager Bz from fgFitterTwoProngBarrel for PhiV calculations
+        VarManager::SetupTwoProngDCAFitter(cfgMagField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, fConfigOptions.cfgUseAbsDCA.value); // needed because take in varmanager Bz from fgFitterTwoProngBarrel for PhiV calculations
       }
     } else {
       if (withTwoProngFitter) {
-        if (fConfigOptions.useKFVertexing.value) {
-          VarManager::SetupTwoProngKFParticle(fConfigOptions.magField.value);
+        if (fConfigOptions.cfgUseKFVertexing.value) {
+          VarManager::SetupTwoProngKFParticle(fConfigOptions.cfgMagField.value);
         } else {
-          VarManager::SetupTwoProngDCAFitter(fConfigOptions.magField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, fConfigOptions.useAbsDCA.value); // TODO: get these parameters from Configurables
-          VarManager::SetupTwoProngFwdDCAFitter(fConfigOptions.magField.value, true, 200.0f, 1.0e-3f, 0.9f, fConfigOptions.useAbsDCA.value);
+          VarManager::SetupTwoProngDCAFitter(fConfigOptions.cfgMagField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, fConfigOptions.cfgUseAbsDCA.value); // TODO: get these parameters from Configurables
+          VarManager::SetupTwoProngFwdDCAFitter(fConfigOptions.cfgMagField.value, true, 200.0f, 1.0e-3f, 0.9f, fConfigOptions.cfgUseAbsDCA.value);
         }
       } else {
-        VarManager::SetupTwoProngDCAFitter(fConfigOptions.magField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, fConfigOptions.useAbsDCA.value); // needed because take in varmanager Bz from fgFitterTwoProngBarrel for PhiV calculations
+        VarManager::SetupTwoProngDCAFitter(fConfigOptions.cfgMagField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, fConfigOptions.cfgUseAbsDCA.value); // needed because take in varmanager Bz from fgFitterTwoProngBarrel for PhiV calculations
       }
     }
     LOG(info) << "AnalysisSameEventPairing::initParamsFromCCDB() completed";
@@ -1786,32 +1645,31 @@ struct AnalysisSameEventPairing {
       // add tracks and parameters to the list
       pvContribGlobIDs.push_back(trk.globalIndex());
       pvContribTrackPars.push_back(getTrackParCov(trk));
-      // nMyPVContrib++;
     }
 
-    vec_useTrk_PVrefit.assign(pvContribGlobIDs.size(), true);
+    vecUseTrkPvRefit.assign(pvContribGlobIDs.size(), true);
     // --- build VertexBase from event collision ---
-    o2::dataformats::VertexBase Pvtx;
-    Pvtx.setX(collision.posX());
-    Pvtx.setY(collision.posY());
-    Pvtx.setZ(collision.posZ());
-    Pvtx.setCov(collision.covXX(), collision.covXY(), collision.covYY(),
+    o2::dataformats::VertexBase pVtx;
+    pVtx.setX(collision.posX());
+    pVtx.setY(collision.posY());
+    pVtx.setZ(collision.posZ());
+    pVtx.setCov(collision.covXX(), collision.covXY(), collision.covYY(),
                 collision.covXZ(), collision.covYZ(), collision.covZZ());
 
     // --- configure vertexer ---
     o2::vertexing::PVertexer vertexer;
-    if (fConfigOptions.removeDiamondConstrPV) {
+    if (fConfigOptions.cfgRemoveDiamondPV) {
       o2::conf::ConfigurableParam::updateFromString("pvertexer.useMeanVertexConstraint=false");
     }
     vertexer.init();
 
-    bool PVrefit_doable = vertexer.prepareVertexRefit(pvContribTrackPars, Pvtx);
-    if (!PVrefit_doable) {
+    bool pvRefitDoable = vertexer.prepareVertexRefit(pvContribTrackPars, pVtx);
+    if (!pvRefitDoable) {
       return false;
     }
 
     // --- do the refit ---
-    pvRefitted = vertexer.refitVertex(vec_useTrk_PVrefit, Pvtx);
+    pvRefitted = vertexer.refitVertex(vecUseTrkPvRefit, pVtx);
 
     return true;
   }
@@ -1829,23 +1687,17 @@ struct AnalysisSameEventPairing {
       fCurrentRun = bcs.begin().runNumber();
     }
 
-    TString cutNames = fConfigOptions.track.value;
+    TString cutNames = fConfigOptions.cfgTrackCuts.value;
     std::map<int, std::vector<TString>> histNames = fTrackHistNames;
     std::map<int, std::vector<TString>> histNamesMC = fBarrelHistNamesMCmatched;
     int ncuts = fNCutsBarrel;
-    /*if constexpr (TPairType == VarManager::kDecayToMuMu) {
-      cutNames = fConfigOptions.muon.value;
-      histNames = fMuonHistNames;
-      histNamesMC = fMuonHistNamesMCmatched;
-      ncuts = fNCutsMuon;
-    }*/
 
     auto twoTrackFilter = static_cast<uint32_t>(0);
     int sign1 = 0;
     int sign2 = 0;
     auto mcDecision = static_cast<uint32_t>(0);
-    bool isCorrectAssoc_leg1 = false;
-    bool isCorrectAssoc_leg2 = false;
+    bool isCorrectAssocLeg1 = false;
+    bool isCorrectAssocLeg2 = false;
 
     // estimate reserved size
     int64_t reserveSize = 0;
@@ -1860,11 +1712,6 @@ struct AnalysisSameEventPairing {
               nGood++;
             }
           }
-          /*else if constexpr (TPairType == VarManager::kDecayToMuMu) {
-            if (t.isMuonSelected_raw()) {
-              nGood++;
-            }
-          }*/
         }
         reserveSize += nGood * (nGood - 1) / 2;
       }
@@ -1874,16 +1721,16 @@ struct AnalysisSameEventPairing {
     dielectronsExtraList.reserve(reserveSize);
     dielectronInfoList.reserve(reserveSize);
     dileptonInfoList.reserve(reserveSize);
-    if (fConfigOptions.flatTables.value) {
+    if (fConfigOptions.cfgFlatTables.value) {
       dielectronAllList.reserve(reserveSize);
     }
-    if (fConfigOptions.fConfigMiniTree) {
+    if (fConfigOptions.cfgMiniTree) {
       dileptonMiniTreeGen.reserve(reserveSizeGen);
       dileptonMiniTreeRec.reserve(reserveSize);
     }
 
-    constexpr bool eventHasQvector = ((TEventFillMap & VarManager::ObjTypes::CollisionQvect) > 0);
-    constexpr bool trackHasCov = ((TTrackFillMap & VarManager::ObjTypes::TrackCov) > 0);
+    constexpr bool EventHasQvector = ((TEventFillMap & VarManager::ObjTypes::CollisionQvect) > 0);
+    constexpr bool TrackHasCov = ((TTrackFillMap & VarManager::ObjTypes::TrackCov) > 0);
 
     for (const auto& event : events) {
       if (!event.isEventSelected_bit(0)) {
@@ -1946,19 +1793,19 @@ struct AnalysisSameEventPairing {
           } // end loop over MC signals
           if (t1.has_mcParticle() && t2.has_mcParticle() && event.has_mcCollision()) {
             auto eventMcCollisionId = event.mcCollisionId();
-            isCorrectAssoc_leg1 = (t1.mcParticle().mcCollisionId() == eventMcCollisionId);
-            isCorrectAssoc_leg2 = (t2.mcParticle().mcCollisionId() == eventMcCollisionId);
+            isCorrectAssocLeg1 = (t1.mcParticle().mcCollisionId() == eventMcCollisionId);
+            isCorrectAssocLeg2 = (t2.mcParticle().mcCollisionId() == eventMcCollisionId);
           }
 
           VarManager::FillPair<TPairType, TTrackFillMap>(t1, t2);
-          if (fConfigOptions.fPropTrack) {
+          if (fConfigOptions.cfgPropTrack) {
             VarManager::FillPairCollision<TPairType, TTrackFillMap>(event, t1, t2);
           }
           if constexpr (TTwoProngFitter) {
-            if (!fConfigOptions.disableVertexing) {
+            if (!fConfigOptions.cfgDisableVertexing) {
               VarManager::FillPairVertexing<TPairType, TEventFillMap, TTrackFillMap>(event, t1, t2);
             }
-            if (fConfigOptions.recomputePV) {
+            if (fConfigOptions.cfgRecomputePV) {
               VarManager::SetPVrecalculationKF(false);
               VarManager::ResetValues(VarManager::kVertexingLxyProjectedRecalculatePV, VarManager::kVertexingLxyProjectedRecalculatePV + 1);
               VarManager::ResetValues(VarManager::kVertexingTauxyProjectedPoleJPsiMassRecalculatePV, VarManager::kVertexingTauxyProjectedPoleJPsiMassRecalculatePV + 1);
@@ -1969,10 +1816,10 @@ struct AnalysisSameEventPairing {
               }
             }
           }
-          if constexpr (eventHasQvector) {
+          if constexpr (EventHasQvector) {
             VarManager::FillPairVn<TPairType>(t1, t2);
           }
-          if (!fConfigMC.skimSignalOnly || (mcDecision > 0)) {
+          if (!fConfigMC.cfgSkimSignalOnly || (mcDecision > 0)) {
             dielectronList(event.globalIndex(), VarManager::fgValues[VarManager::kMass],
                            VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kPhi],
                            t1.sign() + t2.sign(), twoTrackFilter, mcDecision);
@@ -1980,13 +1827,11 @@ struct AnalysisSameEventPairing {
             dielectronInfoList(event.globalIndex(), t1.globalIndex(), t2.globalIndex());
             dileptonInfoList(event.globalIndex(), event.posX(), event.posY(), event.posZ());
 
-            if constexpr (trackHasCov && TTwoProngFitter) {
+            if constexpr (TrackHasCov && TTwoProngFitter) {
               dielectronsExtraList(t1.globalIndex(), t2.globalIndex(), VarManager::fgValues[VarManager::kVertexingTauzProjected], VarManager::fgValues[VarManager::kVertexingLzProjected], VarManager::fgValues[VarManager::kVertexingLxyProjected]);
-              if (fConfigOptions.flatTables.value && t1.has_mcParticle() && t2.has_mcParticle()) {
+              if (fConfigOptions.cfgFlatTables.value && t1.has_mcParticle() && t2.has_mcParticle()) {
                 dielectronAllList(VarManager::fgValues[VarManager::kMass], VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kPhi], t1.sign() + t2.sign(), twoTrackFilter, mcDecision,
-                                  // t1.pt(), t1.eta(), t1.phi(), t1.itsClusterMap(), t1.itsChi2NCl(), t1.tpcNClsCrossedRows(), t1.tpcNClsFound(), t1.tpcChi2NCl(), t1.dcaXY(), t1.dcaZ(), t1.tpcSignal(), t1.tpcNSigmaEl(), t1.tpcNSigmaPi(), t1.tpcNSigmaPr(), t1.beta(), t1.tofNSigmaEl(), t1.tofNSigmaPi(), t1.tofNSigmaPr(),
                                   t1.pt(), t1.eta(), t1.phi(), t1.itsClusterMap(), t1.itsChi2NCl(), t1.tpcNClsCrossedRows(), t1.tpcNClsFound(), t1.tpcChi2NCl(), t1.dcaXY(), t1.dcaZ(), t1.tpcSignal(), t1.tpcNSigmaEl(), t1.tpcNSigmaPi(), t1.tpcNSigmaPr(), -999.0, -999.0, -999.0, -999.0,
-                                  // t2.pt(), t2.eta(), t2.phi(), t2.itsClusterMap(), t2.itsChi2NCl(), t2.tpcNClsCrossedRows(), t2.tpcNClsFound(), t2.tpcChi2NCl(), t2.dcaXY(), t2.dcaZ(), t2.tpcSignal(), t2.tpcNSigmaEl(), t2.tpcNSigmaPi(), t2.tpcNSigmaPr(), t2.beta(), t2.tofNSigmaEl(), t2.tofNSigmaPi(), t2.tofNSigmaPr(),
                                   t2.pt(), t2.eta(), t2.phi(), t2.itsClusterMap(), t2.itsChi2NCl(), t2.tpcNClsCrossedRows(), t2.tpcNClsFound(), t2.tpcChi2NCl(), t2.dcaXY(), t2.dcaZ(), t2.tpcSignal(), t2.tpcNSigmaEl(), t2.tpcNSigmaPi(), t2.tpcNSigmaPr(), -999.0, -999.0, -999.0, -999.0,
                                   VarManager::fgValues[VarManager::kKFTrack0DCAxyz], VarManager::fgValues[VarManager::kKFTrack1DCAxyz], VarManager::fgValues[VarManager::kKFDCAxyzBetweenProngs], VarManager::fgValues[VarManager::kKFTrack0DCAxy], VarManager::fgValues[VarManager::kKFTrack1DCAxy], VarManager::fgValues[VarManager::kKFDCAxyBetweenProngs],
                                   VarManager::fgValues[VarManager::kKFTrack0DeviationFromPV], VarManager::fgValues[VarManager::kKFTrack1DeviationFromPV], VarManager::fgValues[VarManager::kKFTrack0DeviationxyFromPV], VarManager::fgValues[VarManager::kKFTrack1DeviationxyFromPV],
@@ -2000,103 +1845,12 @@ struct AnalysisSameEventPairing {
           }
         }
 
-        /*if constexpr (TPairType == VarManager::kDecayToMuMu) {
-          twoTrackFilter = a1.isMuonSelected_raw() & a2.isMuonSelected_raw() & fMuonFilterMask;
-          if (!twoTrackFilter) { // the tracks must have at least one filter bit in common to continue
-            continue;
-          }
-          auto t1 = a1.template reducedmuon_as<TTracks>();
-          auto t2 = a2.template reducedmuon_as<TTracks>();
-          if (t1.matchMCHTrackId() == t2.matchMCHTrackId() && t1.matchMCHTrackId() >= 0)
-            continue;
-          if (t1.matchMFTTrackId() == t2.matchMFTTrackId() && t1.matchMFTTrackId() >= 0)
-            continue;
-          sign1 = t1.sign();
-          sign2 = t2.sign();
-          // store the ambiguity number of the two dilepton legs in the last 4 digits of the two-track filter
-          if (t1.muonAmbiguityInBunch() > 1) {
-            twoTrackFilter |= (1u << 28u);
-          }
-          if (t2.muonAmbiguityInBunch() > 1) {
-            twoTrackFilter |= (1u << 29u);
-          }
-          if (t1.muonAmbiguityOutOfBunch() > 1) {
-            twoTrackFilter |= (1u << 30);
-          }
-          if (t2.muonAmbiguityOutOfBunch() > 1) {
-            twoTrackFilter |= (1u << 31);
-          }
-
-          // run MC matching for this pair
-          int isig = 0;
-          mcDecision = 0;
-          for (auto sig = fRecMCSignals.begin(); sig != fRecMCSignals.end(); sig++, isig++) {
-            if (t1.has_reducedMCTrack() && t2.has_reducedMCTrack()) {
-              if ((*sig)->CheckSignal(true, t1.reducedMCTrack(), t2.reducedMCTrack())) {
-                mcDecision |= (1u << isig);
-              }
-            }
-          } // end loop over MC signals
-
-          if (t1.has_reducedMCTrack() && t2.has_reducedMCTrack()) {
-            isCorrectAssoc_leg1 = (t1.reducedMCTrack().reducedMCevent() == event.reducedMCevent());
-            isCorrectAssoc_leg2 = (t2.reducedMCTrack().reducedMCevent() == event.reducedMCevent());
-          }
-
-          VarManager::FillPair<TPairType, TTrackFillMap>(t1, t2);
-          if (fConfigOptions.fPropTrack) {
-            VarManager::FillPairCollision<TPairType, TTrackFillMap>(event, t1, t2);
-          }
-          if constexpr (TTwoProngFitter) {
-            VarManager::FillPairVertexing<TPairType, TEventFillMap, TTrackFillMap>(event, t1, t2);
-          }
-          if constexpr (eventHasQvector) {
-            VarManager::FillPairVn<TPairType>(t1, t2);
-          }
-
-          if constexpr (TTwoProngFitter) {
-            dimuonsExtraList(t1.globalIndex(), t2.globalIndex(), VarManager::fgValues[VarManager::kVertexingTauz], VarManager::fgValues[VarManager::kVertexingLz], VarManager::fgValues[VarManager::kVertexingLxy]);
-            if (fConfigOptions.flatTables.value && t1.has_reducedMCTrack() && t2.has_reducedMCTrack()) {
-              dimuonAllList(event.posX(), event.posY(), event.posZ(), event.numContrib(),
-                            event.selection_raw(), evSel,
-                            event.reducedMCevent().mcPosX(), event.reducedMCevent().mcPosY(), event.reducedMCevent().mcPosZ(),
-                            VarManager::fgValues[VarManager::kMass],
-                            mcDecision,
-                            VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kPhi], t1.sign() + t2.sign(), VarManager::fgValues[VarManager::kVertexingChi2PCA],
-                            VarManager::fgValues[VarManager::kVertexingTauz], VarManager::fgValues[VarManager::kVertexingTauzErr],
-                            VarManager::fgValues[VarManager::kVertexingTauxy], VarManager::fgValues[VarManager::kVertexingTauxyErr],
-                            VarManager::fgValues[VarManager::kCosPointingAngle],
-                            VarManager::fgValues[VarManager::kPt1], VarManager::fgValues[VarManager::kEta1], VarManager::fgValues[VarManager::kPhi1], t1.sign(),
-                            VarManager::fgValues[VarManager::kPt2], VarManager::fgValues[VarManager::kEta2], VarManager::fgValues[VarManager::kPhi2], t2.sign(),
-                            t1.fwdDcaX(), t1.fwdDcaY(), t2.fwdDcaX(), t2.fwdDcaY(),
-                            t1.mcMask(), t2.mcMask(),
-                            t1.chi2MatchMCHMID(), t2.chi2MatchMCHMID(),
-                            t1.chi2MatchMCHMFT(), t2.chi2MatchMCHMFT(),
-                            t1.chi2(), t2.chi2(),
-                            t1.reducedMCTrack().pt(), t1.reducedMCTrack().eta(), t1.reducedMCTrack().phi(), t1.reducedMCTrack().e(),
-                            t2.reducedMCTrack().pt(), t2.reducedMCTrack().eta(), t2.reducedMCTrack().phi(), t2.reducedMCTrack().e(),
-                            t1.reducedMCTrack().vx(), t1.reducedMCTrack().vy(), t1.reducedMCTrack().vz(), t1.reducedMCTrack().vt(),
-                            t2.reducedMCTrack().vx(), t2.reducedMCTrack().vy(), t2.reducedMCTrack().vz(), t2.reducedMCTrack().vt(),
-                            (twoTrackFilter & (1u << 28u)) || (twoTrackFilter & (1u << 29u)), (twoTrackFilter & (1u << 30)) || (twoTrackFilter & (1u << 31)),
-                            -999.0, -999.0, -999.0, -999.0, -999.0,
-                            -999.0, -999.0, -999.0, -999.0, -999.0,
-                            -999.0, VarManager::fgValues[VarManager::kMultDimuons],
-                            VarManager::fgValues[VarManager::kVertexingPz], VarManager::fgValues[VarManager::kVertexingSV]);
-            }
-          }
-        }
-        */
-        // TODO: the model for the electron-muon combination has to be thought through
-        /*if constexpr (TPairType == VarManager::kElectronMuon) {
-          twoTrackFilter = a1.isBarrelSelected_raw() & a1.isBarrelSelectedPrefilter_raw() & a2.isMuonSelected_raw() & fTwoTrackFilterMask;
-        }*/
-
         // Fill histograms
         bool isAmbiInBunch = false;
         bool isAmbiOutOfBunch = false;
-        bool isCorrect_pair = false;
-        if (isCorrectAssoc_leg1 && isCorrectAssoc_leg2) {
-          isCorrect_pair = true;
+        bool isCorrectPair = false;
+        if (isCorrectAssocLeg1 && isCorrectAssocLeg2) {
+          isCorrectPair = true;
         }
 
         for (int icut = 0; icut < ncuts; icut++) {
@@ -2107,52 +1861,23 @@ struct AnalysisSameEventPairing {
               fHistMan->FillHistClass(histNames[icut][0].Data(), dqefficiency_helpers::varValues()); // reconstructed, unmatched
               for (unsigned int isig = 0; isig < fRecMCSignals.size(); isig++) {                     // loop over MC signals
                 if (mcDecision & (1u << isig)) {
-                  PromptNonPromptSepTable(VarManager::fgValues[VarManager::kMass], VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kRap], VarManager::fgValues[VarManager::kPhi],
+                  promptNonPromptSepTable(VarManager::fgValues[VarManager::kMass], VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kRap], VarManager::fgValues[VarManager::kPhi],
                                           VarManager::fgValues[VarManager::kVertexingTauxyProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMass], VarManager::fgValues[VarManager::kVertexingTauzProjected], VarManager::fgValues[VarManager::kVertexingTauxyProjectedPoleJPsiMassRecalculatePV],
-                                          VarManager::fgValues[VarManager::kVtxX], VarManager::fgValues[VarManager::kVtxY], VarManager::fgValues[VarManager::kVtxZ], VarManager::fgValues[VarManager::kDCAxy1], VarManager::fgValues[VarManager::kDCAz1], VarManager::fgValues[VarManager::kITSclusterMap1], VarManager::fgValues[VarManager::kTPCnSigmaEl1], VarManager::fgValues[VarManager::kDCAxy2], VarManager::fgValues[VarManager::kDCAz2], VarManager::fgValues[VarManager::kITSclusterMap2], VarManager::fgValues[VarManager::kTPCnSigmaEl2],
-                                          isAmbiInBunch, isAmbiOutOfBunch, isCorrect_pair, VarManager::fgValues[VarManager::kMultFT0A], VarManager::fgValues[VarManager::kMultFT0C], VarManager::fgValues[VarManager::kCentFT0M], VarManager::fgValues[VarManager::kVtxNcontribReal]);
-                  fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][0].Data(), dqefficiency_helpers::varValues()); // matched signal
-                  /*if (fConfigOptions.fConfigMiniTree) {
-                    if constexpr (TPairType == VarManager::kDecayToMuMu) {
-                      twoTrackFilter = a1.isMuonSelected_raw() & a2.isMuonSelected_raw() & fMuonFilterMask;
-                      if (!twoTrackFilter) { // the tracks must have at least one filter bit in common to continue
-                        continue;
-                      }
-                      auto t1 = a1.template reducedmuon_as<TTracks>();
-                      auto t2 = a2.template reducedmuon_as<TTracks>();
+                                          VarManager::fgValues[VarManager::kVtxX], VarManager::fgValues[VarManager::kVtxY], VarManager::fgValues[VarManager::kVtxZ], VarManager::fgValues[VarManager::kDCAxy1], VarManager::fgValues[VarManager::kDCAz1], VarManager::fgValues[VarManager::kITSclusterMap1],
+                                          VarManager::fgValues[VarManager::kTPCnSigmaEl1], VarManager::fgValues[VarManager::kDCAxy2], VarManager::fgValues[VarManager::kDCAz2], VarManager::fgValues[VarManager::kITSclusterMap2], VarManager::fgValues[VarManager::kTPCnSigmaEl2],
+                                          isAmbiInBunch, isAmbiOutOfBunch, isCorrectPair, VarManager::fgValues[VarManager::kMultFT0A], VarManager::fgValues[VarManager::kMultFT0C], VarManager::fgValues[VarManager::kCentFT0M], VarManager::fgValues[VarManager::kVtxNcontribReal]);
 
-                      float dileptonMass = VarManager::fgValues[VarManager::kMass];
-                      if (dileptonMass > fConfigOptions.fConfigMiniTreeMinMass && dileptonMass < fConfigOptions.fConfigMiniTreeMaxMass) {
-                        // In the miniTree the positive daughter is positioned as first
-                        if (t1.sign() > 0) {
-                          dileptonMiniTreeRec(mcDecision,
-                                              VarManager::fgValues[VarManager::kMass],
-                                              VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kPhi], VarManager::fgValues[VarManager::kCentFT0C],
-                                              t1.reducedMCTrack().pt(), t1.reducedMCTrack().eta(), t1.reducedMCTrack().phi(),
-                                              t2.reducedMCTrack().pt(), t2.reducedMCTrack().eta(), t2.reducedMCTrack().phi(),
-                                              t1.pt(), t1.eta(), t1.phi(),
-                                              t2.pt(), t2.eta(), t2.phi());
-                        } else {
-                          dileptonMiniTreeRec(mcDecision,
-                                              VarManager::fgValues[VarManager::kMass],
-                                              VarManager::fgValues[VarManager::kPt], VarManager::fgValues[VarManager::kEta], VarManager::fgValues[VarManager::kPhi], VarManager::fgValues[VarManager::kCentFT0C],
-                                              t2.reducedMCTrack().pt(), t2.reducedMCTrack().eta(), t2.reducedMCTrack().phi(),
-                                              t1.reducedMCTrack().pt(), t1.reducedMCTrack().eta(), t1.reducedMCTrack().phi(),
-                                              t2.pt(), t2.eta(), t2.phi(),
-                                              t1.pt(), t1.eta(), t1.phi());
-                        }
-                      }
-                    }
-                  }*/
-                  if (fConfigOptions.fConfigQA) {
-                    if (isCorrectAssoc_leg1 && isCorrectAssoc_leg2) { // correct track-collision association
+                  fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][0].Data(), dqefficiency_helpers::varValues()); // matched signal
+
+                  if (fConfigOptions.cfgQA) {
+                    if (isCorrectAssocLeg1 && isCorrectAssocLeg2) { // correct track-collision association
                       fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][3].Data(), dqefficiency_helpers::varValues());
                     } else { // incorrect track-collision association
                       fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][4].Data(), dqefficiency_helpers::varValues());
                     }
                     if (isAmbiInBunch) { // ambiguous in bunch
                       fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][5].Data(), dqefficiency_helpers::varValues());
-                      if (isCorrectAssoc_leg1 && isCorrectAssoc_leg2) {
+                      if (isCorrectAssocLeg1 && isCorrectAssocLeg2) {
                         fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][6].Data(), dqefficiency_helpers::varValues());
                       } else {
                         fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][7].Data(), dqefficiency_helpers::varValues());
@@ -2160,7 +1885,7 @@ struct AnalysisSameEventPairing {
                     }
                     if (isAmbiOutOfBunch) { // ambiguous out of bunch
                       fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][8].Data(), dqefficiency_helpers::varValues());
-                      if (isCorrectAssoc_leg1 && isCorrectAssoc_leg2) {
+                      if (isCorrectAssocLeg1 && isCorrectAssocLeg2) {
                         fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][9].Data(), dqefficiency_helpers::varValues());
                       } else {
                         fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][10].Data(), dqefficiency_helpers::varValues());
@@ -2168,7 +1893,7 @@ struct AnalysisSameEventPairing {
                     }
                   }
                 }
-                if (fConfigOptions.fConfigQA) {
+                if (fConfigOptions.cfgQA) {
                   if (isAmbiInBunch) {
                     fHistMan->FillHistClass(histNames[icut][3].Data(), dqefficiency_helpers::varValues());
                   }
@@ -2185,7 +1910,7 @@ struct AnalysisSameEventPairing {
                     fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][1].Data(), dqefficiency_helpers::varValues());
                   }
                 }
-                if (fConfigOptions.fConfigQA) {
+                if (fConfigOptions.cfgQA) {
                   if (isAmbiInBunch) {
                     fHistMan->FillHistClass(histNames[icut][4].Data(), dqefficiency_helpers::varValues());
                   }
@@ -2200,7 +1925,7 @@ struct AnalysisSameEventPairing {
                     fHistMan->FillHistClass(histNamesMC[icut * fRecMCSignals.size() + isig][2].Data(), dqefficiency_helpers::varValues());
                   }
                 }
-                if (fConfigOptions.fConfigQA) {
+                if (fConfigOptions.cfgQA) {
                   if (isAmbiInBunch) {
                     fHistMan->FillHistClass(histNames[icut][5].Data(), dqefficiency_helpers::varValues());
                   }
@@ -2245,9 +1970,6 @@ struct AnalysisSameEventPairing {
       for (const auto& sig : fGenMCSignals) {
         if (sig->CheckSignal(true, mctrack)) {
           VarManager::FillTrackMC(mcTracks, mctrack);
-          // if (fUseMCGenAccCut && !fMCGenAccCut.isSelected(dqefficiency_helpers::varValues())) {
-          //   continue;
-          // }
           fHistMan->FillHistClass(Form("MCTruthGen_%s", sig->GetName()), dqefficiency_helpers::varValues());
         }
       }
@@ -2280,31 +2002,30 @@ struct AnalysisSameEventPairing {
 
       for (const auto& track : groupedMCTracks) {
 
-        auto track_raw = mcTracks.rawIteratorAt(track.globalIndex());
+        auto trackRaw = mcTracks.rawIteratorAt(track.globalIndex());
         mcDecision = 0;
         isig = 0;
         for (const auto& sig : fGenMCSignals) {
-          if (sig->CheckSignal(true, track_raw)) {
+          if (sig->CheckSignal(true, trackRaw)) {
             // check that the mc track belongs to the same mc collision as the reconstructed event
             if (track.mcCollisionId() != mcCollisionGlobalIndex) {
               continue;
             }
+
             VarManager::FillTrackMC(mcTracks, track);
-            // if (fUseMCGenAccCut && !fMCGenAccCut.isSelected(dqefficiency_helpers::varValues())) {
-            //   continue;
-            // }
+
             mcDecision |= (1u << static_cast<uint32_t>(isig));
             fHistMan->FillHistClass(Form("MCTruthGenSel_%s", sig->GetName()), dqefficiency_helpers::varValues());
-            MCTruthTableEffi(VarManager::fgValues[VarManager::kMCPt], VarManager::fgValues[VarManager::kMCEta], VarManager::fgValues[VarManager::kMCY], VarManager::fgValues[VarManager::kMCPhi], VarManager::fgValues[VarManager::kMCVz], VarManager::fgValues[VarManager::kMCVtxZ], VarManager::fgValues[VarManager::kMultFT0A], VarManager::fgValues[VarManager::kMultFT0C], VarManager::fgValues[VarManager::kCentFT0M], VarManager::fgValues[VarManager::kVtxNcontribReal]);
+            mcTruthTableEffi(VarManager::fgValues[VarManager::kMCPt], VarManager::fgValues[VarManager::kMCEta], VarManager::fgValues[VarManager::kMCY], VarManager::fgValues[VarManager::kMCPhi], VarManager::fgValues[VarManager::kMCVz], VarManager::fgValues[VarManager::kMCVtxZ], VarManager::fgValues[VarManager::kMultFT0A], VarManager::fgValues[VarManager::kMultFT0C], VarManager::fgValues[VarManager::kCentFT0M], VarManager::fgValues[VarManager::kVtxNcontribReal]);
 
-            if (fConfigOptions.fConfigMiniTree) {
-              auto mcEventFromTrack = mcEvents.rawIteratorAt(track_raw.mcCollisionId());
-              dileptonMiniTreeGen(mcDecision, mcEventFromTrack.impactParameter(), track_raw.pt(), track_raw.eta(), track_raw.phi(), -999, -999, -999);
+            if (fConfigOptions.cfgMiniTree) {
+              auto mcEventFromTrack = mcEvents.rawIteratorAt(trackRaw.mcCollisionId());
+              dileptonMiniTreeGen(mcDecision, mcEventFromTrack.impactParameter(), trackRaw.pt(), trackRaw.eta(), trackRaw.phi(), -999, -999, -999);
             }
           }
           isig++;
         }
-        if (fEFromJpsiSignal->CheckSignal(true, track_raw)) {
+        if (fEFromJpsiSignal->CheckSignal(true, trackRaw)) {
           eFromJpsiMcParticleIndices.push_back(track.globalIndex());
         }
       }
@@ -2312,13 +2033,13 @@ struct AnalysisSameEventPairing {
       if (fHasTwoProngGenMCsignals) {
         // loop over combinations of the selected mc particles to fill generator level pair histograms
         for (const auto& t1 : eFromJpsiMcParticleIndices) {
-          auto t1_raw = mcTracks.rawIteratorAt(t1);
+          auto t1Raw = mcTracks.rawIteratorAt(t1);
           for (const auto& t2 : eFromJpsiMcParticleIndices) {
             if (t2 <= t1) {
               continue; // avoid double counting and self-pairing
             }
-            // for (auto& [t1, t2] : combinations(groupedMCTracks, groupedMCTracks)) {
-            auto t2_raw = mcTracks.rawIteratorAt(t2);
+
+            auto t2Raw = mcTracks.rawIteratorAt(t2);
 
             mcDecision = 0;
             isig = 0;
@@ -2326,90 +2047,90 @@ struct AnalysisSameEventPairing {
               if (sig->GetNProngs() != o2::dqconstants::TwoProng) { // NOTE: 2-prong signals required here
                 continue;
               }
-              if (sig->CheckSignal(true, t1_raw, t2_raw)) {
+              if (sig->CheckSignal(true, t1Raw, t2Raw)) {
                 mcDecision |= (1u << static_cast<uint32_t>(isig));
-                VarManager::FillPairMC<TPairType>(t1_raw, t2_raw);
-                // check if t1_raw and t2_raw have same mother to compute decay length related variables
-                if (t1_raw.has_mothers() && t2_raw.has_mothers()) {
-                  auto motherMCParticle_t1 = t1_raw.template mothers_first_as<McParticles>();
-                  auto motherMCParticle_t2 = t2_raw.template mothers_first_as<McParticles>();
-                  if (motherMCParticle_t1 == motherMCParticle_t2) {
-                    auto mcEventFromTrack = mcEvents.rawIteratorAt(motherMCParticle_t1.mcCollisionId());
+                VarManager::FillPairMC<TPairType>(t1Raw, t2Raw);
+                // check if t1Raw and t2Raw have same mother to compute decay length related variables
+                if (t1Raw.has_mothers() && t2Raw.has_mothers()) {
+                  auto motherMCParticleT1 = t1Raw.template mothers_first_as<McParticles>();
+                  auto motherMCParticleT2 = t2Raw.template mothers_first_as<McParticles>();
+                  if (motherMCParticleT1 == motherMCParticleT2) {
+                    auto mcEventFromTrack = mcEvents.rawIteratorAt(motherMCParticleT1.mcCollisionId());
                     std::array<double, 3> collVtxPos = {mcEventFromTrack.posX(), mcEventFromTrack.posY(), mcEventFromTrack.posZ()};
-                    VarManager::FillTrackCollisionMC<TPairType>(motherMCParticle_t1, collVtxPos, pdgDB->Mass(motherMCParticle_t1.pdgCode()));
+                    VarManager::FillTrackCollisionMC<TPairType>(motherMCParticleT1, collVtxPos, pdgDB->Mass(motherMCParticleT1.pdgCode()));
                   }
                 }
-                if (fConfigOptions.fConfigMCtruthQA.value) {
+                if (fConfigOptions.cfgMCtruthQA.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPairSel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigPseudoHEQA.value) {
+                if (fConfigOptions.cfgPseudoHEQA.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPseudoPolPairHESel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigPseudoCSQA.value) {
+                if (fConfigOptions.cfgPseudoCSQA.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPseudoPolPairCSSel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigPseudoRMQA.value) {
+                if (fConfigOptions.cfgPseudoRMQA.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPseudoPolPairRMSel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigTruthPbPbMIDYHE.value) {
+                if (fConfigOptions.cfgTruthPbPbmidyHE.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairHESel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigTruthPbPbMIDYCS.value) {
+                if (fConfigOptions.cfgTruthPbPbmidyCS.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairCSSel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigTruthPbPbMIDYGJB1.value) {
+                if (fConfigOptions.cfgTruthPbPbmidyGJB1.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairGJB1Sel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigTruthPbPbMIDYGJB2.value) {
+                if (fConfigOptions.cfgTruthPbPbmidyGJB2.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairGJB2Sel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigTruthPbPbMIDYRM.value) {
+                if (fConfigOptions.cfgTruthPbPbmidyRM.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairRMSel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
-                if (fConfigOptions.fConfigTruthPbPbMIDYPhiTildeHE.value) {
+                if (fConfigOptions.cfgTruthPbPbmidyPhiTildeHE.value) {
                   fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairPhiTildeHESel_%s", sig->GetName()), dqefficiency_helpers::varValues());
                 }
 
-                if (fUseMCGenAccCut) {
-                  for (const auto& cut : fMCGenAccCuts) {
+                if (fUsecfgMCGenAccCutsCut) {
+                  for (const auto& cut : fcfgMCGenAccCutsCuts) {
                     if (cut->isSelected(dqefficiency_helpers::varValues())) {
-                      if (fConfigOptions.fConfigMCtruthQA.value) {
+                      if (fConfigOptions.cfgMCtruthQA.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPairSel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
-                      if (fConfigOptions.fConfigPseudoHEQA.value) {
+                      if (fConfigOptions.cfgPseudoHEQA.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPseudoPolPairHESel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
-                      if (fConfigOptions.fConfigPseudoCSQA.value) {
+                      if (fConfigOptions.cfgPseudoCSQA.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPseudoPolPairCSSel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
-                      if (fConfigOptions.fConfigPseudoRMQA.value) {
+                      if (fConfigOptions.cfgPseudoRMQA.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPseudoPolPairRMSel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
 
-                      if (fConfigOptions.fConfigTruthPbPbMIDYHE.value) {
+                      if (fConfigOptions.cfgTruthPbPbmidyHE.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairHESel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
-                      if (fConfigOptions.fConfigTruthPbPbMIDYCS.value) {
+                      if (fConfigOptions.cfgTruthPbPbmidyCS.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairCSSel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
-                      if (fConfigOptions.fConfigTruthPbPbMIDYGJB1.value) {
+                      if (fConfigOptions.cfgTruthPbPbmidyGJB1.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairGJB1Sel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
-                      if (fConfigOptions.fConfigTruthPbPbMIDYGJB2.value) {
+                      if (fConfigOptions.cfgTruthPbPbmidyGJB2.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairGJB2Sel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
-                      if (fConfigOptions.fConfigTruthPbPbMIDYRM.value) {
+                      if (fConfigOptions.cfgTruthPbPbmidyRM.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairRMSel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
-                      if (fConfigOptions.fConfigTruthPbPbMIDYPhiTildeHE.value) {
+                      if (fConfigOptions.cfgTruthPbPbmidyPhiTildeHE.value) {
                         fHistMan->FillHistClass(Form("MCTruthGenPoldielectronPbPbPairPhiTildeHESel_%s_%s", sig->GetName(), cut->GetName()), dqefficiency_helpers::varValues());
                       }
                     }
                   }
                 }
-                if (fConfigOptions.fConfigMiniTree) {
+                if (fConfigOptions.cfgMiniTree) {
                   // WARNING! To be checked
-                  dileptonMiniTreeGen(mcDecision, -999, t1_raw.pt(), t1_raw.eta(), t1_raw.phi(), t2_raw.pt(), t2_raw.eta(), t2_raw.phi());
+                  dileptonMiniTreeGen(mcDecision, -999, t1Raw.pt(), t1Raw.eta(), t1Raw.phi(), t2Raw.pt(), t2Raw.eta(), t2Raw.phi());
                 }
               }
               isig++;
@@ -2425,24 +2146,24 @@ struct AnalysisSameEventPairing {
                          soa::Join<aod::TrackAssoc, aod::BarrelTrackCuts, aod::Prefilter> const& barrelAssocs,
                          MyBarrelTracksWithCovWithAmbiguities const& barrelTracks, McCollisions const& mcEvents, McParticles const& mcTracks)
   {
-    runSameEventPairing<true, VarManager::kDecayToEE, gkEventFillMapWithMults, gkTrackFillMapWithCov>(events, bcs, trackAssocsPerCollision, barrelAssocs, barrelTracks, mcEvents, mcTracks);
-    runMCGen<VarManager::kDecayToEE, gkEventFillMapWithMults>(events, mcEvents, mcTracks);
+    runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithMults, GkTrackFillMapWithCov>(events, bcs, trackAssocsPerCollision, barrelAssocs, barrelTracks, mcEvents, mcTracks);
+    runMCGen<VarManager::kDecayToEE, GkEventFillMapWithMults>(events, mcEvents, mcTracks);
   }
 
   void processBarrelOnlyWithGlobalMults(MyEventsGlobalMultSelected const& events, BCsWithTimestamps const& bcs,
                                         soa::Join<aod::TrackAssoc, aod::BarrelTrackCuts, aod::Prefilter> const& barrelAssocs,
                                         MyBarrelTracksWithCovWithAmbiguities const& barrelTracks, McCollisions const& mcEvents, McParticles const& mcTracks)
   {
-    runSameEventPairing<true, VarManager::kDecayToEE, gkEventFillMapWithMults, gkTrackFillMapWithCov>(events, bcs, trackAssocsPerCollision, barrelAssocs, barrelTracks, mcEvents, mcTracks);
-    runMCGen<VarManager::kDecayToEE, gkEventFillMapWithMults>(events, mcEvents, mcTracks);
+    runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithMults, GkTrackFillMapWithCov>(events, bcs, trackAssocsPerCollision, barrelAssocs, barrelTracks, mcEvents, mcTracks);
+    runMCGen<VarManager::kDecayToEE, GkEventFillMapWithMults>(events, mcEvents, mcTracks);
   }
 
   void processBarrelPbPbOnly(MyEventsSelectedWithCentAndMults const& events, BCsWithTimestamps const& bcs,
                              soa::Join<aod::TrackAssoc, aod::BarrelTrackCuts, aod::Prefilter> const& barrelAssocs,
                              MyBarrelTracksWithCovWithAmbiguities const& barrelTracks, soa::Join<aod::McCollisions, aod::McCollsExtra, aod::MultMCExtras> const& mcEvents, McParticles const& mcTracks)
   {
-    runSameEventPairing<true, VarManager::kDecayToEE, gkEventFillMapWithCentAndMults, gkTrackFillMapWithCov>(events, bcs, trackAssocsPerCollision, barrelAssocs, barrelTracks, mcEvents, mcTracks);
-    runMCGen<VarManager::kDecayToEE, gkEventFillMapWithCentAndMults>(events, mcEvents, mcTracks);
+    runSameEventPairing<true, VarManager::kDecayToEE, GkEventFillMapWithCentAndMults, GkTrackFillMapWithCov>(events, bcs, trackAssocsPerCollision, barrelAssocs, barrelTracks, mcEvents, mcTracks);
+    runMCGen<VarManager::kDecayToEE, GkEventFillMapWithCentAndMults>(events, mcEvents, mcTracks);
   }
 
   void processDummy(const MyEvents&)
@@ -2460,47 +2181,46 @@ struct AnalysisSameEventPairing {
 // Dileptons produced with all the selection cuts specified in the same-event pairing task are combined with the
 //   tracks passing the fConfigTrackCut cut. The dileptons cuts from the same-event pairing task are auto-detected
 struct AnalysisDileptonTrack {
-  Produces<aod::BmesonCandidates> BmesonsTable;
-  // Produces<aod::JPsiMuonCandidates> DileptonTrackTable;
+  Produces<aod::BmesonCandidates> tableBMesons;
   OutputObj<THashList> fOutputList{"output"};
 
   struct : ConfigurableGroup {
-    Configurable<std::string> fConfigTrackCuts{"cfgTrackCuts", "kaonPID", "Comma separated list of track cuts to be correlated with the dileptons"};
-    Configurable<float> fConfigDileptonLowMass{"cfgDileptonLowMass", 2.8, "Low mass cut for the dileptons used in analysis"};
-    Configurable<float> fConfigDileptonHighMass{"cfgDileptonHighMass", 3.2, "High mass cut for the dileptons used in analysis"};
-    Configurable<float> fConfigDileptonLxyCut{"cfgDileptonLxyCut", 0.0, "Lxy cut for dileptons used in the triplet vertexing"};
-    Configurable<bool> fConfigUseKFVertexing{"cfgUseKFVertexing", false, "Use KF Particle for secondary vertex reconstruction (DCAFitter is used by default)"};
-    Configurable<float> fConfigDileptonLowpTCut{"cfgDileptonLowpTCut", 0.0, "Low pT cut for dileptons used in the triplet vertexing"};
-    Configurable<float> fConfigDileptonHighpTCut{"cfgDileptonHighpTCut", 1E5, "High pT cut for dileptons used in the triplet vertexing"};
-    Configurable<std::string> fConfigHistogramSubgroups{"cfgDileptonTrackHistogramsSubgroups", "invmass,vertexing", "Comma separated list of dilepton-track histogram subgroups"};
-    Configurable<std::string> fConfigAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
-    Configurable<bool> fConfigPublishTripletTable{"cfgPublishTripletTable", false, "Publish the triplet tables, BmesonCandidates"};
+    Configurable<std::string> cfgTrackCuts{"cfgTrackCuts", "kaonPID", "Comma separated list of track cuts to be correlated with the dileptons"};
+    Configurable<float> cfgDileptonLowMass{"cfgDileptonLowMass", 2.8, "Low mass cut for the dileptons used in analysis"};
+    Configurable<float> cfgDileptonHighMass{"cfgDileptonHighMass", 3.2, "High mass cut for the dileptons used in analysis"};
+    Configurable<float> cfgDileptonLxyCut{"cfgDileptonLxyCut", 0.0, "Lxy cut for dileptons used in the triplet vertexing"};
+    Configurable<bool> cfgUseKFVertexing{"cfgUseKFVertexing", false, "Use KF Particle for secondary vertex reconstruction (DCAFitter is used by default)"};
+    Configurable<float> cfgDileptonLowpTCut{"cfgDileptonLowpTCut", 0.0, "Low pT cut for dileptons used in the triplet vertexing"};
+    Configurable<float> cfgDileptonHighpTCut{"cfgDileptonHighpTCut", 1E5, "High pT cut for dileptons used in the triplet vertexing"};
+    Configurable<std::string> cfgDileptonTrackHistogramsSubgroups{"cfgDileptonTrackHistogramsSubgroups", "invmass,vertexing", "Comma separated list of dilepton-track histogram subgroups"};
+    Configurable<std::string> cfgAddJSONHistograms{"cfgAddJSONHistograms", "", "Histograms in JSON format"};
+    Configurable<bool> cfgPublishTripletTable{"cfgPublishTripletTable", false, "Publish the triplet tables, BmesonCandidates"};
   } fConfigOptions;
 
   struct : ConfigurableGroup {
-    Configurable<bool> fConfigUseRemoteField{"cfgUseRemoteField", false, "Chose whether to fetch the magnetic field from ccdb or set it manually"};
-    Configurable<std::string> fConfigGRPmagPath{"cfgGrpmagPath", "GLO/Config/GRPMagField", "CCDB path of the GRPMagField object"};
-    Configurable<float> fConfigMagField{"cfgMagField", 5.0f, "Manually set magnetic field"};
-    Configurable<std::string> fConfigCcdbUrl{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};
-    Configurable<int64_t> fConfigNoLaterThan{"ccdb-no-later-than", std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), "latest acceptable timestamp of creation for the object"};
-    Configurable<std::string> fConfigGeoPath{"geoPath", "GLO/Config/GeometryAligned", "Path of the geometry file"};
+    Configurable<bool> cfgUseRemoteField{"cfgUseRemoteField", false, "Chose whether to fetch the magnetic field from ccdb or set it manually"};
+    Configurable<std::string> cfggrpmagPath{"cfggrpmagPath", "GLO/Config/GRPMagField", "CCDB path of the GRPMagField object"};
+    Configurable<float> cfgMagField{"cfgMagField", 5.0f, "Manually set magnetic field"};
+    Configurable<std::string> cfgCcdbUrl{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};                                                                                                                                  // o2-linter: disable=name/configurable (Backward compatibility)
+    Configurable<int64_t> fConfigNoLaterThan{"ccdb-no-later-than", std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), "latest acceptable timestamp of creation for the object"}; // o2-linter: disable=name/configurable (Backward compatibility)
+    Configurable<std::string> geoPath{"geoPath", "GLO/Config/GeometryAligned", "Path of the geometry file"};
   } fConfigCCDBOptions;
 
   struct : ConfigurableGroup {
-    Configurable<std::string> fConfigMCRecSignals{"cfgMCRecSignals", "", "Comma separated list of MC signals (reconstructed)"};
-    Configurable<std::string> fConfigMCGenSignals{"cfgMCGenSignals", "", "Comma separated list of MC signals (generated)"};
-    Configurable<std::string> fConfigMCRecSignalsJSON{"cfgMCRecSignalsJSON", "", "Additional list of MC signals (reconstructed) via JSON"};
-    Configurable<std::string> fConfigMCGenSignalsJSON{"cfgMCGenSignalsJSON", "", "Comma separated list of MC signals (generated) via JSON"};
-    Configurable<int> fConfigMCGenSignalDileptonLegPos{"cfgMCGenSignalDileptonLegPos", 0, "generator level positive dilepton leg signal (bit number according to table-maker)"};
-    Configurable<int> fConfigMCGenSignalDileptonLegNeg{"cfgMCGenSignalDileptonLegNeg", 0, "generator level negative dilepton leg signal (bit number according to table-maker)"};
-    Configurable<int> fConfigMCGenSignalHadron{"cfgMCGenSignalHadron", 0, "generator level associated hadron signal (bit number according to table-maker)"};
-    Configurable<float> fConfigMCGenDileptonLegPtMin{"cfgMCGenDileptonLegPtMin", 1.0f, "minimum pt for the dilepton leg"};
-    Configurable<float> fConfigMCGenHadronPtMin{"cfgMCGenHadronPtMin", 1.0f, "minimum pt for the hadron"};
-    Configurable<float> fConfigMCGenDileptonLegEtaAbs{"cfgMCGenDileptonLegEtaAbs", 0.9f, "eta abs range for the dilepton leg"};
-    Configurable<float> fConfigMCGenHadronEtaAbs{"cfgMCGenHadronEtaAbs", 0.9f, "eta abs range for the hadron"};
-    Configurable<bool> fConfigUseMCRapcut{"cfgUseMCRapcut", false, "Use Rap cut for dileptons used in the triplet vertexing(reconstructed)"};
-    Configurable<std::string> fConfigMCGenSignalDileptonLegJSON{"cfgMCGenSignalDileptonLegJSON", "", "generator level dilepton leg signal (JSON format), used for MC level combinatorics"};
-    Configurable<std::string> fConfigMCGenSignalHadronJSON{"cfgMCGenSignalHadronJSON", "", "generator level hadron signal (JSON format), used for MC level combinatorics"};
+    Configurable<std::string> cfgMCRecSignals{"cfgMCRecSignals", "", "Comma separated list of MC signals (reconstructed)"};
+    Configurable<std::string> cfgMCGenSignals{"cfgMCGenSignals", "", "Comma separated list of MC signals (generated)"};
+    Configurable<std::string> cfgMCcfgMCRecSignalsJSON{"cfgMCcfgMCRecSignalsJSON", "", "Additional list of MC signals (reconstructed) via JSON"};
+    Configurable<std::string> cfgMCGenSignalsJSON{"cfgMCGenSignalsJSON", "", "Comma separated list of MC signals (generated) via JSON"};
+    Configurable<int> cfgMCGenSignalDileptonLegPos{"cfgMCGenSignalDileptonLegPos", 0, "generator level positive dilepton leg signal (bit number according to table-maker)"};
+    Configurable<int> cfgMCGenSignalDileptonLegNeg{"cfgMCGenSignalDileptonLegNeg", 0, "generator level negative dilepton leg signal (bit number according to table-maker)"};
+    Configurable<int> cfgMCGenSignalHadron{"cfgMCGenSignalHadron", 0, "generator level associated hadron signal (bit number according to table-maker)"};
+    Configurable<float> cfgMCGenDileptonLegPtMin{"cfgMCGenDileptonLegPtMin", 1.0f, "minimum pt for the dilepton leg"};
+    Configurable<float> cfgMCGenHadronPtMin{"cfgMCGenHadronPtMin", 1.0f, "minimum pt for the hadron"};
+    Configurable<float> cfgMCGenDileptonLegEtaAbs{"cfgMCGenDileptonLegEtaAbs", 0.9f, "eta abs range for the dilepton leg"};
+    Configurable<float> cfgMCGenHadronEtaAbs{"cfgMCGenHadronEtaAbs", 0.9f, "eta abs range for the hadron"};
+    Configurable<bool> cfgUseMCRapcut{"cfgUseMCRapcut", false, "Use Rap cut for dileptons used in the triplet vertexing(reconstructed)"};
+    Configurable<std::string> cfgMCGenSignalDileptonLegJSON{"cfgMCGenSignalDileptonLegJSON", "", "generator level dilepton leg signal (JSON format), used for MC level combinatorics"};
+    Configurable<std::string> cfgMCGenSignalHadronJSON{"cfgMCGenSignalHadronJSON", "", "generator level hadron signal (JSON format), used for MC level combinatorics"};
   } fConfigMCOptions;
 
   int fCurrentRun = 0; // needed to detect if the run changed and trigger update of calibrations etc.
@@ -2521,7 +2241,7 @@ struct AnalysisDileptonTrack {
 
   // TODO: The filter expressions seem to always use the default value of configurables, not the values from the actual configuration file
   Filter eventFilter = aod::dqanalysisflags::isEventSelected > static_cast<uint32_t>(0);
-  Filter dileptonFilter = aod::reducedpair::pt > fConfigOptions.fConfigDileptonLowpTCut&& aod::reducedpair::pt<fConfigOptions.fConfigDileptonHighpTCut && aod::reducedpair::mass> fConfigOptions.fConfigDileptonLowMass&& aod::reducedpair::mass<fConfigOptions.fConfigDileptonHighMass && aod::reducedpair::sign == 0 && aod::reducedpair::lxy> fConfigOptions.fConfigDileptonLxyCut;
+  Filter dileptonFilter = aod::reducedpair::pt > fConfigOptions.cfgDileptonLowpTCut&& aod::reducedpair::pt<fConfigOptions.cfgDileptonHighpTCut && aod::reducedpair::mass> fConfigOptions.cfgDileptonLowMass&& aod::reducedpair::mass<fConfigOptions.cfgDileptonHighMass && aod::reducedpair::sign == 0 && aod::reducedpair::lxy> fConfigOptions.cfgDileptonLxyCut;
   Filter filterBarrel = aod::dqanalysisflags::isBarrelSelected > static_cast<uint32_t>(0);
   // Filter filterMuon = aod::dqanalysisflags::isMuonSelected > static_cast<uint32_t>(0);
 
@@ -2555,12 +2275,12 @@ struct AnalysisDileptonTrack {
 
     fCurrentRun = 0;
 
-    fCCDB->setURL(fConfigCCDBOptions.fConfigCcdbUrl.value);
+    fCCDB->setURL(fConfigCCDBOptions.cfgCcdbUrl.value);
     fCCDB->setCaching(true);
     fCCDB->setLocalObjectValidityChecking();
     fCCDB->setCreatedNotAfter(fConfigCCDBOptions.fConfigNoLaterThan.value);
     if (!o2::base::GeometryManager::isGeometryLoaded()) {
-      fCCDB->get<TGeoManager>(fConfigCCDBOptions.fConfigGeoPath);
+      fCCDB->get<TGeoManager>(fConfigCCDBOptions.geoPath);
     }
 
     fValuesDilepton = new float[VarManager::kNVars];
@@ -2571,7 +2291,7 @@ struct AnalysisDileptonTrack {
     fHistMan->SetUseDefaultVariableNames(true);
     fHistMan->SetDefaultVarNames(dqefficiency_helpers::varNames(), dqefficiency_helpers::varUnits());
 
-    TString sigNamesStr = fConfigMCOptions.fConfigMCRecSignals.value;
+    TString sigNamesStr = fConfigMCOptions.cfgMCRecSignals.value;
     std::unique_ptr<TObjArray> objRecSigArray(sigNamesStr.Tokenize(","));
     if (!sigNamesStr.IsNull()) {
       for (int isig = 0; isig < objRecSigArray->GetEntries(); ++isig) {
@@ -2588,7 +2308,7 @@ struct AnalysisDileptonTrack {
     }
 
     // Add the reco MCSignals from the JSON config
-    TString addMCSignalsStr = fConfigMCOptions.fConfigMCRecSignalsJSON.value;
+    TString addMCSignalsStr = fConfigMCOptions.cfgMCcfgMCRecSignalsJSON.value;
     if (addMCSignalsStr != "") {
       std::vector<MCSignal*> addMCSignals = dqmcsignals::GetMCSignalsFromJSON(addMCSignalsStr.Data());
       for (const auto& mcIt : addMCSignals) {
@@ -2599,14 +2319,14 @@ struct AnalysisDileptonTrack {
       }
     }
 
-    TString mcSignalStr = fConfigMCOptions.fConfigMCGenSignalDileptonLegJSON.value;
+    TString mcSignalStr = fConfigMCOptions.cfgMCGenSignalDileptonLegJSON.value;
     if (mcSignalStr != "") {
       std::vector<MCSignal*> addMCSignals = dqmcsignals::GetMCSignalsFromJSON(mcSignalStr.Data());
       fDileptonLegSignal = addMCSignals.at(0);
     } else {
       fDileptonLegSignal = nullptr;
     }
-    mcSignalStr = fConfigMCOptions.fConfigMCGenSignalHadronJSON.value;
+    mcSignalStr = fConfigMCOptions.cfgMCGenSignalHadronJSON.value;
     if (mcSignalStr != "") {
       std::vector<MCSignal*> addMCSignals = dqmcsignals::GetMCSignalsFromJSON(mcSignalStr.Data());
       fHadronSignal = addMCSignals.at(0);
@@ -2616,7 +2336,7 @@ struct AnalysisDileptonTrack {
 
     // Add histogram classes for each specified MCsignal at the generator level
     // TODO: create a std::vector of hist classes to be used at Fill time, to avoid using Form in the process function
-    TString sigGenNamesStr = fConfigMCOptions.fConfigMCGenSignals.value;
+    TString sigGenNamesStr = fConfigMCOptions.cfgMCGenSignals.value;
     std::unique_ptr<TObjArray> objGenSigArray(sigGenNamesStr.Tokenize(","));
     for (int isig = 0; isig < objGenSigArray->GetEntries(); isig++) {
       MCSignal* sig = o2::aod::dqmcsignals::GetMCSignal(objGenSigArray->At(isig)->GetName());
@@ -2628,7 +2348,7 @@ struct AnalysisDileptonTrack {
     }
 
     // Add the gen MCSignals from the JSON config
-    addMCSignalsStr = fConfigMCOptions.fConfigMCGenSignalsJSON.value;
+    addMCSignalsStr = fConfigMCOptions.cfgMCGenSignalsJSON.value;
     if (addMCSignalsStr != "") {
       std::vector<MCSignal*> addMCSignals = dqmcsignals::GetMCSignalsFromJSON(addMCSignalsStr.Data());
       for (const auto& mcIt : addMCSignals) {
@@ -2644,56 +2364,52 @@ struct AnalysisDileptonTrack {
     // Get the list of single track and muon cuts computed in the dedicated tasks upstream
     // We need this to know the order in which they were computed, and also to make sure that in this task we do not ask
     //   for cuts which were not computed (in which case this will trigger a fatal)
-    string cfgTrackSelection_TrackCuts;
+    string cfgTrackSelectionTrackCuts;
     if (isBarrel /*|| isBarrelAsymmetric*/) {
-      getTaskOptionValue<string>(context, "analysis-track-selection", "cfgTrackCuts", cfgTrackSelection_TrackCuts, false);
-    } // else {
-      // getTaskOptionValue<string>(context, "analysis-muon-selection", "cfgMuonCuts", cfgTrackSelection_TrackCuts, false);
-    //}
-    TObjArray* cfgTrackSelection_objArrayTrackCuts = nullptr;
-    if (!cfgTrackSelection_TrackCuts.empty()) {
-      cfgTrackSelection_objArrayTrackCuts = TString(cfgTrackSelection_TrackCuts).Tokenize(",");
+      getTaskOptionValue<string>(context, "analysis-track-selection", "cfgTrackCuts", cfgTrackSelectionTrackCuts, false);
+    }
+    TObjArray* cfgTrackSelectionObjArrayTrackCuts = nullptr;
+    if (!cfgTrackSelectionTrackCuts.empty()) {
+      cfgTrackSelectionObjArrayTrackCuts = TString(cfgTrackSelectionTrackCuts).Tokenize(",");
     }
     // get also the list of cuts specified via the JSON parameters
     if (isBarrel /*|| isBarrelAsymmetric*/) {
-      getTaskOptionValue<string>(context, "analysis-track-selection", "cfgBarrelTrackCutsJSON", cfgTrackSelection_TrackCuts, false);
-    } // else {
-    //  getTaskOptionValue<string>(context, "analysis-muon-selection", "cfgMuonCutsJSON", cfgTrackSelection_TrackCuts, false);
-    //}
-    if (!cfgTrackSelection_TrackCuts.empty()) {
-      if (cfgTrackSelection_objArrayTrackCuts == nullptr) {
-        cfgTrackSelection_objArrayTrackCuts = new TObjArray();
+      getTaskOptionValue<string>(context, "analysis-track-selection", "cfgBarrelTrackCutsJSON", cfgTrackSelectionTrackCuts, false);
+    }
+    if (!cfgTrackSelectionTrackCuts.empty()) {
+      if (cfgTrackSelectionObjArrayTrackCuts == nullptr) {
+        cfgTrackSelectionObjArrayTrackCuts = new TObjArray();
       }
-      std::vector<AnalysisCut*> addTrackCuts = dqcuts::getCutsFromJSON(cfgTrackSelection_TrackCuts.data());
+      std::vector<AnalysisCut*> addTrackCuts = dqcuts::getCutsFromJSON(cfgTrackSelectionTrackCuts.data());
       for (const auto& t : addTrackCuts) {
         auto tempObjStr = new TObjString(t->GetName());
-        cfgTrackSelection_objArrayTrackCuts->Add(tempObjStr);
+        cfgTrackSelectionObjArrayTrackCuts->Add(tempObjStr);
       }
     }
-    if (cfgTrackSelection_objArrayTrackCuts->GetEntries() == 0) {
+    if (cfgTrackSelectionObjArrayTrackCuts->GetEntries() == 0) {
       LOG(fatal) << " No track cuts found in the barrel or muon upstream tasks";
     }
     // store all the computed track cut names in a vector
-    for (int icut = 0; icut < cfgTrackSelection_objArrayTrackCuts->GetEntries(); icut++) {
-      fTrackCutNames.push_back(cfgTrackSelection_objArrayTrackCuts->At(icut)->GetName());
+    for (int icut = 0; icut < cfgTrackSelectionObjArrayTrackCuts->GetEntries(); icut++) {
+      fTrackCutNames.push_back(cfgTrackSelectionObjArrayTrackCuts->At(icut)->GetName());
     }
     // get the list of associated track cuts to be combined with the dileptons,
     //   check that these were computed upstream, and create a bit mask
-    TObjArray* cfgDileptonTrack_objArrayTrackCuts = nullptr;
-    if (!fConfigOptions.fConfigTrackCuts.value.empty()) {
-      cfgDileptonTrack_objArrayTrackCuts = TString(fConfigOptions.fConfigTrackCuts.value).Tokenize(",");
+    TObjArray* cfgDileptonTrackObjArrayTrackCuts = nullptr;
+    if (!fConfigOptions.cfgTrackCuts.value.empty()) {
+      cfgDileptonTrackObjArrayTrackCuts = TString(fConfigOptions.cfgTrackCuts.value).Tokenize(",");
     } else {
       LOG(fatal) << " No track cuts specified! Check it out!";
     }
     // loop over these cuts and check they were computed upstream (otherwise trigger a fatal)
-    for (int icut = 0; icut < cfgDileptonTrack_objArrayTrackCuts->GetEntries(); icut++) {
-      if (!cfgTrackSelection_objArrayTrackCuts->FindObject(cfgDileptonTrack_objArrayTrackCuts->At(icut)->GetName())) {
-        LOG(fatal) << "Specified track cut (" << cfgDileptonTrack_objArrayTrackCuts->At(icut)->GetName() << ") not found in the list of computed cuts by the single barrel / muon selection tasks";
+    for (int icut = 0; icut < cfgDileptonTrackObjArrayTrackCuts->GetEntries(); icut++) {
+      if (!cfgTrackSelectionObjArrayTrackCuts->FindObject(cfgDileptonTrackObjArrayTrackCuts->At(icut)->GetName())) {
+        LOG(fatal) << "Specified track cut (" << cfgDileptonTrackObjArrayTrackCuts->At(icut)->GetName() << ") not found in the list of computed cuts by the single barrel / muon selection tasks";
       }
     }
     // loop over all the upstream cuts and make a bit mask for the track cuts specified in this task
-    for (int icut = 0; icut < cfgTrackSelection_objArrayTrackCuts->GetEntries(); icut++) {
-      if (cfgDileptonTrack_objArrayTrackCuts->FindObject(cfgTrackSelection_objArrayTrackCuts->At(icut)->GetName())) {
+    for (int icut = 0; icut < cfgTrackSelectionObjArrayTrackCuts->GetEntries(); icut++) {
+      if (cfgDileptonTrackObjArrayTrackCuts->FindObject(cfgTrackSelectionObjArrayTrackCuts->At(icut)->GetName())) {
         fTrackCutBitMap |= (1u << static_cast<uint32_t>(icut));
       }
     }
@@ -2704,34 +2420,27 @@ struct AnalysisDileptonTrack {
     // NOTE: The track/muon cuts in analysis-same-event-pairing are used to select electrons/muons to build dielectrons/dimuons
     // NOTE: The cfgPairCuts in analysis-same-event-pairing are used to apply an additional selection on top of the already produced dileptons
     //        but this is only used for histograms, not for the produced dilepton tables
-    string cfgPairing_TrackCuts;
-    string cfgPairing_PairCuts;
-    // string cfgPairing_PairCutsJSON;
-    string cfgPairing_CommonTrackCuts;
+    string cfgPairingTrackCuts;
+    string cfgPairingPairCuts;
+    string cfgPairingCommonTrackCuts;
+
     if (isBarrel) {
-      getTaskOptionValue<string>(context, "analysis-same-event-pairing", "cfgTrackCuts", cfgPairing_TrackCuts, false);
-      getTaskOptionValue<string>(context, "analysis-same-event-pairing", "cfgPairCuts", cfgPairing_PairCuts, false);
-    } // else if (isMuon) {
-      // getTaskOptionValue<string>(context, "analysis-same-event-pairing", "cfgMuonCuts", cfgPairing_TrackCuts, false);
-      // getTaskOptionValue<string>(context, "analysis-same-event-pairing", "cfgPairCuts", cfgPairing_PairCuts, false);
-    //}
-    // else if (isBarrelAsymmetric) {
-    // getTaskOptionValue<string>(context, "analysis-asymmetric-pairing", "cfgLegCuts", cfgPairing_TrackCuts, false);
-    // getTaskOptionValue<string>(context, "analysis-asymmetric-pairing", "cfgPairCuts", cfgPairing_PairCuts, false);
-    // getTaskOptionValue<string>(context, "analysis-asymmetric-pairing", "cfgCommonTrackCuts", cfgPairing_CommonTrackCuts, false);
-    //}
-    if (cfgPairing_TrackCuts.empty()) {
+      getTaskOptionValue<string>(context, "analysis-same-event-pairing", "cfgTrackCuts", cfgPairingTrackCuts, false);
+      getTaskOptionValue<string>(context, "analysis-same-event-pairing", "cfgPairCuts", cfgPairingPairCuts, false);
+    }
+
+    if (cfgPairingTrackCuts.empty()) {
       LOG(fatal) << "There are no dilepton cuts specified in the upstream in the same-event-pairing or asymmetric-pairing";
     }
 
     // If asymmetric pair is used, it may have common track cuts
-    TString cfgPairing_strCommonTrackCuts = cfgPairing_CommonTrackCuts;
-    if (!cfgPairing_strCommonTrackCuts.IsNull()) { // if common track cuts
-      std::unique_ptr<TObjArray> objArrayCommon(cfgPairing_strCommonTrackCuts.Tokenize(","));
+    TString cfgPairingStrCommonTrackCuts = cfgPairingCommonTrackCuts;
+    if (!cfgPairingStrCommonTrackCuts.IsNull()) { // if common track cuts
+      std::unique_ptr<TObjArray> objArrayCommon(cfgPairingStrCommonTrackCuts.Tokenize(","));
       fNCommonTrackCuts = objArrayCommon->GetEntries();
       for (int icut = 0; icut < fNCommonTrackCuts; ++icut) {
-        for (int iicut = 0; iicut < cfgTrackSelection_objArrayTrackCuts->GetEntries(); iicut++) {
-          if (std::strcmp(cfgTrackSelection_objArrayTrackCuts->At(iicut)->GetName(), objArrayCommon->At(icut)->GetName()) == 0) {
+        for (int iicut = 0; iicut < cfgTrackSelectionObjArrayTrackCuts->GetEntries(); iicut++) {
+          if (std::strcmp(cfgTrackSelectionObjArrayTrackCuts->At(iicut)->GetName(), objArrayCommon->At(icut)->GetName()) == 0) {
             fCommonTrackCutMap[icut] = iicut;
             fCommonPairCutNames.push_back(objArrayCommon->At(icut)->GetName());
           }
@@ -2741,30 +2450,24 @@ struct AnalysisDileptonTrack {
 
     // Get also the pair cuts specified via the JSON parameters
     /*if (isBarrelAsymmetric) {
-      getTaskOptionValue<string>(context, "analysis-asymmetric-pairing", "cfgPairCutsJSON", cfgPairing_PairCutsJSON, false);
-      TString addPairCutsStr = cfgPairing_PairCutsJSON;
+      getTaskOptionValue<string>(context, "analysis-asymmetric-pairing", "cfgPairCutsJSON", cfgPairingPairCutsJSON, false);
+      TString addPairCutsStr = cfgPairingPairCutsJSON;
       if (addPairCutsStr != "") {
         std::vector<AnalysisCut*> addPairCuts = dqcuts::getCutsFromJSON(addPairCutsStr.Data());
         for (const auto& t : addPairCuts) {
-          cfgPairing_PairCuts += Form(",%s", t->GetName());
+          cfgPairingPairCuts += Form(",%s", t->GetName());
         }
       }
     }*/
 
-    std::unique_ptr<TObjArray> objArrayPairCuts(TString(cfgPairing_PairCuts).Tokenize(","));
+    std::unique_ptr<TObjArray> objArrayPairCuts(TString(cfgPairingPairCuts).Tokenize(","));
     fNPairCuts = objArrayPairCuts->GetEntries();
     for (int j = 0; j < fNPairCuts; j++) {
       fPairCutNames.push_back(objArrayPairCuts->At(j)->GetName());
     }
 
     // array of single lepton cuts specified in the same-analysis-pairing task
-    std::unique_ptr<TObjArray> cfgPairing_objArrayTrackCuts(TString(cfgPairing_TrackCuts).Tokenize(","));
-    // If asymmetric pairs are used, the number of cuts should come from the asymmetric-pairing task
-    /*if (isBarrelAsymmetric) {
-      fNLegCuts = cfgPairing_objArrayTrackCuts->GetEntries();
-    } else {
-      fNLegCuts = fNCuts;
-    }*/
+    std::unique_ptr<TObjArray> cfgPairingObjArrayTrackCuts(TString(cfgPairingTrackCuts).Tokenize(","));
     fNLegCuts = fNCuts;
 
     // loop over single lepton cuts
@@ -2774,20 +2477,15 @@ struct AnalysisDileptonTrack {
         TString pairLegCutName;
 
         // here we check that this cut is one of those used for building the dileptons
-        // if (isBarrel) {
-        if (!cfgPairing_objArrayTrackCuts->FindObject(fTrackCutNames[icut].Data())) {
+        if (!cfgPairingObjArrayTrackCuts->FindObject(fTrackCutNames[icut].Data())) {
           continue;
         }
-        pairLegCutName = fTrackCutNames[icut].Data();
-        // } else {
-        //   // For asymmetric pairs we access the leg cuts instead
-        //   pairLegCutName = static_cast<TObjString*>(cfgPairing_objArrayTrackCuts->At(icut))->GetString();
-        // }
 
+        pairLegCutName = fTrackCutNames[icut].Data();
         fLegCutNames.push_back(pairLegCutName);
 
         // define dilepton histograms
-        DefineHistograms(fHistMan, Form("DileptonsSelected_%s", pairLegCutName.Data()), "barrel,vertexing");
+        defineHistograms(fHistMan, Form("DileptonsSelected_%s", pairLegCutName.Data()), "barrel,vertexing");
 
         // loop over track cuts and create dilepton - track histogram directories
         for (int iCutTrack = 0; iCutTrack < fNCuts; iCutTrack++) {
@@ -2797,18 +2495,18 @@ struct AnalysisDileptonTrack {
             continue;
           }
 
-          DefineHistograms(fHistMan, Form("DileptonTrack_%s_%s", pairLegCutName.Data(), fTrackCutNames[iCutTrack].Data()), fConfigOptions.fConfigHistogramSubgroups.value.data());
+          defineHistograms(fHistMan, Form("DileptonTrack_%s_%s", pairLegCutName.Data(), fTrackCutNames[iCutTrack].Data()), fConfigOptions.cfgDileptonTrackHistogramsSubgroups.value.data());
           for (const auto& sig : fRecMCSignals) {
-            DefineHistograms(fHistMan, Form("DileptonTrackMCMatched_%s_%s_%s", pairLegCutName.Data(), fTrackCutNames[iCutTrack].Data(), sig->GetName()), fConfigOptions.fConfigHistogramSubgroups.value.data());
+            defineHistograms(fHistMan, Form("DileptonTrackMCMatched_%s_%s_%s", pairLegCutName.Data(), fTrackCutNames[iCutTrack].Data(), sig->GetName()), fConfigOptions.cfgDileptonTrackHistogramsSubgroups.value.data());
           }
 
-          if (!cfgPairing_strCommonTrackCuts.IsNull()) {
-            std::unique_ptr<TObjArray> objArrayCommon(cfgPairing_strCommonTrackCuts.Tokenize(","));
+          if (!cfgPairingStrCommonTrackCuts.IsNull()) {
+            std::unique_ptr<TObjArray> objArrayCommon(cfgPairingStrCommonTrackCuts.Tokenize(","));
             for (int iCommonCut = 0; iCommonCut < fNCommonTrackCuts; ++iCommonCut) {
-              DefineHistograms(fHistMan, Form("DileptonsSelected_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data()), "barrel,vertexing");
-              DefineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fTrackCutNames[iCutTrack].Data()), fConfigOptions.fConfigHistogramSubgroups.value.data());
+              defineHistograms(fHistMan, Form("DileptonsSelected_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data()), "barrel,vertexing");
+              defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fTrackCutNames[iCutTrack].Data()), fConfigOptions.cfgDileptonTrackHistogramsSubgroups.value.data());
               for (const auto& sig : fRecMCSignals) {
-                DefineHistograms(fHistMan, Form("DileptonTrackMCMatched_%s_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fTrackCutNames[iCutTrack].Data(), sig->GetName()), fConfigOptions.fConfigHistogramSubgroups.value.data());
+                defineHistograms(fHistMan, Form("DileptonTrackMCMatched_%s_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fTrackCutNames[iCutTrack].Data(), sig->GetName()), fConfigOptions.cfgDileptonTrackHistogramsSubgroups.value.data());
               }
             }
           }
@@ -2816,19 +2514,19 @@ struct AnalysisDileptonTrack {
           if (fNPairCuts != 0) {
 
             for (int iPairCut = 0; iPairCut < fNPairCuts; ++iPairCut) {
-              DefineHistograms(fHistMan, Form("DileptonsSelected_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data()), "barrel,vertexing");
-              DefineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data()), fConfigOptions.fConfigHistogramSubgroups.value.data());
+              defineHistograms(fHistMan, Form("DileptonsSelected_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data()), "barrel,vertexing");
+              defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data()), fConfigOptions.cfgDileptonTrackHistogramsSubgroups.value.data());
               for (const auto& sig : fRecMCSignals) {
-                DefineHistograms(fHistMan, Form("DileptonTrackMCMatched_%s_%s_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data(), sig->GetName()), fConfigOptions.fConfigHistogramSubgroups.value.data());
+                defineHistograms(fHistMan, Form("DileptonTrackMCMatched_%s_%s_%s_%s", pairLegCutName.Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data(), sig->GetName()), fConfigOptions.cfgDileptonTrackHistogramsSubgroups.value.data());
               }
 
-              if (!cfgPairing_strCommonTrackCuts.IsNull()) {
-                std::unique_ptr<TObjArray> objArrayCommon(cfgPairing_strCommonTrackCuts.Tokenize(","));
+              if (!cfgPairingStrCommonTrackCuts.IsNull()) {
+                std::unique_ptr<TObjArray> objArrayCommon(cfgPairingStrCommonTrackCuts.Tokenize(","));
                 for (int iCommonCut = 0; iCommonCut < fNCommonTrackCuts; ++iCommonCut) {
-                  DefineHistograms(fHistMan, Form("DileptonsSelected_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data()), "barrel,vertexing");
-                  DefineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data()), fConfigOptions.fConfigHistogramSubgroups.value.data());
+                  defineHistograms(fHistMan, Form("DileptonsSelected_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data()), "barrel,vertexing");
+                  defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data()), fConfigOptions.cfgDileptonTrackHistogramsSubgroups.value.data());
                   for (const auto& sig : fRecMCSignals) {
-                    DefineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data(), sig->GetName()), fConfigOptions.fConfigHistogramSubgroups.value.data());
+                    defineHistograms(fHistMan, Form("DileptonTrack_%s_%s_%s_%s_%s", pairLegCutName.Data(), fCommonPairCutNames[iCommonCut].Data(), fPairCutNames[iPairCut].Data(), fTrackCutNames[iCutTrack].Data(), sig->GetName()), fConfigOptions.cfgDileptonTrackHistogramsSubgroups.value.data());
                   }
                 }
               }
@@ -2840,16 +2538,16 @@ struct AnalysisDileptonTrack {
 
     if (isMCGen) {
       for (const auto& sig : fGenMCSignals) {
-        DefineHistograms(fHistMan, Form("MCTruthGen_%s", sig->GetName()), "");
-        DefineHistograms(fHistMan, Form("MCTruthGenSel_%s", sig->GetName()), "");
+        defineHistograms(fHistMan, Form("MCTruthGen_%s", sig->GetName()), "");
+        defineHistograms(fHistMan, Form("MCTruthGenSel_%s", sig->GetName()), "");
       }
       for (const auto& sig : fRecMCSignals) {
-        DefineHistograms(fHistMan, Form("MCTruthGenSelBR_%s", sig->GetName()), "");
-        DefineHistograms(fHistMan, Form("MCTruthGenSelBRAccepted_%s", sig->GetName()), "");
+        defineHistograms(fHistMan, Form("MCTruthGenSelBR_%s", sig->GetName()), "");
+        defineHistograms(fHistMan, Form("MCTruthGenSelBRAccepted_%s", sig->GetName()), "");
       }
     }
 
-    TString addHistsStr = fConfigOptions.fConfigAddJSONHistograms.value;
+    TString addHistsStr = fConfigOptions.cfgAddJSONHistograms.value;
     if (addHistsStr != "") {
       dqhistograms::AddHistogramsFromJSON(fHistMan, addHistsStr.Data());
     }
@@ -2862,24 +2560,24 @@ struct AnalysisDileptonTrack {
   void initParamsFromCCDB(uint64_t timestamp)
   {
     LOG(info) << "AnalysisDileptonTrack::initParamsFromCCDB() called for timestamp=" << timestamp;
-    if (fConfigCCDBOptions.fConfigUseRemoteField.value) {
-      auto grpmag = fCCDB->getForTimeStamp<o2::parameters::GRPMagField>(fConfigCCDBOptions.fConfigGRPmagPath.value, timestamp);
-      float magField = 0.0;
+    if (fConfigCCDBOptions.cfgUseRemoteField.value) {
+      auto grpmag = fCCDB->getForTimeStamp<o2::parameters::GRPMagField>(fConfigCCDBOptions.cfggrpmagPath.value, timestamp);
+      float cfgMagField = 0.0;
       if (grpmag != nullptr) {
-        magField = grpmag->getNominalL3Field();
+        cfgMagField = grpmag->getNominalL3Field();
       } else {
         LOGF(fatal, "GRP object is not available in CCDB at timestamp=%llu", timestamp);
       }
-      if (fConfigOptions.fConfigUseKFVertexing.value) {
-        VarManager::SetupThreeProngKFParticle(magField);
+      if (fConfigOptions.cfgUseKFVertexing.value) {
+        VarManager::SetupThreeProngKFParticle(cfgMagField);
       } else {
-        VarManager::SetupThreeProngDCAFitter(magField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false); // TODO: get these parameters from Configurables
+        VarManager::SetupThreeProngDCAFitter(cfgMagField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false); // TODO: get these parameters from Configurables
       }
     } else {
-      if (fConfigOptions.fConfigUseKFVertexing.value) {
-        VarManager::SetupThreeProngKFParticle(fConfigCCDBOptions.fConfigMagField.value);
+      if (fConfigOptions.cfgUseKFVertexing.value) {
+        VarManager::SetupThreeProngKFParticle(fConfigCCDBOptions.cfgMagField.value);
       } else {
-        VarManager::SetupThreeProngDCAFitter(fConfigCCDBOptions.fConfigMagField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false); // TODO: get these parameters from Configurables
+        VarManager::SetupThreeProngDCAFitter(fConfigCCDBOptions.cfgMagField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false); // TODO: get these parameters from Configurables
       }
     }
     LOG(info) << "AnalysisDileptonTrack::initParamsFromCCDB() completed";
@@ -2921,7 +2619,7 @@ struct AnalysisDileptonTrack {
         continue;
       }
 
-      VarManager::FillTrack<gkDileptonFillMap>(dilepton, fValuesDilepton);
+      VarManager::FillTrack<GkDileptonFillMap>(dilepton, fValuesDilepton);
 
       // fill selected dilepton histograms for each specified selection
       for (int icut = 0; icut < fNLegCuts; icut++) {
@@ -2994,7 +2692,7 @@ struct AnalysisDileptonTrack {
             while (true) {
               if (currentMCParticle.has_mothers()) {
                 currentMCParticle = currentMCParticle.template mothers_first_as<McParticles>();
-                if (std::abs(currentMCParticle.pdgCode()) > 500 && std::abs(currentMCParticle.pdgCode()) < 549) { // nb! hardcoded pdgcodes
+                if (std::abs(currentMCParticle.pdgCode()) > o2::dqconstants::defaults::BMesonsMin && std::abs(currentMCParticle.pdgCode()) < o2::dqconstants::defaults::BMesonsMax) {
                   VarManager::FillTrackMC(mcTracks, currentMCParticle, fValuesHadron);
                   break;
                 }
@@ -3003,27 +2701,20 @@ struct AnalysisDileptonTrack {
               }
             }
             // fill mc truth vertexing (for the associated track as this will have a displaced vertex, while the B hadron is produced in the PV)
-            VarManager::FillTrackCollisionMC<VarManager::kBtoJpsiEEK, gkEventFillMapWithMults>(trackMC, currentMCParticle, event.mcCollision(), fValuesHadron);
+            VarManager::FillTrackCollisionMC<VarManager::kBtoJpsiEEK, GkEventFillMapWithMults>(trackMC, currentMCParticle, event.mcCollision(), fValuesHadron);
           }
 
           // table to be written out for ML analysis
-          if (mcDecision > 0 && fConfigOptions.fConfigPublishTripletTable.value) {
-            BmesonsTable(bc.runNumber(), event.globalIndex(), bc.timestamp(),
-                         fValuesHadron[VarManager::kPairMass], dilepton.mass(), fValuesHadron[VarManager::kDeltaMass],
-                         fValuesHadron[VarManager::kPairPt], fValuesHadron[VarManager::kPairEta], fValuesHadron[VarManager::kPairPhi],
-                         fValuesHadron[VarManager::kPairRap],
+          if (mcDecision > 0 && fConfigOptions.cfgPublishTripletTable.value) {
+            tableBMesons(bc.runNumber(), event.globalIndex(), bc.timestamp(), fValuesHadron[VarManager::kPairMass], dilepton.mass(), fValuesHadron[VarManager::kDeltaMass], fValuesHadron[VarManager::kPairPt], fValuesHadron[VarManager::kPairEta], fValuesHadron[VarManager::kPairPhi], fValuesHadron[VarManager::kPairRap],
                          fValuesHadron[VarManager::kVertexingLxy], fValuesHadron[VarManager::kVertexingLxyErr],
                          fValuesHadron[VarManager::kVertexingLxyz], fValuesHadron[VarManager::kVertexingLxyzErr],
                          fValuesHadron[VarManager::kVertexingLz], fValuesHadron[VarManager::kVertexingLzErr],
                          fValuesHadron[VarManager::kVertexingTauxy], fValuesHadron[VarManager::kVertexingTauxyErr],
                          fValuesHadron[VarManager::kVertexingTauz], fValuesHadron[VarManager::kVertexingTauzErr],
                          fValuesHadron[VarManager::kCosPointingAngle], fValuesHadron[VarManager::kVertexingChi2PCA],
-                         fValuesHadron[VarManager::kMCVertexingLxy], fValuesHadron[VarManager::kMCVertexingLxyz], fValuesHadron[VarManager::kMCVertexingLz],
-                         fValuesHadron[VarManager::kMCVertexingTauxy], fValuesHadron[VarManager::kMCVertexingTauz],
-                         fValuesHadron[VarManager::kMCCosPointingAngle],
                          track.globalIndex(), lepton1.globalIndex(), lepton2.globalIndex(),
-                         track.tpcInnerParam(), track.eta(), dilepton.pt(), dilepton.eta(), lepton1.tpcInnerParam(), lepton1.eta(),
-                         lepton2.tpcInnerParam(), lepton2.eta(),
+                         track.tpcInnerParam(), track.eta(), dilepton.pt(), dilepton.eta(), lepton1.tpcInnerParam(), lepton1.eta(), lepton2.tpcInnerParam(), lepton2.eta(),
                          track.tpcNSigmaKa(), track.tpcNSigmaPi(), track.tpcNSigmaPr(), track.tofNSigmaKa(),
                          lepton1.tpcNSigmaEl(), lepton1.tpcNSigmaPi(), lepton1.tpcNSigmaPr(),
                          lepton2.tpcNSigmaEl(), lepton2.tpcNSigmaPi(), lepton2.tpcNSigmaPr(),
@@ -3031,7 +2722,10 @@ struct AnalysisDileptonTrack {
                          track.itsChi2NCl(), lepton1.itsChi2NCl(), lepton2.itsChi2NCl(),
                          track.tpcNClsFound(), lepton1.tpcNClsFound(), lepton2.tpcNClsFound(),
                          track.tpcChi2NCl(), lepton1.tpcChi2NCl(), lepton2.tpcChi2NCl(),
-                         dilepton.filterMap_raw(), trackSelection, mcDecision);
+                         dilepton.filterMap_raw(), trackSelection,
+                         fValuesHadron[VarManager::kMCVertexingLxy], fValuesHadron[VarManager::kMCVertexingLxyz], fValuesHadron[VarManager::kMCVertexingLz],
+                         fValuesHadron[VarManager::kMCVertexingTauxy], fValuesHadron[VarManager::kMCVertexingTauz], fValuesHadron[VarManager::kMCCosPointingAngle],
+                         mcDecision);
           }
         }
 
@@ -3049,53 +2743,24 @@ struct AnalysisDileptonTrack {
           if (!((track.sign() == 1 && lepton1.sign() == -1 && lepton2.sign() == 1) || (track.sign() == -1 && lepton1.sign() == 1 && lepton2.sign() == -1))) {
             continue;
           }
+
           VarManager::FillDileptonHadron(dilepton, track, fValuesHadron);
           VarManager::FillDileptonTrackVertexing<TCandidateType, TEventFillMap, TTrackFillMap>(event, lepton1, lepton2, track, fValuesHadron);
 
           if (!track.has_mcParticle()) {
             continue;
           }
+
           auto trackMC = track.mcParticle();
           mcDecision = 0;
           isig = 0;
+
           for (auto sig = fRecMCSignals.begin(); sig != fRecMCSignals.end(); sig++, isig++) {
             if ((*sig)->CheckSignal(true, lepton1MC, lepton2MC, trackMC)) {
               mcDecision |= (1u << isig);
             }
           }
         }
-
-        /*if constexpr (TCandidateType == VarManager::kBcToThreeMuons) {
-          trackSelection = (assoc.isMuonSelected_raw() & fTrackCutBitMap);
-          if (!trackSelection) {
-            continue;
-          }
-
-          auto track = assoc.template fwdtrack_as<TTracks>();
-          if (track.globalIndex() == dilepton.index0Id() || track.globalIndex() == dilepton.index1Id()) {
-            continue;
-          }
-
-          VarManager::FillDileptonHadron(dilepton, track, fValuesHadron);
-          VarManager::FillDileptonTrackVertexing<TCandidateType, TEventFillMap, TTrackFillMap>(event, lepton1, lepton2, track, fValuesHadron);
-
-          if (!track.has_mcParticle()) {
-            continue;
-          }
-          auto trackMC = track.mcParticle();
-          mcDecision = 0;
-          isig = 0;
-          for (auto sig = fRecMCSignals.begin(); sig != fRecMCSignals.end(); sig++, isig++) {
-            if ((*sig)->CheckSignal(true, lepton1MC, lepton2MC, trackMC)) {
-              mcDecision |= (1u << isig);
-            }
-          }
-          // Fill table for correlation analysis
-          DileptonTrackTable(fValuesHadron[VarManager::kDeltaEta], fValuesHadron[VarManager::kDeltaPhi],
-                             dilepton.mass(), dilepton.pt(), dilepton.eta(), track.pt(), track.eta(), track.phi(),
-                             lepton1.pt(), lepton1.eta(), lepton1.phi(), lepton2.pt(), lepton2.eta(), lepton2.phi(),
-                             mcDecision);
-        }*/
 
         // Fill histograms for the triplets
         // loop over dilepton / ditrack cuts and MC signals
@@ -3159,7 +2824,6 @@ struct AnalysisDileptonTrack {
 
   Preslice<soa::Join<aod::TrackAssoc, aod::BarrelTrackCuts>> trackAssocsPerCollision = aod::track_association::collisionId;
   Preslice<MyDielectronCandidates> dielectronsPerCollision = aod::reducedpair::reducedeventId;
-  // Preslice<MyDitrackCandidates> ditracksPerCollision = aod::reducedpair::reducedeventId;
 
   void processBarrel(soa::Filtered<MyEventsSelected> const& events, BCsWithTimestamps const& bcs,
                      soa::Join<aod::TrackAssoc, aod::BarrelTrackCuts> const& assocs,
@@ -3178,65 +2842,17 @@ struct AnalysisDileptonTrack {
       if (!event.isEventSelected_bit(0)) {
         continue;
       }
+
       auto groupedBarrelAssocs = assocs.sliceBy(trackAssocsPerCollision, event.globalIndex());
-      // groupedBarrelAssocs.bindInternalIndicesTo(&assocs);
       auto groupedDielectrons = dileptons.sliceBy(dielectronsPerCollision, event.globalIndex());
-      // groupedDielectrons.bindInternalIndicesTo(&dileptons);
-      runDileptonHadron<VarManager::kBtoJpsiEEK, gkEventFillMapWithMults, gkTrackFillMapWithCov>(event, bcs, groupedBarrelAssocs, tracks, groupedDielectrons, mcEvents, mcTracks);
+
+      runDileptonHadron<VarManager::kBtoJpsiEEK, GkEventFillMapWithMults, GkTrackFillMapWithCov>(event, bcs, groupedBarrelAssocs, tracks, groupedDielectrons, mcEvents, mcTracks);
     }
   }
 
-  /* void processDstarToD0Pi(soa::Filtered<MyEventsSelected> const& events, BCsWithTimestamps const& bcs,
-                           soa::Filtered<soa::Join<aod::TrackAssoc, aod::BarrelTrackCuts>> const& assocs,
-                           MyBarrelTracksWithCov const& tracks, soa::Filtered<MyDitrackCandidates> const& ditracks,
-                           McCollisions const& mcEvents, McParticles const& mcTracks)
-   {
-     // set up KF or DCAfitter
-     if (events.size() == 0) {
-       return;
-     }
-     if (fCurrentRun != bcs.begin().runNumber()) { // start: runNumber
-       initParamsFromCCDB(bcs.begin().timestamp());
-       fCurrentRun = bcs.begin().runNumber();
-     } // end: runNumber
-     for (const auto& event : events) {
-       auto groupedBarrelAssocs = assocs.sliceBy(trackAssocsPerCollision, event.globalIndex());
-       auto groupedDitracks = ditracks.sliceBy(ditracksPerCollision, event.globalIndex());
-       runDileptonHadron<VarManager::kDstarToD0KPiPi, gkEventFillMapWithCov, gkTrackFillMapWithCov>(event, groupedBarrelAssocs, tracks, groupedDitracks, mcEvents, mcTracks);
-     }
-   }
-  */
-  /*
-  Preslice<aod::ReducedMuonsAssoc> muonAssocsPerCollision = aod::reducedtrack_association::reducedeventId;
-  Preslice<MyDimuonCandidates> dimuonsPerCollision = aod::reducedpair::reducedeventId;
-
-  void processMuonSkimmed(soa::Filtered<MyEventsVtxCovSelected> const& events,
-                          soa::Filtered<soa::Join<aod::ReducedMuonsAssoc, aod::MuonTrackCuts>> const& assocs,
-                          MyMuonTracksWithCov const& tracks, soa::Filtered<MyDimuonCandidates> const& dileptons,
-                          ReducedMCEvents const& mcEvents, ReducedMCTracks const& mcTracks)
-  {
-    // set up KF or DCAfitter
-    if (events.size() == 0) {
-      return;
-    }
-    if (fCurrentRun != events.begin().runNumber()) { // start: runNumber
-      initParamsFromCCDB(events.begin().timestamp());
-      fCurrentRun = events.begin().runNumber();
-    } // end: runNumber
-    for (const auto& event : events) {
-      if (!event.isEventSelected_bit(0)) {
-        continue;
-      }
-      auto groupedMuonAssocs = assocs.sliceBy(muonAssocsPerCollision, event.globalIndex());
-      auto groupedDimuons = dileptons.sliceBy(dimuonsPerCollision, event.globalIndex());
-      runDileptonHadron<VarManager::kBcToThreeMuons, gkEventFillMapWithCov, gkMuonFillMapWithCov>(event, groupedMuonAssocs, tracks, groupedDimuons, mcEvents, mcTracks);
-    }
-  }*/
-
   PresliceUnsorted<McParticles> perReducedMcEvent = aod::mcparticle::mcCollisionId;
 
-  void processMCGen(soa::Filtered<MyEventsSelected> const& events,
-                    McCollisions const& /*mcEvents*/, McParticles const& mcTracks)
+  void processMCGen(soa::Filtered<MyEventsSelected> const& events, McCollisions const& /*mcEvents*/, McParticles const& mcTracks)
   {
     //  first loop over MC particles to fill generator level histograms for one prong MC signals (e.g. the B meson)
     for (const auto& mctrack : mcTracks) {
@@ -3266,17 +2882,17 @@ struct AnalysisDileptonTrack {
       auto groupedMCTracks = mcTracks.sliceBy(perReducedMcEvent, event.mcCollisionId());
       groupedMCTracks.bindInternalIndicesTo(&mcTracks);
       for (const auto& track : groupedMCTracks) {
-        auto track_raw = mcTracks.rawIteratorAt(track.globalIndex());
+        auto trackRaw = mcTracks.rawIteratorAt(track.globalIndex());
         for (const auto& sig : fGenMCSignals) {
-          if (sig->CheckSignal(true, track_raw)) {
+          if (sig->CheckSignal(true, trackRaw)) {
             VarManager::FillTrackMC(mcTracks, track);
             fHistMan->FillHistClass(Form("MCTruthGenSel_%s", sig->GetName()), dqefficiency_helpers::varValues());
           }
         }
-        if (fDileptonLegSignal->CheckSignal(true, track_raw)) {
+        if (fDileptonLegSignal->CheckSignal(true, trackRaw)) {
           mcParticleListDileptonLegs.push_back(track.globalIndex());
         }
-        if (fHadronSignal->CheckSignal(true, track_raw)) {
+        if (fHadronSignal->CheckSignal(true, trackRaw)) {
           mcParticleListHadron.push_back(track.globalIndex());
         }
       }
@@ -3284,33 +2900,33 @@ struct AnalysisDileptonTrack {
       // construct all possible triplets of MC tracks in this MC collision to fill generator level histograms
       // for three prong MC signals (e.g. B -> J/psi + K)
       for (const auto& t1 : mcParticleListDileptonLegs) {
-        auto t1_raw = mcTracks.rawIteratorAt(t1);
+        auto t1Raw = mcTracks.rawIteratorAt(t1);
         for (const auto& t2 : mcParticleListDileptonLegs) {
           if (t2 <= t1) {
             continue; // avoid double counting and self-pairing
           }
-          auto t2_raw = mcTracks.rawIteratorAt(t2);
+          auto t2Raw = mcTracks.rawIteratorAt(t2);
 
           for (const auto& t3 : mcParticleListHadron) {
             if (t3 == t1 || t3 == t2) {
               continue; // avoid self-pairing
             }
-            auto t3_raw = mcTracks.rawIteratorAt(t3);
+            auto t3Raw = mcTracks.rawIteratorAt(t3);
 
             for (const auto& sig : fRecMCSignals) {
 
-              if (sig->CheckSignal(true, t1_raw, t2_raw, t3_raw)) {
-                VarManager::FillTripleMC<VarManager::kBtoJpsiEEK>(t1_raw, t2_raw, t3_raw, dqefficiency_helpers::varValues()); // nb! hardcoded for jpsiK
+              if (sig->CheckSignal(true, t1Raw, t2Raw, t3Raw)) {
+                VarManager::FillTripleMC<VarManager::kBtoJpsiEEK>(t1Raw, t2Raw, t3Raw, dqefficiency_helpers::varValues()); // nb! hardcoded for jpsiK
                 fHistMan->FillHistClass(Form("MCTruthGenSelBR_%s", sig->GetName()), dqefficiency_helpers::varValues());
 
                 // apply kinematic cuts
-                if (t1_raw.pt() < fConfigMCOptions.fConfigMCGenDileptonLegPtMin.value || std::abs(t1_raw.eta()) > fConfigMCOptions.fConfigMCGenDileptonLegEtaAbs.value) {
+                if (t1Raw.pt() < fConfigMCOptions.cfgMCGenDileptonLegPtMin.value || std::abs(t1Raw.eta()) > fConfigMCOptions.cfgMCGenDileptonLegEtaAbs.value) {
                   continue;
                 }
-                if (t2_raw.pt() < fConfigMCOptions.fConfigMCGenDileptonLegPtMin.value || std::abs(t2_raw.eta()) > fConfigMCOptions.fConfigMCGenDileptonLegEtaAbs.value) {
+                if (t2Raw.pt() < fConfigMCOptions.cfgMCGenDileptonLegPtMin.value || std::abs(t2Raw.eta()) > fConfigMCOptions.cfgMCGenDileptonLegEtaAbs.value) {
                   continue;
                 }
-                if (t3_raw.pt() < fConfigMCOptions.fConfigMCGenHadronPtMin.value || std::abs(t3_raw.eta()) > fConfigMCOptions.fConfigMCGenHadronEtaAbs.value) {
+                if (t3Raw.pt() < fConfigMCOptions.cfgMCGenHadronPtMin.value || std::abs(t3Raw.eta()) > fConfigMCOptions.cfgMCGenHadronEtaAbs.value) {
                   continue;
                 }
                 fHistMan->FillHistClass(Form("MCTruthGenSelBRAccepted_%s", sig->GetName()), dqefficiency_helpers::varValues());
@@ -3328,8 +2944,6 @@ struct AnalysisDileptonTrack {
   }
 
   PROCESS_SWITCH(AnalysisDileptonTrack, processBarrel, "Run barrel dilepton-track pairing, using skimmed data", false);
-  // PROCESS_SWITCH(AnalysisDileptonTrack, processDstarToD0Pi, "Run barrel pairing of D0 daughters with pion candidate, using skimmed data", false);
-  // PROCESS_SWITCH(AnalysisDileptonTrack, processMuonSkimmed, "Run muon dilepton-track pairing, using skimmed data", false);
   PROCESS_SWITCH(AnalysisDileptonTrack, processMCGen, "Loop over MC particle stack and fill generator level histograms", false);
   PROCESS_SWITCH(AnalysisDileptonTrack, processDummy, "Dummy function", true);
 };
@@ -3337,41 +2951,37 @@ struct AnalysisDileptonTrack {
 struct AnalysisDileptonTrackTrack {
   OutputObj<THashList> fOutputList{"output"};
 
-  Configurable<std::string> fConfigTrackCut1{"cfgTrackCut1", "pionPIDCut1", "track1 cut"}; // used for select the tracks from SelectedTracks
-  Configurable<std::string> fConfigTrackCut2{"cfgTrackCut2", "pionPIDCut2", "track2 cut"}; // used for select the tracks from SelectedTracks
-  Configurable<std::string> fConfigDileptonCut{"cfgDileptonCut", "pairJpsi2", "Dilepton cut"};
-  Configurable<std::string> fConfigQuadrupletCuts{"cfgQuadrupletCuts", "pairX3872Cut1", "Comma separated list of Dilepton-Track-Track cut"};
-  Configurable<std::string> fConfigMCRecSignals{"cfgBarrelMCRecSignals", "", "Comma separated list of MC signals (reconstructed)"};
-  Configurable<std::string> fConfigMCGenSignals{"cfgBarrelMCGenSignals", "", "Comma separated list of MC signals (generated)"};
-  Configurable<std::string> fConfigDileptonMCRecSignal{"cfgDileptonMCRecSignal", "", "Comma separated list of MC signals (reconstructed)"};
-  Configurable<float> fConfigTrackPtMin{"cfgTrackPtMin", 0.15f, "Minimum pt of tracks to be used in the quadruplet"};
-  Configurable<float> fConfigTrackEtaAbs{"cfgTrackEtaAbs", 0.9f, "Maximum absolute eta of tracks to be used in the quadruplet"};
-  Configurable<float> fConfigDileptonPtMin{"cfgDileptonPtMin", 1.0f, "Minimum pt of dileptons to be used in the quadruplet"};
-  Configurable<float> fConfigDileptonEtaAbs{"cfgDileptonEtaAbs", 0.9f, "Maximum absolute eta of dileptons to be used in the quadruplet"};
-  Configurable<std::string> fConfigAddDileptonHistogram{"cfgAddDileptonHistogram", "barrel", "Comma separated list of histograms"};
-  Configurable<std::string> fConfigAddQuadrupletHistogram{"cfgAddQuadrupletHistogram", "xtojpsipipi", "Comma separated list of histograms"};
+  Configurable<std::string> cfgTrackCut1{"cfgTrackCut1", "pionPIDCut1", "track1 cut"}; // used for select the tracks from SelectedTracks
+  Configurable<std::string> cfgTrackCut2{"cfgTrackCut2", "pionPIDCut2", "track2 cut"}; // used for select the tracks from SelectedTracks
+  Configurable<std::string> cfgDileptonCut{"cfgDileptonCut", "pairJpsi2", "Dilepton cut"};
+  Configurable<std::string> cfgQuadrupletCuts{"cfgQuadrupletCuts", "pairX3872Cut1", "Comma separated list of Dilepton-Track-Track cut"};
+  Configurable<std::string> cfgMCRecSignals{"cfgMCRecSignals", "", "Comma separated list of MC signals (reconstructed)"};
+  Configurable<std::string> cfgMCGenSignals{"cfgMCGenSignals", "", "Comma separated list of MC signals (generated)"};
+  Configurable<std::string> cfgDileptonMCRecSignal{"cfgDileptonMCRecSignal", "", "Comma separated list of MC signals (reconstructed)"};
+  Configurable<float> cfgTrackPtMin{"cfgTrackPtMin", 0.15f, "Minimum pt of tracks to be used in the quadruplet"};
+  Configurable<float> cfgTrackEtaAbs{"cfgTrackEtaAbs", 0.9f, "Maximum absolute eta of tracks to be used in the quadruplet"};
+  Configurable<float> cfgDileptonPtMin{"cfgDileptonPtMin", 1.0f, "Minimum pt of dileptons to be used in the quadruplet"};
+  Configurable<float> cfgDileptonEtaAbs{"cfgDileptonEtaAbs", 0.9f, "Maximum absolute eta of dileptons to be used in the quadruplet"};
+  Configurable<std::string> cfgAddDileptonHistogram{"cfgAddDileptonHistogram", "barrel", "Comma separated list of histograms"};
+  Configurable<std::string> cfgAddQuadrupletHistogram{"cfgAddQuadrupletHistogram", "xtojpsipipi", "Comma separated list of histograms"};
 
-  Configurable<bool> fConfigUseKFVertexing{"cfgUseKFVertexing", false, "Use KF Particle for secondary vertex reconstruction (DCAFitter is used by default)"};
-  Configurable<bool> fConfigSetupFourProngFitter{"cfgSetupFourProngFitter", false, "Use DCA for secondary vertex reconstruction (DCAFitter is used by default)"};
-  // Configurable<std::string> fConfigGRPmagPath{"cfgGrpmagPath", "GLO/Config/GRPMagField", "CCDB path of the GRPMagField object"};
-  // Configurable<bool> fConfigUseRemoteField{"cfgUseRemoteField", false, "Chose whether to fetch the magnetic field from ccdb or set it manually"};
-  // Configurable<float> fConfigMagField{"cfgMagField", 5.0f, "Manually set magnetic field"};
-  Configurable<float> fConfigDileptonLxyCut{"cfgDileptonLxyCut", -999.f, "Dilepton Lxy cut for secondary vertex"};
+  Configurable<bool> cfgUseKFVertexing{"cfgUseKFVertexing", false, "Use KF Particle for secondary vertex reconstruction (DCAFitter is used by default)"};
+  Configurable<bool> cfgSetupFourProngFitter{"cfgSetupFourProngFitter", false, "Use DCA for secondary vertex reconstruction (DCAFitter is used by default)"};
+  Configurable<float> cfgDileptonLxyCut{"cfgDileptonLxyCut", -999.f, "Dilepton Lxy cut for secondary vertex"};
 
   struct : ConfigurableGroup {
-    Configurable<bool> fConfigUseRemoteField{"cfgUseRemoteField", false, "Chose whether to fetch the magnetic field from ccdb or set it manually"};
-    Configurable<std::string> fConfigGRPmagPath{"cfgGrpmagPath", "GLO/Config/GRPMagField", "CCDB path of the GRPMagField object"};
-    Configurable<float> fConfigMagField{"cfgMagField", 5.0f, "Manually set magnetic field"};
-    Configurable<std::string> fConfigCcdbUrl{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};
-    Configurable<int64_t> fConfigNoLaterThan{"ccdb-no-later-than", std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), "latest acceptable timestamp of creation for the object"};
-    Configurable<std::string> fConfigGeoPath{"geoPath", "GLO/Config/GeometryAligned", "Path of the geometry file"};
+    Configurable<bool> cfgUseRemoteField{"cfgUseRemoteField", false, "Chose whether to fetch the magnetic field from ccdb or set it manually"};
+    Configurable<std::string> cfggrpmagPath{"cfggrpmagPath", "GLO/Config/GRPMagField", "CCDB path of the GRPMagField object"};
+    Configurable<float> cfgMagField{"cfgMagField", 5.0f, "Manually set magnetic field"};
+    Configurable<std::string> cfgCcdbUrl{"ccdb-url", "http://alice-ccdb.cern.ch", "url of the ccdb repository"};                                                                                                                                  // o2-linter: disable=name/configurable (Backward compatibility)
+    Configurable<int64_t> fConfigNoLaterThan{"ccdb-no-later-than", std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count(), "latest acceptable timestamp of creation for the object"}; // o2-linter: disable=name/configurable (Backward compatibility)
+    Configurable<std::string> geoPath{"geoPath", "GLO/Config/GeometryAligned", "Path of the geometry file"};
   } fConfigCCDBOptions;
 
-  Produces<aod::DileptonTrackTrackCandidates> DileptonTrackTrackTable;
+  Produces<aod::DileptonTrackTrackCandidates> dileptonTrackTrackTable;
 
   int fCurrentRun = -1; // needed to detect if the run changed and trigger update of calibrations etc.
-  // uint32_t fTrackCutBitMap; // track cut bit mask to be used in the selection of tracks associated with dileptons
-  // cut name setting
+
   TString fTrackCutName1;
   TString fTrackCutName2;
   std::vector<TString> fTrackCutNames;
@@ -3386,16 +2996,13 @@ struct AnalysisDileptonTrackTrack {
   o2::ccdb::CcdbApi fCCDBApi;
 
   Filter eventFilter = aod::dqanalysisflags::isEventSelected > static_cast<uint32_t>(0);
-  Filter dileptonFilter = aod::reducedpair::sign == 0 && aod::reducedpair::lxy > fConfigDileptonLxyCut;
+  Filter dileptonFilter = aod::reducedpair::sign == 0 && aod::reducedpair::lxy > cfgDileptonLxyCut;
   Filter filterBarrelTrackSelected = aod::dqanalysisflags::isBarrelSelected > static_cast<uint32_t>(0);
 
-  constexpr static uint32_t fgDileptonFillMap = VarManager::ObjTypes::ReducedTrack | VarManager::ObjTypes::Pair; // fill map
+  constexpr static uint32_t FgDileptonFillMap = VarManager::ObjTypes::ReducedTrack | VarManager::ObjTypes::Pair; // fill map
 
   float* fValuesQuadruplet = nullptr;
   HistogramManager* fHistMan = nullptr;
-
-  // o2::analysis::QuadMlResponse<float> fQuadMlResponse;
-  // std::vector<float> fOutputMlQuad;
 
   std::vector<MCSignal*> fRecMCSignals;
   std::vector<MCSignal*> fGenMCSignals;
@@ -3419,12 +3026,12 @@ struct AnalysisDileptonTrackTrack {
 
     fCurrentRun = 0;
 
-    fCCDB->setURL(fConfigCCDBOptions.fConfigCcdbUrl.value);
+    fCCDB->setURL(fConfigCCDBOptions.cfgCcdbUrl.value);
     fCCDB->setCaching(true);
     fCCDB->setLocalObjectValidityChecking();
     fCCDB->setCreatedNotAfter(fConfigCCDBOptions.fConfigNoLaterThan.value);
     if (!o2::base::GeometryManager::isGeometryLoaded()) {
-      fCCDB->get<TGeoManager>(fConfigCCDBOptions.fConfigGeoPath);
+      fCCDB->get<TGeoManager>(fConfigCCDBOptions.geoPath);
     }
 
     fValuesQuadruplet = new float[VarManager::kNVars];
@@ -3433,7 +3040,7 @@ struct AnalysisDileptonTrackTrack {
     fHistMan->SetUseDefaultVariableNames(true);
     fHistMan->SetDefaultVarNames(dqefficiency_helpers::varNames(), dqefficiency_helpers::varUnits());
 
-    TString sigNamesStr = fConfigMCRecSignals.value;
+    TString sigNamesStr = cfgMCRecSignals.value;
     std::unique_ptr<TObjArray> objRecSigArray(sigNamesStr.Tokenize(","));
     if (!sigNamesStr.IsNull()) {
       for (int isig = 0; isig < objRecSigArray->GetEntries(); ++isig) {
@@ -3449,7 +3056,7 @@ struct AnalysisDileptonTrackTrack {
       }
     }
 
-    TString sigGenNamesStr = fConfigMCGenSignals.value;
+    TString sigGenNamesStr = cfgMCGenSignals.value;
     std::unique_ptr<TObjArray> objGenSigArray(sigGenNamesStr.Tokenize(","));
     for (int isig = 0; isig < objGenSigArray->GetEntries(); ++isig) {
       MCSignal* sig = o2::aod::dqmcsignals::GetMCSignal(objGenSigArray->At(isig)->GetName());
@@ -3460,43 +3067,43 @@ struct AnalysisDileptonTrackTrack {
       }
     }
 
-    string cfgTrackSelection_TrackCuts;
-    getTaskOptionValue<string>(context, "analysis-track-selection", "cfgTrackCuts", cfgTrackSelection_TrackCuts, false);
-    TObjArray* cfgTrackSelection_objArrayTrackCuts = nullptr;
-    if (!cfgTrackSelection_TrackCuts.empty()) {
-      cfgTrackSelection_objArrayTrackCuts = TString(cfgTrackSelection_TrackCuts).Tokenize(",");
+    string cfgTrackSelectionTrackCuts;
+    getTaskOptionValue<string>(context, "analysis-track-selection", "cfgTrackCuts", cfgTrackSelectionTrackCuts, false);
+    TObjArray* cfgTrackSelectionObjArrayTrackCuts = nullptr;
+    if (!cfgTrackSelectionTrackCuts.empty()) {
+      cfgTrackSelectionObjArrayTrackCuts = TString(cfgTrackSelectionTrackCuts).Tokenize(",");
     }
-    getTaskOptionValue<string>(context, "analysis-track-selection", "cfgBarrelTrackCutsJSON", cfgTrackSelection_TrackCuts, false);
-    if (!cfgTrackSelection_TrackCuts.empty()) {
-      if (cfgTrackSelection_objArrayTrackCuts == nullptr) {
-        cfgTrackSelection_objArrayTrackCuts = new TObjArray();
+    getTaskOptionValue<string>(context, "analysis-track-selection", "cfgBarrelTrackCutsJSON", cfgTrackSelectionTrackCuts, false);
+    if (!cfgTrackSelectionTrackCuts.empty()) {
+      if (cfgTrackSelectionObjArrayTrackCuts == nullptr) {
+        cfgTrackSelectionObjArrayTrackCuts = new TObjArray();
       }
-      std::vector<AnalysisCut*> addTrackCuts = dqcuts::getCutsFromJSON(cfgTrackSelection_TrackCuts.data());
+      std::vector<AnalysisCut*> addTrackCuts = dqcuts::getCutsFromJSON(cfgTrackSelectionTrackCuts.data());
       for (const auto& t : addTrackCuts) {
         auto tempObjStr = new TObjString(t->GetName());
-        cfgTrackSelection_objArrayTrackCuts->Add(tempObjStr);
+        cfgTrackSelectionObjArrayTrackCuts->Add(tempObjStr);
       }
     }
-    for (int icut = 0; icut < cfgTrackSelection_objArrayTrackCuts->GetEntries(); ++icut) {
-      TString cutName = cfgTrackSelection_objArrayTrackCuts->At(icut)->GetName();
+    for (int icut = 0; icut < cfgTrackSelectionObjArrayTrackCuts->GetEntries(); ++icut) {
+      TString cutName = cfgTrackSelectionObjArrayTrackCuts->At(icut)->GetName();
       fTrackCutNames.push_back(cutName);
     }
 
-    fTrackCutName1 = fConfigTrackCut1.value;
-    fTrackCutName2 = fConfigTrackCut2.value;
+    fTrackCutName1 = cfgTrackCut1.value;
+    fTrackCutName2 = cfgTrackCut2.value;
     if (fTrackCutName1 == fTrackCutName2) {
       fIsSameTrackCut = true;
     }
-    if (!cfgTrackSelection_objArrayTrackCuts->FindObject(fTrackCutName1.Data())) {
+    if (!cfgTrackSelectionObjArrayTrackCuts->FindObject(fTrackCutName1.Data())) {
       LOGF(fatal, "Track cut name %s in cfgTrackCut1 is not found in analysis-track-selection:cfgTrackCuts", fTrackCutName1.Data());
     }
-    if (!cfgTrackSelection_objArrayTrackCuts->FindObject(fTrackCutName2.Data())) {
+    if (!cfgTrackSelectionObjArrayTrackCuts->FindObject(fTrackCutName2.Data())) {
       LOGF(fatal, "Track cut name %s in cfgTrackCut2 is not found in analysis-track-selection:cfgTrackCuts", fTrackCutName2.Data());
     }
     LOGP(info, "track cut name 1: {}", fTrackCutName1.Data());
-    for (int icut = 0; icut < cfgTrackSelection_objArrayTrackCuts->GetEntries(); ++icut) {
-      LOGP(info, "Available track cut: {}", cfgTrackSelection_objArrayTrackCuts->At(icut)->GetName());
-      TString fTrackSelectionCutName = cfgTrackSelection_objArrayTrackCuts->At(icut)->GetName();
+    for (int icut = 0; icut < cfgTrackSelectionObjArrayTrackCuts->GetEntries(); ++icut) {
+      LOGP(info, "Available track cut: {}", cfgTrackSelectionObjArrayTrackCuts->At(icut)->GetName());
+      TString fTrackSelectionCutName = cfgTrackSelectionObjArrayTrackCuts->At(icut)->GetName();
       if (fTrackSelectionCutName.CompareTo(fTrackCutName1) == 0) {
         LOGP(info, "Found track cut: {}", fTrackCutName1.Data());
         fTrackCutBitMap1 |= (1u << static_cast<uint32_t>(icut));
@@ -3508,9 +3115,9 @@ struct AnalysisDileptonTrackTrack {
     }
     LOGP(info, "Track cut bitmap 1: {}", fTrackCutBitMap1);
 
-    TString configDileptonCutNamesStr = fConfigDileptonCut.value;
+    TString configDileptonCutNamesStr = cfgDileptonCut.value;
     fDileptonCut = *dqcuts::getCompositeCut(configDileptonCutNamesStr.Data());
-    TString configQuadruletCutNamesStr = fConfigQuadrupletCuts.value;
+    TString configQuadruletCutNamesStr = cfgQuadrupletCuts.value;
     std::unique_ptr<TObjArray> objArray(configQuadruletCutNamesStr.Tokenize(","));
     for (int icut = 0; icut < objArray->GetEntries(); ++icut) {
       TString cutName = objArray->At(icut)->GetName();
@@ -3519,20 +3126,19 @@ struct AnalysisDileptonTrackTrack {
     }
 
     if (isPsi2S || isX3872) {
-      DefineHistograms(fHistMan, Form("Pairs_%s", configDileptonCutNamesStr.Data()), fConfigAddDileptonHistogram.value.data());
+      defineHistograms(fHistMan, Form("Pairs_%s", configDileptonCutNamesStr.Data()), cfgAddDileptonHistogram.value.data());
       if (!configQuadruletCutNamesStr.IsNull()) {
         for (std::size_t icut = 0; icut < fQuadrupletCutNames.size(); ++icut) {
           if (fIsSameTrackCut) {
-            DefineHistograms(fHistMan, Form("QuadrupletSEPM_%s", fQuadrupletCutNames[icut].Data()), fConfigAddQuadrupletHistogram.value.data());
+            defineHistograms(fHistMan, Form("QuadrupletSEPM_%s", fQuadrupletCutNames[icut].Data()), cfgAddQuadrupletHistogram.value.data());
           } else {
-            DefineHistograms(fHistMan, Form("QuadrupletSEPM_%s", fQuadrupletCutNames[icut].Data()), fConfigAddQuadrupletHistogram.value.data());
-            DefineHistograms(fHistMan, Form("QuadrupletSEMP_%s", fQuadrupletCutNames[icut].Data()), fConfigAddQuadrupletHistogram.value.data());
+            defineHistograms(fHistMan, Form("QuadrupletSEPM_%s", fQuadrupletCutNames[icut].Data()), cfgAddQuadrupletHistogram.value.data());
+            defineHistograms(fHistMan, Form("QuadrupletSEMP_%s", fQuadrupletCutNames[icut].Data()), cfgAddQuadrupletHistogram.value.data());
           }
-          DefineHistograms(fHistMan, Form("QuadrupletSEPP_%s", fQuadrupletCutNames[icut].Data()), fConfigAddQuadrupletHistogram.value.data());
-          DefineHistograms(fHistMan, Form("QuadrupletSEMM_%s", fQuadrupletCutNames[icut].Data()), fConfigAddQuadrupletHistogram.value.data());
+          defineHistograms(fHistMan, Form("QuadrupletSEPP_%s", fQuadrupletCutNames[icut].Data()), cfgAddQuadrupletHistogram.value.data());
+          defineHistograms(fHistMan, Form("QuadrupletSEMM_%s", fQuadrupletCutNames[icut].Data()), cfgAddQuadrupletHistogram.value.data());
           for (const auto& sig : fRecMCSignals) {
-            DefineHistograms(fHistMan, Form("QuadrupletMCMatched_%s_%s", fQuadrupletCutNames[icut].Data(), sig->GetName()), fConfigAddQuadrupletHistogram.value.data());
-            // DefineHistograms(fHistMan, Form("QuadrupletMCMatchedAmbiguous_%s_%s", fQuadrupletCutNames[icut].Data(), sig->GetName()), fConfigAddQuadrupletHistogram.value.data());
+            defineHistograms(fHistMan, Form("QuadrupletMCMatched_%s_%s", fQuadrupletCutNames[icut].Data(), sig->GetName()), cfgAddQuadrupletHistogram.value.data());
           }
         }
       }
@@ -3540,10 +3146,10 @@ struct AnalysisDileptonTrackTrack {
 
     if (isMCGen) {
       for (const auto& sig : fGenMCSignals) {
-        DefineHistograms(fHistMan, Form("MCTruthGenQuad_%s", sig->GetName()), "");
-        DefineHistograms(fHistMan, Form("MCTruthGenQuadAccepted_%s", sig->GetName()), "");
+        defineHistograms(fHistMan, Form("MCTruthGenQuad_%s", sig->GetName()), "");
+        defineHistograms(fHistMan, Form("MCTruthGenQuadAccepted_%s", sig->GetName()), "");
       }
-      // DefineHistograms(fHistMan, "MCTruthGenQuadAccepted", "");
+      // defineHistograms(fHistMan, "MCTruthGenQuadAccepted", "");
     }
 
     VarManager::SetUseVars(fHistMan->GetUsedVars());
@@ -3553,29 +3159,29 @@ struct AnalysisDileptonTrackTrack {
   // init parameters from CCDB
   void initParamsFromCCDB(uint64_t timestamp)
   {
-    if (fConfigCCDBOptions.fConfigUseRemoteField.value) {
-      auto* grpmag = fCCDB->getForTimeStamp<o2::parameters::GRPMagField>(fConfigCCDBOptions.fConfigGRPmagPath.value, timestamp);
-      float magField = 0.0;
+    if (fConfigCCDBOptions.cfgUseRemoteField.value) {
+      auto* grpmag = fCCDB->getForTimeStamp<o2::parameters::GRPMagField>(fConfigCCDBOptions.cfggrpmagPath.value, timestamp);
+      float cfgMagField = 0.0;
       if (grpmag != nullptr) {
-        magField = grpmag->getNominalL3Field();
+        cfgMagField = grpmag->getNominalL3Field();
       } else {
         LOGF(fatal, "GRP object is not available in CCDB at timestamp=%llu", timestamp);
       }
-      if (fConfigUseKFVertexing.value) {
-        VarManager::SetupTwoProngKFParticle(magField);
-        VarManager::SetupFourProngKFParticle(magField);
-      } else if (fConfigSetupFourProngFitter.value) {
-        VarManager::SetupTwoProngDCAFitter(magField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false);  // TODO: get these parameters from Configurables
-        VarManager::SetupFourProngDCAFitter(magField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false); // TODO: get these parameters from Configurables
+      if (cfgUseKFVertexing.value) {
+        VarManager::SetupTwoProngKFParticle(cfgMagField);
+        VarManager::SetupFourProngKFParticle(cfgMagField);
+      } else if (cfgSetupFourProngFitter.value) {
+        VarManager::SetupTwoProngDCAFitter(cfgMagField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false);  // TODO: get these parameters from Configurables
+        VarManager::SetupFourProngDCAFitter(cfgMagField, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false); // TODO: get these parameters from Configurables
       }
     } else {
-      if (fConfigUseKFVertexing.value) {
-        VarManager::SetupTwoProngKFParticle(fConfigCCDBOptions.fConfigMagField.value);
-        VarManager::SetupFourProngKFParticle(fConfigCCDBOptions.fConfigMagField.value);
-      } else if (fConfigSetupFourProngFitter.value) {
+      if (cfgUseKFVertexing.value) {
+        VarManager::SetupTwoProngKFParticle(fConfigCCDBOptions.cfgMagField.value);
+        VarManager::SetupFourProngKFParticle(fConfigCCDBOptions.cfgMagField.value);
+      } else if (cfgSetupFourProngFitter.value) {
         LOGP(info, "Setting up DCA fitter for two and four prong candidates");
-        VarManager::SetupTwoProngDCAFitter(fConfigCCDBOptions.fConfigMagField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false);  // TODO: get these parameters from Configurables
-        VarManager::SetupFourProngDCAFitter(fConfigCCDBOptions.fConfigMagField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false); // TODO: get these parameters from Configurables
+        VarManager::SetupTwoProngDCAFitter(fConfigCCDBOptions.cfgMagField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false);  // TODO: get these parameters from Configurables
+        VarManager::SetupFourProngDCAFitter(fConfigCCDBOptions.cfgMagField.value, true, 200.0f, 4.0f, 1.0e-3f, 0.9f, false); // TODO: get these parameters from Configurables
       }
     }
   }
@@ -3608,20 +3214,7 @@ struct AnalysisDileptonTrackTrack {
       if (dilepton.sign() != 0) {
         continue;
       }
-      VarManager::FillTrack<fgDileptonFillMap>(dilepton, fValuesQuadruplet);
-
-      // bool isAmbiguousLepton = (dilepton.filterMap_raw() & (1u << 28u)) ||
-      //                          (dilepton.filterMap_raw() & (1u << 29u)) ||
-      //                          (dilepton.filterMap_raw() & (1u << 30)) ||
-      //                          (dilepton.filterMap_raw() & (1u << 31));
-      // // if (isAmbi && isAmbiguousLepton)
-      // //   continue; // skip ambiguous dileptons
-      // if constexpr ((TTrackFillMap & VarManager::ObjTypes::AmbiTrack) > 0) {
-      //   if (isAmbiguousLepton) {
-      //     // LOGP(info, "Dilepton {} is ambiguous, skipping", dilepton.index0Id());
-      //     continue; // skip ambiguous dileptons
-      //   }
-      // }
+      VarManager::FillTrack<FgDileptonFillMap>(dilepton, fValuesQuadruplet);
 
       // apply the dilepton cut
       if (!fDileptonCut.isSelected(fValuesQuadruplet)) {
@@ -3634,7 +3227,6 @@ struct AnalysisDileptonTrackTrack {
       for (const auto& [a1, a2] : o2::soa::combinations(assocs, assocs)) {
         uint32_t trackSelection = 0;
         trackSelection = ((a1.isBarrelSelected_raw() & fTrackCutBitMap1) && (a2.isBarrelSelected_raw() & fTrackCutBitMap2));
-        // LOGP(info, "trackSelection: {}, a1: {}, a2: {}", trackSelection, a1.isBarrelSelected_raw(), a2.isBarrelSelected_raw());
         if (!trackSelection) {
           continue;
         }
@@ -3652,51 +3244,30 @@ struct AnalysisDileptonTrackTrack {
 
         // fill variables
         VarManager::FillDileptonTrackTrack<TCandidateType>(dilepton, track1, track2, fValuesQuadruplet);
-        // fValuesQuadruplet[VarManager::kWeight] = 1.0f;
-        if (fConfigSetupFourProngFitter || fConfigUseKFVertexing) {
-          // LOGP(info, "Using KF or DCA fitter for secondary vertexing");
+        if (cfgSetupFourProngFitter || cfgUseKFVertexing) {
           VarManager::FillDileptonTrackTrackVertexing<TCandidateType, TEventFillMap, TTrackFillMap>(event, lepton1, lepton2, track1, track2, fValuesQuadruplet);
         }
-
-        // if (fConfigML.applyBDT) {
-        //   bool isSelectedBDT = false;
-        //   auto pT = fValuesQuadruplet[VarManager::kQuadPt];
-        //   if (pT < fConfigML.ptBins.value.front() || pT > fConfigML.ptBins.value.back()) {
-        //     continue; // skip quadruplets outside of the pt range of the BDT models
-        //   }
-        //   // TODO: move some variables into varManager and reduce the number of input parameters
-        //   std::vector<float> inputFeatures = fQuadMlResponse.getInputFeatures(lepton1, lepton2, fValuesQuadruplet);
-        //   isSelectedBDT = fQuadMlResponse.isSelectedMl(inputFeatures, fValuesQuadruplet[VarManager::kQuadPt], fOutputMlQuad);
-        //   if (!isSelectedBDT)
-        //     continue;
-        //   VarManager::FillBdtScore(fOutputMlQuad, fValuesQuadruplet);
-        // }
 
         auto track1MC = track1.mcParticle();
         auto track2MC = track2.mcParticle();
         mcDecision = 0;
-        // size_t isig = 0;
         for (size_t iSignal = 0; iSignal < fRecMCSignals.size(); ++iSignal) {
           if (fRecMCSignals[iSignal]->CheckSignal(true, lepton1MC, lepton2MC, track1MC, track2MC)) {
             mcDecision |= (1u << iSignal);
           }
         }
         int iCut = 0;
-        uint32_t CutDecision = 0;
+        uint32_t cutDecision = 0;
         for (auto cutname = fQuadrupletCutNames.begin(); cutname != fQuadrupletCutNames.end(); cutname++, iCut++) {
           // apply dilepton-track-track cut
           if (fQuadrupletCuts[iCut].isSelected(fValuesQuadruplet)) {
-            CutDecision |= (1u << static_cast<uint32_t>(iCut));
+            cutDecision |= (1u << static_cast<uint32_t>(iCut));
             if (fIsSameTrackCut) {
               if (track1.sign() * track2.sign() < 0) {
                 fHistMan->FillHistClass(Form("QuadrupletSEPM_%s", fQuadrupletCutNames[iCut].Data()), fValuesQuadruplet);
                 for (uint32_t isig = 0; isig < fRecMCSignals.size(); isig++) {
                   if (mcDecision & (1u << isig)) {
                     fHistMan->FillHistClass(Form("QuadrupletMCMatched_%s_%s", fQuadrupletCutNames[iCut].Data(), fRecMCSignals[isig]->GetName()), fValuesQuadruplet);
-                    // if (isAmbiguousLepton || (track1.barrelAmbiguityInBunch() > 1) || (track2.barrelAmbiguityInBunch() > 1) ||
-                    //     (track1.barrelAmbiguityOutOfBunch() > 1) || (track2.barrelAmbiguityOutOfBunch() > 1)) {
-                    //   fHistMan->FillHistClass(Form("QuadrupletMCMatchedAmbiguous_%s_%s", fQuadrupletCutNames[iCut].Data(), fRecMCSignals[isig]->GetName()), fValuesQuadruplet);
-                    // }
                   }
                 }
               }
@@ -3716,7 +3287,7 @@ struct AnalysisDileptonTrackTrack {
         } // end loop over quadruplet cuts
 
         // fill table
-        if (!CutDecision) {
+        if (!cutDecision) {
           continue;
         }
 
@@ -3725,7 +3296,7 @@ struct AnalysisDileptonTrackTrack {
         }
         // if (fConfigML.applyBDT)
         //   continue; // skip filling table when BDT is applied for now
-        DileptonTrackTrackTable(fValuesQuadruplet[VarManager::kQuadDefaultDileptonMass], fValuesQuadruplet[VarManager::kQuadPt], fValuesQuadruplet[VarManager::kQuadEta], fValuesQuadruplet[VarManager::kQuadPhi], fValuesQuadruplet[VarManager::kRap],
+        dileptonTrackTrackTable(fValuesQuadruplet[VarManager::kQuadDefaultDileptonMass], fValuesQuadruplet[VarManager::kQuadPt], fValuesQuadruplet[VarManager::kQuadEta], fValuesQuadruplet[VarManager::kQuadPhi], fValuesQuadruplet[VarManager::kRap],
                                 fValuesQuadruplet[VarManager::kQ], fValuesQuadruplet[VarManager::kDeltaR1], fValuesQuadruplet[VarManager::kDeltaR2], fValuesQuadruplet[VarManager::kDeltaR],
                                 dilepton.mass(), dilepton.pt(), dilepton.eta(), dilepton.phi(), dilepton.sign(), lepton1.sign(), lepton2.sign(),
                                 lepton1.tpcNSigmaEl(), lepton1.tpcNSigmaPi(), lepton1.tpcNSigmaPr(), lepton1.tpcNClsFound(),
@@ -3761,7 +3332,7 @@ struct AnalysisDileptonTrackTrack {
       }
       auto groupedBarrelAssocs = assocs.sliceBy(trackAssocsPerCollision, event.globalIndex());
       auto groupedDielectrons = dileptons.sliceBy(dielectronsPerCollision, event.globalIndex());
-      runDileptonTrackTrack<VarManager::kXtoJpsiPiPi, gkEventFillMapWithMults, gkTrackFillMapWithCov>(event, bcs, groupedBarrelAssocs, tracks, groupedDielectrons, mcEvents, mcTracks);
+      runDileptonTrackTrack<VarManager::kXtoJpsiPiPi, GkEventFillMapWithMults, GkTrackFillMapWithCov>(event, bcs, groupedBarrelAssocs, tracks, groupedDielectrons, mcEvents, mcTracks);
     }
   }
 
@@ -3784,7 +3355,7 @@ struct AnalysisDileptonTrackTrack {
       }
       auto groupedBarrelAssocs = assocs.sliceBy(trackAssocsPerCollision, event.globalIndex());
       auto groupedDielectrons = dileptons.sliceBy(dielectronsPerCollision, event.globalIndex());
-      runDileptonTrackTrack<VarManager::kPsi2StoJpsiPiPi, gkEventFillMapWithMults, gkTrackFillMapWithCov>(event, bcs, groupedBarrelAssocs, tracks, groupedDielectrons, mcEvents, mcTracks);
+      runDileptonTrackTrack<VarManager::kPsi2StoJpsiPiPi, GkEventFillMapWithMults, GkTrackFillMapWithCov>(event, bcs, groupedBarrelAssocs, tracks, groupedDielectrons, mcEvents, mcTracks);
     }
   }
 
@@ -3804,8 +3375,8 @@ struct AnalysisDileptonTrackTrack {
         if (sig->CheckSignal(true, mctrack)) {
           int daughterIdFirst = mctrack.daughtersIds()[0];
           int daughterIdEnd = mctrack.daughtersIds()[1];
-          int Ndaughters = daughterIdEnd - daughterIdFirst + 1;
-          if (Ndaughters == o2::dqconstants::ThreeProng) {
+          int nDaughters = daughterIdEnd - daughterIdFirst + 1;
+          if (nDaughters == o2::dqconstants::ThreeProng) {
             auto dilepton = mcTracks.rawIteratorAt(daughterIdFirst);
             auto track1 = mcTracks.rawIteratorAt(daughterIdFirst + 1);
             auto track2 = mcTracks.rawIteratorAt(daughterIdFirst + 2);
@@ -3813,16 +3384,16 @@ struct AnalysisDileptonTrackTrack {
             VarManager::FillQuadMC<VarManager::kPsi2StoJpsiPiPi>(dilepton, track1, track2);
             int daughterIdFirst2 = dilepton.daughtersIds()[0];
             int daughterIdEnd2 = dilepton.daughtersIds()[1];
-            int Ndaughters2 = daughterIdEnd2 - daughterIdFirst2 + 1;
-            if (Ndaughters2 == o2::dqconstants::TwoProng) {
+            int nDaughters2 = daughterIdEnd2 - daughterIdFirst2 + 1;
+            if (nDaughters2 == o2::dqconstants::TwoProng) {
               auto lepton1 = mcTracks.rawIteratorAt(daughterIdFirst2);
               auto lepton2 = mcTracks.rawIteratorAt(daughterIdFirst2 + 1);
               VarManager::FillPairMC<VarManager::kDecayToEE>(lepton1, lepton2);
               // LOGP(info, "PDG of lepton1: {}, lepton2: {}", lepton1.pdgCode(), lepton2.pdgCode());
-              if (lepton1.pt() > fConfigDileptonPtMin && lepton2.pt() > fConfigDileptonPtMin) {
-                if (std::abs(lepton1.eta()) < fConfigDileptonEtaAbs && std::abs(lepton2.eta()) < fConfigDileptonEtaAbs) {
-                  if (track1.pt() > fConfigTrackPtMin && track2.pt() > fConfigTrackPtMin) {
-                    if (std::abs(track1.eta()) < fConfigTrackEtaAbs && std::abs(track2.eta()) < fConfigTrackEtaAbs) {
+              if (lepton1.pt() > cfgDileptonPtMin && lepton2.pt() > cfgDileptonPtMin) {
+                if (std::abs(lepton1.eta()) < cfgDileptonEtaAbs && std::abs(lepton2.eta()) < cfgDileptonEtaAbs) {
+                  if (track1.pt() > cfgTrackPtMin && track2.pt() > cfgTrackPtMin) {
+                    if (std::abs(track1.eta()) < cfgTrackEtaAbs && std::abs(track2.eta()) < cfgTrackEtaAbs) {
                       fHistMan->FillHistClass(Form("MCTruthGenQuadAccepted_%s", sig->GetName()), VarManager::fgValues);
                     }
                   }
@@ -3853,13 +3424,13 @@ struct AnalysisDileptonTrackTrack {
 
         VarManager::FillTrackMC(mcTracks, track);
 
-        auto track_raw = mcTracks.rawIteratorAt(track.globalIndex());
+        auto trackRaw = mcTracks.rawIteratorAt(track.globalIndex());
         for (const auto& sig : fGenMCSignals) {
-          if (sig->CheckSignal(true, track_raw)) {
-            int daughterIdFirst = track_raw.daughtersIds()[0];
-            int daughterIdEnd = track_raw.daughtersIds()[1];
-            int Ndaughters = daughterIdEnd - daughterIdFirst + 1;
-            if (Ndaughters == o2::dqconstants::ThreeProng) {
+          if (sig->CheckSignal(true, trackRaw)) {
+            int daughterIdFirst = trackRaw.daughtersIds()[0];
+            int daughterIdEnd = trackRaw.daughtersIds()[1];
+            int nDaughters = daughterIdEnd - daughterIdFirst + 1;
+            if (nDaughters == o2::dqconstants::ThreeProng) {
               auto dilepton = mcTracks.rawIteratorAt(daughterIdFirst);
               auto track1 = mcTracks.rawIteratorAt(daughterIdFirst + 1);
               auto track2 = mcTracks.rawIteratorAt(daughterIdFirst + 2);
@@ -3897,7 +3468,7 @@ WorkflowSpec defineDataProcessing(ConfigContext const& cfgc)
     adaptAnalysisTask<AnalysisDileptonTrackTrack>(cfgc)};
 }
 
-void DefineHistograms(HistogramManager* histMan, const TString& histClasses, const char* histGroups)
+void defineHistograms(HistogramManager* histMan, const TString& histClasses, const char* histGroups)
 {
   //
   // Define here the histograms for all the classes required in analysis.
