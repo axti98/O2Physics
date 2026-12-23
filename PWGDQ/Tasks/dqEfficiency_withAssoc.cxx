@@ -3343,10 +3343,6 @@ struct AnalysisSameEventPairing {
                               soa::Join<aod::ReducedMuonsAssoc, aod::MuonTrackCuts> const& muonAssocs, MyMuonTracksWithCovWithAmbiguities const& muons, ReducedMCEvents const& mcEvents, ReducedMCTracks const& mcTracks)
   {
     runSameEventPairing<false, VarManager::kDecayToMuMu, GkEventFillMapWithCov, GkMuonFillMapWithCov>(events, muonAssocsPerCollision, muonAssocs, muons, mcEvents, mcTracks);
-    // Feature replaced by processMCGen
-    /* if (fConfigMC.runMCGenPair) {
-       runMCGen<VarManager::kDecayToMuMu>(mcEvents, mcTracks);
-     }*/
   }
 
   void processMuonOnlyVertexingSkimmed(MyEventsVtxCovSelected const& events,
@@ -3584,7 +3580,7 @@ struct AnalysisSameEventPairing {
     runEmuSameEventPairing<VarManager::kElectronMuon, GkEventFillMapWithCov, GkTrackFillMapWithCov, GkMuonFillMapWithCov>(events, trackAssocsPerCollision, barrelAssocs, barrelTracks, muonAssocsPerCollision, muonAssocs, muons, mcEvents, mcTracks);
   }
 
-  void processMixingElectronMuonSkimmed(soa::Filtered<MyEventsVtxCovHashSelected> const& events,
+  void processMixingElectronMuonSkimmed(soa::Filtered<MyEventsVtxCovHashSelected>& events, // o2-linter: disable=const-ref-in-process (False positive)
                                         soa::Join<aod::ReducedTracksAssoc, aod::BarrelTrackCuts, aod::Prefilter> const& barrelAssocs, MyBarrelTracksWithCovWithAmbiguities const& barrelTracks,
                                         soa::Join<aod::ReducedMuonsAssoc, aod::MuonTrackCuts> const& muonAssocs, MyMuonTracksWithCovWithAmbiguities const& muons)
   {
@@ -5450,7 +5446,6 @@ struct AnalysisDileptonTrack {
           if (t1 == t2) {
             continue;
           }
-          // if (t2 < t1) continue;
           auto track2 = mcTracks.rawIteratorAt(t2);
           for (const auto& t3 : mcTrackIndices) {
             if (t3 == t1) {
