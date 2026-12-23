@@ -753,7 +753,7 @@ struct AnalysisTrackSelection {
   void init(o2::framework::InitContext& context)
   {
     bool isDummyEnabled = context.mOptions.get<bool>("processDummy");
-    bool isAnyProcessEnabled = context.mOptions.get<bool>("processSkimmed") || context.mOptions.get<bool>("processSkimmedWithCov");
+    bool isAnyProcessEnabled = context.mOptions.get<bool>("processSkimmed") || context.mOptions.get<bool>("processSkimmedWithCov") || context.mOptions.get<bool>("processSkimmedWithCovAndMultGlobal");
 
     if (isDummyEnabled && isAnyProcessEnabled) {
       LOG(fatal) << o2::dqconstants::messages::DummyAndProcessError;
@@ -1052,6 +1052,10 @@ struct AnalysisTrackSelection {
   {
     runTrackSelection<gkEventFillMapWithCov, gkTrackFillMapWithCov>(assocs, events, tracks, eventsMC, tracksMC);
   }
+  void processSkimmedWithCovAndMultGlobal(ReducedTracksAssoc const& assocs, MyEventsVtxCovGlobalMultSelected const& events, MyBarrelTracksWithCov const& tracks, ReducedMCEvents const& eventsMC, ReducedMCTracks const& tracksMC)
+  {
+    runTrackSelection<gkEventFillMapWithCov, gkTrackFillMapWithCov>(assocs, events, tracks, eventsMC, tracksMC);
+  }
   void processDummy(MyEvents const&)
   {
     // do nothing
@@ -1059,6 +1063,7 @@ struct AnalysisTrackSelection {
 
   PROCESS_SWITCH(AnalysisTrackSelection, processSkimmed, "Run barrel track selection on DQ skimmed track associations", false);
   PROCESS_SWITCH(AnalysisTrackSelection, processSkimmedWithCov, "Run barrel track selection on DQ skimmed tracks w/ cov matrix associations", false);
+  PROCESS_SWITCH(AnalysisTrackSelection, processSkimmedWithCovAndMultGlobal, "Run barrel track selection on DQ skimmed tracks w/ cov matrix associations and global track multiplicity", false);
   PROCESS_SWITCH(AnalysisTrackSelection, processDummy, "Dummy function", true);
 };
 

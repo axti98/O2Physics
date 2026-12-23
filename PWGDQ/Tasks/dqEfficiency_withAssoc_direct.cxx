@@ -697,7 +697,7 @@ struct AnalysisTrackSelection {
   void init(o2::framework::InitContext& context)
   {
     bool isDummyEnabled = context.mOptions.get<bool>("processDummy");
-    bool isAnyProcessEnabled = context.mOptions.get<bool>("processWithCov") || context.mOptions.get<bool>("processWithCent") || context.mOptions.get<bool>("processWithCovTOFService") || context.mOptions.get<bool>("processWithDalitzBits");
+    bool isAnyProcessEnabled = context.mOptions.get<bool>("processWithCov") || context.mOptions.get<bool>("processWithCovAndMultGlobal") || context.mOptions.get<bool>("processWithCent") || context.mOptions.get<bool>("processWithCovTOFService") || context.mOptions.get<bool>("processWithDalitzBits");
 
     if (isDummyEnabled && isAnyProcessEnabled) {
       LOG(fatal) << o2::dqconstants::messages::DummyAndProcessError;
@@ -986,6 +986,11 @@ struct AnalysisTrackSelection {
   {
     runTrackSelection<gkEventFillMapWithMults, gkTrackFillMapWithCov>(assocs, bcs, events, tracks, eventsMC, tracksMC);
   }
+  void processWithCovAndMultGlobal(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsGlobalMultSelected const& events, MyBarrelTracksWithCov const& tracks,
+                                   McCollisions const& eventsMC, McParticles const& tracksMC)
+  {
+    runTrackSelection<gkEventFillMapWithMults, gkTrackFillMapWithCov>(assocs, bcs, events, tracks, eventsMC, tracksMC);
+  }
   void processWithCent(TrackAssoc const& assocs, BCsWithTimestamps const& bcs, MyEventsSelectedWithCentAndMults const& events, MyBarrelTracksWithCov const& tracks,
                        McCollisions const& eventsMC, McParticles const& tracksMC)
   {
@@ -1009,6 +1014,7 @@ struct AnalysisTrackSelection {
   }
 
   PROCESS_SWITCH(AnalysisTrackSelection, processWithCov, "Run barrel track selection on DQ skimmed tracks w/ cov matrix associations", false);
+  PROCESS_SWITCH(AnalysisTrackSelection, processWithCovAndMultGlobal, "Run barrel track selection on DQ skimmed tracks w/ cov matrix associations and global track multiplicity", false);
   PROCESS_SWITCH(AnalysisTrackSelection, processWithCent, "Run barrel track selection on DQ skimmed tracks w/ centrality", false);
   PROCESS_SWITCH(AnalysisTrackSelection, processWithCovTOFService, "Run barrel track selection on DQ skimmed tracks w/ cov matrix associations, with TOF service", false);
   PROCESS_SWITCH(AnalysisTrackSelection, processWithDalitzBits, "Run barrel track selection on DQ skimmed tracks w/ dalitz bits obtained from DalitzSelection task", false);
